@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#103B4A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="دليلك في الدير" />
+  <title>دليلك في الدير | بوابة دير الزور الشاملة</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            heritage: ['Amiri', 'serif'],
+          },
+          colors: {
+            euphrates: {
+              950: '#09232C',
+              900: '#103B4A',
+              800: '#195468',
+              700: '#24728C',
+              100: '#D9EEF4',
+              50: '#F1F8FA',
+            },
+            sandstone: {
+              50: '#FBF8F3',
+              100: '#F4EDE1',
+              200: '#E6D8C3',
+              300: '#D2BC9B',
+            },
+            amberheritage: {
+              500: '#C88A2E',
+              600: '#A66E1E',
+              100: '#F9EEDB',
+            },
+            palm: {
+              700: '#2D6A4F',
+              100: '#D8F3DC',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #E7DEC9;
+      color: #103B4A;
+      margin: 0;
+      padding: 0;
+    }
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: #FBF8F3;
+      position: relative;
+      box-shadow: 0 0 35px rgba(16, 59, 74, 0.14);
+      overflow-x: hidden;
+    }
+    /* زخرفة هندسية فراتية خفيفة */
+    .euphrates-pattern {
+      background-image: radial-gradient(rgba(200, 138, 46, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(16, 59, 74, 0.08) 1px, #FBF8F3 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+    .header-arch {
+      background: linear-gradient(135deg, #09232C 0%, #103B4A 60%, #195468 100%);
+      border-bottom: 3px solid #C88A2E;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* حركة القائمة الجانبية */
+    .drawer-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* حركة النوافذ المنبثقة */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-animate {
+      animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell euphrates-pattern">
+
+  <!-- ===================================================================== -->
+  <!-- 1. شاشة الترحيب والدخول المزدوج (زائر / إدارة) -->
+  <!-- ===================================================================== -->
+  <section id="welcome-screen" class="min-h-screen flex flex-col justify-between p-5 relative overflow-hidden">
+    <!-- خلفية جمالية علوية مستوحاة من جسر الفرات -->
+    <div class="relative rounded-3xl overflow-hidden shadow-xl border-2 border-amberheritage-500/40 mt-2">
+      <img
+        src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=80"
+        alt="أجواء الفرات ودير الزور"
+        class="w-full h-64 object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-euphrates-950 via-euphrates-900/60 to-transparent"></div>
+      <div class="absolute top-3 right-3 bg-amberheritage-500/95 text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow">
+        ✨ بوابة عروس الفرات
+      </div>
+      <div class="absolute bottom-4 right-4 left-4 text-white">
+        <p class="text-xs text-sandstone-200 font-bold mb-1">أهلاً بك في ربوع دير الزور</p>
+        <h1 class="font-heritage text-4xl font-bold tracking-wide text-white drop-shadow">دليلك في الدير</h1>
+        <p class="text-xs text-sandstone-100 mt-1.5 leading-relaxed">
+          دليلك الشامل للمعالم الأثرية، ضفاف الفرات، الحدائق، المطاعم، الكافيتريات، والمتاجر الموثقة.
+        </p>
+      </div>
+    </div>
+
+    <!-- زخرفة فاصلة -->
+    <div class="flex items-center justify-center gap-3 my-4">
+      <span class="h-[1px] flex-1 bg-amberheritage-500/40"></span>
+      <span class="text-amberheritage-600 text-sm font-extrabold">❖ الأصالة الفراتية والخدمة العصرية ❖</span>
+      <span class="h-[1px] flex-1 bg-amberheritage-500/40"></span>
+    </div>
+
+    <!-- خانتا الدخول الرئيسيتان -->
+    <div class="space-y-3.5 mb-4">
+      <!-- الخانة الأولى: الدخول للزوار -->
+      <button type="button" id="enter-visitor-btn" class="w-full text-right bg-gradient-to-l from-euphrates-900 to-euphrates-800 hover:from-euphrates-950 hover:to-euphrates-900 active:scale-[0.99] transition text-white p-4 rounded-3xl shadow-lg border border-amberheritage-500/50 flex items-center justify-between">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-amberheritage-500 text-white flex items-center justify-center text-2xl shadow-inner shrink-0">
+            🧭
+          </div>
+          <div>
+            <span class="inline-block text-[10px] font-bold bg-white/15 px-2.5 py-0.5 rounded-full mb-1">تصفح مباشر مجاني</span>
+            <h2 class="text-base font-extrabold">الدخول للزوار</h2>
+            <p class="text-[11px] text-euphrates-100">استكشف معالم الدير، المطاعم، المنيو، والأسعار فوراً</p>
+          </div>
+        </div>
+        <span class="text-xl font-bold text-amberheritage-500 pl-1">←</span>
+      </button>
+
+      <!-- الخانة الثانية: تسجيل دخول كمدير -->
+      <button type="button" id="open-admin-login-btn" class="w-full text-right bg-white hover:bg-sandstone-100 active:scale-[0.99] transition text-euphrates-900 p-4 rounded-3xl shadow-md border-2 border-sandstone-300 flex items-center justify-between">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-sandstone-100 border border-sandstone-300 text-euphrates-900 flex items-center justify-center text-2xl shrink-0">
+            🔐
+          </div>
+          <div>
+            <span class="inline-block text-[10px] font-bold bg-amberheritage-100 text-amberheritage-600 px-2.5 py-0.5 rounded-full mb-1">حسابات موثقة</span>
+            <h2 class="text-base font-extrabold">تسجيل دخول كمدير</h2>
+            <p class="text-[11px] text-gray-600">لأصحاب المطاعم والمتاجر المعتمدة والإدارة العامة</p>
+          </div>
+        </div>
+        <span class="text-xl font-bold text-euphrates-800 pl-1">←</span>
+      </button>
+    </div>
+
+    <footer class="text-center text-[11px] text-gray-500 pb-2">
+      تطبيق دليلك في الدير • توثيق وإدارة معتمدة
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. واجهة التطبيق الرئيسية (للزوار + شريط تنقل للإدارة عند تسجيل الدخول) -->
+  <!-- ===================================================================== -->
+  <section id="main-app-screen" class="hidden min-h-screen flex flex-col pb-10">
+
+    <!-- الهيدر الفراتي العلوي -->
+    <header class="sticky top-0 z-30 header-arch text-white px-4 py-3.5 rounded-b-3xl shadow-md">
+      <div class="flex items-center justify-between gap-2">
+        <!-- زر فتح القائمة الجانبية المنسدلة -->
+        <button type="button" id="open-drawer-btn" class="w-11 h-11 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 transition flex items-center justify-center border border-amberheritage-500/40" aria-label="القائمة الرئيسية">
+          <span class="text-xl">☰</span>
+        </button>
+
+        <div class="text-center flex-1">
+          <h1 class="font-heritage text-2xl font-bold leading-none text-white">دليلك في الدير</h1>
+          <p id="header-subtitle" class="text-[10px] text-amberheritage-100 font-semibold mt-1">عروس الفرات • دير الزور</p>
+        </div>
+
+        <!-- زر الرجوع لشاشة الدخول أو فتح لوحة الإدارة إن كان مسجلاً -->
+        <button type="button" id="header-role-btn" class="px-3 py-2 rounded-2xl bg-amberheritage-500 hover:bg-amberheritage-600 text-white text-[11px] font-extrabold shadow transition">
+          🔐 الإدارة
+        </button>
+      </div>
+
+      <!-- شريط البحث السريع -->
+      <div class="mt-3 relative">
+        <input
+          type="text"
+          id="global-search-input"
+          placeholder="ابحث عن معلم أثري، مطعم، حديقة، أو حي في الدير..."
+          class="w-full bg-white/95 text-euphrates-950 placeholder-gray-500 text-xs font-bold rounded-2xl py-2.5 pr-9 pl-3 focus:outline-none focus:ring-2 focus:ring-amberheritage-500"
+        />
+        <span class="absolute right-3 top-2.5 text-sm text-gray-500">🔍</span>
+      </div>
+    </header>
+
+    <!-- شريط حالة المدير النشط (يظهر فقط عند تسجيل دخول مدير عام أو صاحب متجر) -->
+    <div id="active-session-banner" class="hidden mx-4 mt-3 bg-euphrates-900 text-white px-4 py-2.5 rounded-2xl border border-amberheritage-500 flex items-center justify-between shadow-sm">
+      <div class="flex items-center gap-2">
+        <span class="text-base">🛡️</span>
+        <div>
+          <p id="session-role-title" class="text-xs font-extrabold text-amberheritage-100">وضع الإدارة نشط</p>
+          <p id="session-role-sub" class="text-[10px] text-euphrates-100">مرحباً بك</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" id="open-my-dashboard-btn" class="bg-amberheritage-500 hover:bg-amberheritage-600 text-white text-[11px] font-extrabold px-3 py-1.5 rounded-xl transition">
+          لوحة التحكم
+        </button>
+        <button type="button" id="logout-session-btn" class="bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl transition">
+          خروج
+        </button>
+      </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="px-4 pt-4 flex-1">
+
+      <!-- بطاقة ترحيبية تراثية مصغرة -->
+      <div id="hero-banner-card" class="relative rounded-3xl overflow-hidden shadow-md border border-sandstone-300 mb-4">
+        <img
+          src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80"
+          alt="ضفاف الفرات"
+          class="w-full h-36 object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-l from-euphrates-950/90 via-euphrates-900/70 to-transparent"></div>
+        <div class="absolute inset-0 p-4 flex flex-col justify-center text-white">
+          <span class="inline-block w-fit bg-amberheritage-500 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full mb-1.5">
+            اكتشف دير الزور
+          </span>
+          <h2 id="current-category-title" class="text-lg font-extrabold leading-snug">جميع المعالم والوجهات</h2>
+          <p id="current-category-desc" class="text-[11px] text-sandstone-100 mt-0.5 max-w-[260px]">
+            افتح القائمة الجانبية ☰ للتنقل بين المعالم الأثرية، الحدائق، المطاعم، والبقاليات.
+          </p>
+        </div>
+      </div>
+
+      <!-- أزرار اختصار سريعة للأقسام -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3">
+        <button type="button" data-cat="all" class="quick-cat-btn bg-euphrates-900 text-white text-xs font-extrabold px-3.5 py-2 rounded-2xl shrink-0 shadow-xs transition">
+          ✨ الكل
+        </button>
+        <button type="button" data-cat="historical" class="quick-cat-btn bg-white text-euphrates-900 border border-sandstone-300 text-xs font-bold px-3.5 py-2 rounded-2xl shrink-0 transition">
+          🏛️ معالم أثرية
+        </button>
+        <button type="button" data-cat="tourism" class="quick-cat-btn bg-white text-euphrates-900 border border-sandstone-300 text-xs font-bold px-3.5 py-2 rounded-2xl shrink-0 transition">
+          🌳 سياحة وحدائق
+        </button>
+        <button type="button" data-cat="restaurants" class="quick-cat-btn bg-white text-euphrates-900 border border-sandstone-300 text-xs font-bold px-3.5 py-2 rounded-2xl shrink-0 transition">
+          🍽️ مطاعم
+        </button>
+        <button type="button" data-cat="cafes" class="quick-cat-btn bg-white text-euphrates-900 border border-sandstone-300 text-xs font-bold px-3.5 py-2 rounded-2xl shrink-0 transition">
+          ☕ كافيتريات
+        </button>
+        <button type="button" data-cat="groceries" class="quick-cat-btn bg-white text-euphrates-900 border border-sandstone-300 text-xs font-bold px-3.5 py-2 rounded-2xl shrink-0 transition">
+          🛒 بقاليات
+        </button>
+        <button type="button" data-cat="shops" class="quick-cat-btn bg-white text-euphrates-900 border border-sandstone-300 text-xs font-bold px-3.5 py-2 rounded-2xl shrink-0 transition">
+          🏪 متاجر أخرى
+        </button>
+      </div>
+
+      <!-- شبكة عرض المعالم والمطاعم والمتاجر -->
+      <div id="places-list-container" class="space-y-3.5"></div>
+
+    </main>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. القائمة الجانبية المنسدلة (Side Drawer) -->
+  <!-- ===================================================================== -->
+  <div id="side-drawer-overlay" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs drawer-backdrop">
+    <aside id="side-drawer-panel" class="w-[82%] max-w-[330px] h-full bg-sandstone-50 shadow-2xl border-l-2 border-amberheritage-500 flex flex-col justify-between p-4 overflow-y-auto">
+      <div>
+        <!-- رأس القائمة الجانبية -->
+        <div class="bg-euphrates-900 text-white p-4 rounded-3xl mb-4 border border-amberheritage-500/50 relative overflow-hidden">
+          <div class="flex items-center justify-between relative z-10">
+            <div>
+              <h2 class="font-heritage text-2xl font-bold">دليلك في الدير</h2>
+              <p class="text-[11px] text-amberheritage-100">أقسام ومعالم دير الزور</p>
+            </div>
+            <button type="button" id="close-drawer-btn" class="w-8 h-8 rounded-full bg-white/15 text-white font-bold flex items-center justify-center">✕</button>
+          </div>
+          <div class="absolute -left-3 -bottom-3 text-6xl opacity-15">🌉</div>
+        </div>
+
+        <!-- عناصر القائمة المنسدلة -->
+        <p class="text-[11px] font-extrabold text-gray-500 px-2 mb-2">اختر القسم المطلوب:</p>
+        <nav class="space-y-1.5">
+          <button type="button" data-drawer-cat="all" class="drawer-cat-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl bg-euphrates-900 text-white text-xs font-extrabold transition">
+            <span class="flex items-center gap-2.5"><span class="text-lg">✨</span> جميع الأقسام والمعالم</span>
+            <span id="count-all" class="bg-white/20 px-2 py-0.5 rounded-full text-[10px]">0</span>
+          </button>
+
+          <button type="button" data-drawer-cat="historical" class="drawer-cat-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl hover:bg-sandstone-100 text-euphrates-900 text-xs font-bold transition">
+            <span class="flex items-center gap-2.5"><span class="text-lg">🏛️</span> المعالم الأثرية والتاريخية</span>
+            <span id="count-historical" class="bg-sandstone-200 text-euphrates-900 px-2 py-0.5 rounded-full text-[10px]">0</span>
+          </button>
+
+          <button type="button" data-drawer-cat="tourism" class="drawer-cat-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl hover:bg-sandstone-100 text-euphrates-900 text-xs font-bold transition">
+            <span class="flex items-center gap-2.5"><span class="text-lg">🌳</span> الأماكن السياحية والحدائق</span>
+            <span id="count-tourism" class="bg-sandstone-200 text-euphrates-900 px-2 py-0.5 rounded-full text-[10px]">0</span>
+          </button>
+
+          <button type="button" data-drawer-cat="restaurants" class="drawer-cat-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl hover:bg-sandstone-100 text-euphrates-900 text-xs font-bold transition">
+            <span class="flex items-center gap-2.5"><span class="text-lg">🍽️</span> المطاعم والمأكولات</span>
+            <span id="count-restaurants" class="bg-sandstone-200 text-euphrates-900 px-2 py-0.5 rounded-full text-[10px]">0</span>
+          </button>
+
+          <button type="button" data-drawer-cat="cafes" class="drawer-cat-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl hover:bg-sandstone-100 text-euphrates-900 text-xs font-bold transition">
+            <span class="flex items-center gap-2.5"><span class="text-lg">☕</span> الكافيتريات والمقاهي</span>
+            <span id="count-cafes" class="bg-sandstone-200 text-euphrates-900 px-2 py-0.5 rounded-full text-[10px]">0</span>
+          </button>
+
+          <button type="button" data-drawer-cat="groceries" class="drawer-cat-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl hover:bg-sandstone-100 text-euphrates-900 text-xs font-bold transition">
+            <span class="flex items-center gap-2.5"><span class="text-lg">🛒</span> البقاليات والسوبرماركت</span>
+            <span id="count-groceries" class="bg-sandstone-200 text-euphrates-900 px-2 py-0.5 rounded-full text-[10px]">0</span>
+          </button>
+
+          <button type="button" data-drawer-cat="shops" class="drawer-cat-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl hover:bg-sandstone-100 text-euphrates-900 text-xs font-bold transition">
+            <span class="flex items-center gap-2.5"><span class="text-lg">🏪</span> المتاجر والخدمات</span>
+            <span id="count-shops" class="bg-sandstone-200 text-euphrates-900 px-2 py-0.5 rounded-full text-[10px]">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-sandstone-200 space-y-2">
+        <button type="button" id="drawer-switch-welcome-btn" class="w-full bg-sandstone-100 hover:bg-sandstone-200 text-euphrates-900 text-xs font-extrabold py-2.5 rounded-2xl transition">
+          🏠 العودة لشاشة الدخول الرئيسية
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. الصفحة المنبثقة لتفاصيل المعلم / المطعم / المتجر والمنيو -->
+  <!-- ===================================================================== -->
+  <div id="place-details-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end justify-center">
+    <div class="bg-sandstone-50 w-full max-w-[480px] rounded-t-3xl max-h-[92vh] flex flex-col shadow-2xl modal-animate overflow-hidden border-t-2 border-amberheritage-500">
+      <!-- صورة الغلاف العلوية -->
+      <div class="relative h-52 shrink-0">
+        <img id="detail-cover-img" src="" alt="صورة المكان" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-euphrates-950 via-euphrates-900/35 to-transparent"></div>
+        <button type="button" id="close-place-detail-btn" class="absolute top-3.5 left-3.5 w-9 h-9 rounded-full bg-black/55 text-white font-extrabold flex items-center justify-center backdrop-blur-xs">
+          ✕
+        </button>
+        <span id="detail-badge" class="absolute top-3.5 right-3.5 bg-amberheritage-500 text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow">
+          قسم
+        </span>
+        <div class="absolute bottom-3.5 right-4 left-4 text-white">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="bg-palm-700 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">✓ موثق في الدليل</span>
+            <span id="detail-hours-badge" class="bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">مفتوح</span>
+          </div>
+          <h2 id="detail-name" class="text-xl font-extrabold leading-tight">اسم المكان</h2>
+          <p id="detail-address" class="text-xs text-sandstone-100 mt-0.5">📍 العنوان</p>
+        </div>
+      </div>
+
+      <!-- محتوى الصفحة المنبثقة -->
+      <div class="p-4 overflow-y-auto flex-1 space-y-4 no-scrollbar">
+        <!-- نبذة عن المكان -->
+        <div class="bg-white p-3.5 rounded-2xl border border-sandstone-200">
+          <h3 class="text-xs font-extrabold text-euphrates-900 mb-1">نبذة وتفاصيل:</h3>
+          <p id="detail-desc" class="text-xs text-gray-700 leading-relaxed"></p>
+        </div>
+
+        <!-- أزرار التواصل السريع (واتساب / خريطة) -->
+        <div id="detail-contact-actions" class="grid grid-cols-2 gap-2.5">
+          <a id="detail-whatsapp-link" href="#" target="_blank" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-extrabold py-3 rounded-2xl flex items-center justify-center gap-1.5 shadow-sm transition">
+            <span>📲 تواصل واتساب</span>
+          </a>
+          <a id="detail-map-link" href="#" target="_blank" class="bg-euphrates-900 hover:bg-euphrates-800 text-white text-xs font-extrabold py-3 rounded-2xl flex items-center justify-center gap-1.5 shadow-sm transition">
+            <span>🗺️ الموقع على الخريطة</span>
+          </a>
+        </div>
+
+        <!-- معرض صور المكان (إن وجدت صور إضافية) -->
+        <div id="detail-gallery-section" class="hidden space-y-2">
+          <h3 class="text-xs font-extrabold text-euphrates-900">📸 صور المكان والأجواء:</h3>
+          <div id="detail-gallery-grid" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <!-- قائمة الطعام / المنتجات والأسعار -->
+        <div id="detail-menu-section" class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 id="detail-menu-title" class="text-sm font-extrabold text-euphrates-900">🍽️ قائمة الطعام والأسعار</h3>
+            <span id="detail-menu-count" class="text-[11px] font-bold text-amberheritage-600 bg-amberheritage-100 px-2.5 py-0.5 rounded-full">0 أصناف</span>
+          </div>
+          <div id="detail-menu-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. نافذة تسجيل دخول الإدارة (الإدارة العامة + أصحاب المحلات) -->
+  <!-- ===================================================================== -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[390px] rounded-3xl p-5 shadow-2xl border-2 border-amberheritage-500/50 modal-animate">
+      <div class="flex items-center justify-between pb-3 border-b border-sandstone-200 mb-3">
+        <div>
+          <h3 class="text-base font-extrabold text-euphrates-900">🔐 تسجيل دخول الإدارة</h3>
+          <p class="text-[11px] text-gray-500">أدخل اسم المستخدم وكلمة المرور المخصصة لك</p>
+        </div>
+        <button type="button" id="close-login-modal-btn" class="w-8 h-8 rounded-full bg-sandstone-100 text-gray-600 font-bold">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-euphrates-900 mb-1">اسم المستخدم (Username):</label>
+          <input type="text" id="login-username-input" placeholder="مثال: admin أو forat_rest" class="w-full px-3.5 py-2.5 rounded-2xl border border-sandstone-300 text-xs font-bold text-left focus:outline-none focus:border-euphrates-800" dir="ltr" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-euphrates-900 mb-1">كلمة المرور (Password):</label>
+          <input type="password" id="login-password-input" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-2xl border border-sandstone-300 text-xs font-bold text-left focus:outline-none focus:border-euphrates-800" dir="ltr" />
+        </div>
+
+        <p id="login-error-msg" class="hidden text-xs text-red-600 font-bold text-center bg-red-50 py-2 rounded-xl">
+          بيانات الدخول غير صحيحة، تأكد من اسم المستخدم وكلمة المرور.
+        </p>
+
+        <button type="button" id="submit-admin-login-btn" class="w-full bg-euphrates-900 hover:bg-euphrates-950 text-white text-xs font-extrabold py-3.5 rounded-2xl shadow-md transition">
+          دخول لوحة الإدارة
+        </button>
+
+        <!-- بطاقة مساعدة للاختبار السريع -->
+        <div class="bg-sandstone-50 p-3 rounded-2xl border border-sandstone-200 text-[11px] text-gray-600 space-y-1">
+          <p class="font-extrabold text-euphrates-900">حسابات جاهزة للتجربة المباشرة:</p>
+          <p>• <b>الإدارة العامة (أنت):</b> <code dir="ltr" class="bg-white px-1.5 py-0.5 rounded border">admin</code> / <code dir="ltr" class="bg-white px-1.5 py-0.5 rounded border">1994</code></p>
+          <p>• <b>مدير مطعم الفرات:</b> <code dir="ltr" class="bg-white px-1.5 py-0.5 rounded border">forat_rest</code> / <code dir="ltr" class="bg-white px-1.5 py-0.5 rounded border">1122</code></p>
+          <p>• <b>مدير بقالية الخير:</b> <code dir="ltr" class="bg-white px-1.5 py-0.5 rounded border">khair_shop</code> / <code dir="ltr" class="bg-white px-1.5 py-0.5 rounded border">3344</code></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. لوحة الإدارة العامة الكبيرة (Super Admin Dashboard — لك أنت) -->
+  <!-- ===================================================================== -->
+  <div id="super-admin-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-end justify-center">
+    <div class="bg-sandstone-50 w-full max-w-[480px] rounded-t-3xl max-h-[94vh] flex flex-col shadow-2xl modal-animate border-t-4 border-amberheritage-500">
+      <div class="bg-euphrates-950 text-white p-4 rounded-t-3xl flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-extrabold bg-amberheritage-500 px-2.5 py-0.5 rounded-full">الإدارة الرئيسية الشاملة</span>
+          <h3 class="text-base font-extrabold mt-1">👑 لوحة تحكم مدير التطبيق</h3>
+        </div>
+        <button type="button" id="close-super-admin-btn" class="w-8 h-8 rounded-full bg-white/15 text-white font-bold">✕</button>
+      </div>
+
+      <!-- تبويبات الإدارة العامة -->
+      <div class="grid grid-cols-2 gap-2 p-3 bg-white border-b border-sandstone-200">
+        <button type="button" id="super-tab-create" class="super-tab-btn bg-euphrates-900 text-white text-xs font-extrabold py-2.5 rounded-xl transition">
+          ➕ تأسيس معلم أو متجر جديد
+        </button>
+        <button type="button" id="super-tab-manage" class="super-tab-btn bg-sandstone-100 text-euphrates-900 text-xs font-extrabold py-2.5 rounded-xl transition">
+          📋 إدارة المتاجر والحسابات
+        </button>
+      </div>
+
+      <div class="p-4 overflow-y-auto flex-1 space-y-4 no-scrollbar">
+
+        <!-- القسم الأول: إنشاء وتوثيق مكان جديد + توليد حساب لصاحبه -->
+        <div id="super-panel-create" class="space-y-3">
+          <div class="bg-white p-4 rounded-3xl border border-sandstone-200 shadow-xs space-y-3">
+            <h4 class="text-xs font-extrabold text-euphrates-900 border-b border-sandstone-100 pb-2">1. بيانات المعلم أو المنشأة الموثقة</h4>
+
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600 mb-1">القسم:</label>
+              <select id="sa-category" class="w-full px-3 py-2.5 rounded-xl border border-sandstone-300 text-xs font-bold bg-white">
+                <option value="restaurants">🍽️ مطعم</option>
+                <option value="cafes">☕ كافيتريا / مقهى</option>
+                <option value="groceries">🛒 بقالية / سوبرماركت</option>
+                <option value="shops">🏪 متجر / خدمة أخرى</option>
+                <option value="historical">🏛️ معلم أثري وتاريخي (بدون حساب تاجر)</option>
+                <option value="tourism">🌳 مكان سياحي / حديقة (بدون حساب تاجر)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600 mb-1">اسم المكان / المطعم / المعلم:</label>
+              <input type="text" id="sa-name" placeholder="مثال: مطعم ليالي الفرات" class="w-full px-3 py-2.5 rounded-xl border border-sandstone-300 text-xs font-bold" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600 mb-1">العنوان / الحي في دير الزور:</label>
+              <input type="text" id="sa-address" placeholder="مثال: حي الجورة - قرب دوار الدلة" class="w-full px-3 py-2.5 rounded-xl border border-sandstone-300 text-xs font-bold" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600 mb-1">وصف مختصر:</label>
+              <textarea id="sa-desc" rows="2" placeholder="نبذة عن المكان أو الخدمات المقدمة..." class="w-full px-3 py-2 rounded-xl border border-sandstone-300 text-xs"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600 mb-1">صورة الغلاف الرئيسية (من هاتفك أو رابط):</label>
+              <div class="flex items-center gap-2">
+                <label class="cursor-pointer bg-euphrates-100 hover:bg-euphrates-200 text-euphrates-900 text-xs font-extrabold px-3.5 py-2.5 rounded-xl border border-euphrates-700/20 shrink-0">
+                  📷 اختر صورة من الجهاز
+                  <input type="file" id="sa-cover-file" accept="image/*" class="hidden" />
+                </label>
+                <span id="sa-cover-status" class="text-[11px] text-gray-500 truncate">لم يتم اختيار صورة بعد</span>
+              </div>
+              <img id="sa-cover-preview" src="" alt="" class="hidden mt-2 w-full h-32 object-cover rounded-2xl border border-sandstone-300" />
+            </div>
+
+            <div id="sa-merchant-credentials-box" class="bg-amberheritage-100/70 p-3.5 rounded-2xl border border-amberheritage-500/40 space-y-2.5">
+              <h5 class="text-xs font-extrabold text-amberheritage-600">2. تخصيص حساب المدير المبسط لصاحب العمل</h5>
+              <p class="text-[10px] text-gray-600">أنشئ اسم مستخدم وكلمة سر لتسليمهما لصاحب المحل لإدارة صفحته فقط:</p>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-gray-700 mb-1">اسم المستخدم (انجليزي):</label>
+                  <input type="text" id="sa-owner-user" placeholder="maysaloon_cafe" class="w-full px-2.5 py-2 rounded-xl bg-white border border-sandstone-300 text-xs font-bold text-left" dir="ltr" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-gray-700 mb-1">كلمة المرور:</label>
+                  <input type="text" id="sa-owner-pass" placeholder="5566" class="w-full px-2.5 py-2 rounded-xl bg-white border border-sandstone-300 text-xs font-bold text-left" dir="ltr" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold text-gray-700 mb-1">رقم واتساب المكان (اختياري):</label>
+                <input type="text" id="sa-whatsapp" placeholder="9639XXXXXXXX" class="w-full px-2.5 py-2 rounded-xl bg-white border border-sandstone-300 text-xs font-bold text-left" dir="ltr" />
+              </div>
+            </div>
+
+            <button type="button" id="sa-create-submit-btn" class="w-full bg-euphrates-900 hover:bg-euphrates-950 text-white text-xs font-extrabold py-3.5 rounded-2xl shadow-md transition">
+              ✅ اعتماد وتوثيق المكان في الدليل
+            </button>
+          </div>
+        </div>
+
+        <!-- القسم الثاني: قائمة جميع الأماكن والحسابات المنشأة -->
+        <div id="super-panel-manage" class="hidden space-y-3">
+          <div id="sa-places-manage-list" class="space-y-2.5"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 7. لوحة الإدارة المبسطة لصاحب المطعم / البقالية / المتجر -->
+  <!-- ===================================================================== -->
+  <div id="owner-admin-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-end justify-center">
+    <div class="bg-sandstone-50 w-full max-w-[480px] rounded-t-3xl max-h-[94vh] flex flex-col shadow-2xl modal-animate border-t-4 border-palm-700">
+      <div class="bg-euphrates-900 text-white p-4 rounded-t-3xl flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-extrabold bg-palm-700 px-2.5 py-0.5 rounded-full">لوحة إدارة صاحب المنشأة</span>
+          <h3 id="oa-header-place-name" class="text-base font-extrabold mt-1">إدارة المتجر</h3>
+        </div>
+        <button type="button" id="close-owner-admin-btn" class="w-8 h-8 rounded-full bg-white/15 text-white font-bold">✕</button>
+      </div>
+
+      <div class="p-4 overflow-y-auto flex-1 space-y-4 no-scrollbar">
+
+        <!-- 1. معلومات المكان وصورة الغلاف -->
+        <div class="bg-white p-4 rounded-3xl border border-sandstone-200 space-y-3">
+          <h4 class="text-xs font-extrabold text-euphrates-900">1. بيانات المكان وصورة الواجهة</h4>
+
+          <div>
+            <label class="block text-[11px] font-bold text-gray-600 mb-1">اسم المطعم أو المتجر:</label>
+            <input type="text" id="oa-place-name" class="w-full px-3 py-2 rounded-xl border border-sandstone-300 text-xs font-bold" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600 mb-1">العنوان / الحي:</label>
+              <input type="text" id="oa-place-address" class="w-full px-3 py-2 rounded-xl border border-sandstone-300 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600 mb-1">رقم الواتساب:</label>
+              <input type="text" id="oa-place-whatsapp" class="w-full px-3 py-2 rounded-xl border border-sandstone-300 text-xs font-bold text-left" dir="ltr" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-gray-600 mb-1">وصف المكان وأوقات العمل:</label>
+            <textarea id="oa-place-desc" rows="2" class="w-full px-3 py-2 rounded-xl border border-sandstone-300 text-xs"></textarea>
+          </div>
+
+          <!-- تغيير صورة واجهة المكان -->
+          <div>
+            <label class="block text-[11px] font-bold text-gray-600 mb-1">تحديث صورة الواجهة الرئيسية:</label>
+            <div class="flex items-center gap-3">
+              <img id="oa-cover-preview" src="" alt="صورة الواجهة" class="w-16 h-16 rounded-2xl object-cover border border-sandstone-300 shrink-0" />
+              <label class="cursor-pointer flex-1 bg-euphrates-50 hover:bg-euphrates-100 text-euphrates-900 border border-euphrates-700/30 text-xs font-extrabold py-3 px-3 rounded-2xl text-center transition">
+                📷 رفع صورة جديدة للمكان
+                <input type="file" id="oa-cover-file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- إضافة صور لمعرض المكان / الأجواء -->
+          <div class="pt-2 border-t border-sandstone-100">
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-[11px] font-bold text-gray-600">معرض صور المكان والأطباق:</label>
+              <label class="cursor-pointer bg-amberheritage-500 hover:bg-amberheritage-600 text-white text-[11px] font-extrabold px-3 py-1.5 rounded-xl transition">
+                + إضافة صورة للمعرض
+                <input type="file" id="oa-gallery-file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <div id="oa-gallery-list" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          </div>
+        </div>
+
+        <!-- 2. إضافة صنف جديد (وجبة / مشروب / منتج) مع صورته -->
+        <div class="bg-white p-4 rounded-3xl border border-sandstone-200 space-y-2.5">
+          <h4 class="text-xs font-extrabold text-euphrates-900">2. إضافة وجبة أو منتج جديد للقائمة</h4>
+
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="oa-new-item-name" placeholder="اسم الصنف (مثال: كباب ديري)" class="px-3 py-2 rounded-xl border border-sandstone-300 text-xs font-bold" />
+            <input type="text" id="oa-new-item-price" placeholder="السعر (مثال: 35,000 ل.س)" class="px-3 py-2 rounded-xl border border-sandstone-300 text-xs font-bold" />
+          </div>
+
+          <input type="text" id="oa-new-item-desc" placeholder="وصف الصنف أو مكوناته باختصار" class="w-full px-3 py-2 rounded-xl border border-sandstone-300 text-xs" />
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <label class="cursor-pointer bg-sandstone-100 hover:bg-sandstone-200 text-euphrates-900 text-xs font-bold px-3 py-2 rounded-xl border border-sandstone-300 flex items-center gap-1.5">
+              <span>🖼️ صورة للصنف</span>
+              <input type="file" id="oa-new-item-file" accept="image/*" class="hidden" />
+            </label>
+            <span id="oa-new-item-img-status" class="text-[11px] text-gray-500 flex-1 truncate">بدون صورة</span>
+            <button type="button" id="oa-add-item-btn" class="bg-palm-700 hover:bg-euphrates-900 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl transition shrink-0">
+              + إضافة
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. تعديل القائمة الحالية والأسعار والصور -->
+        <div class="bg-white p-4 rounded-3xl border border-sandstone-200 space-y-2.5">
+          <h4 class="text-xs font-extrabold text-euphrates-900">3. الأصناف والأسعار الحالية (تعديل فوري)</h4>
+          <div id="oa-items-list" class="space-y-2.5"></div>
+        </div>
+
+      </div>
+
+      <div class="p-3.5 bg-white border-t border-sandstone-200">
+        <button type="button" id="oa-save-all-btn" class="w-full bg-euphrates-900 hover:bg-euphrates-950 text-white text-xs font-extrabold py-3.5 rounded-2xl shadow-md transition">
+          💾 حفظ ونشر التعديلات على صفحتي الآن
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  const CATEGORY_META = {
+    all: {
+      label: 'جميع المعالم والوجهات',
+      desc: 'استكشف معالم دير الزور الأثرية، الحدائق، المطاعم، الكافيتريات، والمتاجر الموثقة.',
+      icon: '✨'
+    },
+    historical: {
+      label: 'المعالم الأثرية والتاريخية',
+      desc: 'شواهد عريقة تحكي تاريخ دير الزور ووادي الفرات عبر العصور.',
+      icon: '🏛️'
+    },
+    tourism: {
+      label: 'الأماكن السياحية والحدائق',
+      desc: 'متنزهات عائلية وإطلالات ساحرة على ضفاف نهر الفرات.',
+      icon: '🌳'
+    },
+    restaurants: {
+      label: 'المطاعم والمأكولات',
+      desc: 'أشهى المأكولات الديرية الأصيلة والمشويات والوجبات السريعة مع قوائم الأسعار.',
+      icon: '🍽️'
+    },
+    cafes: {
+      label: 'الكافيتريات والمقاهي',
+      desc: 'جلسات هادئة، قهوة عربية، مشروبات ساخنة وباردة، وأراكيل.',
+      icon: '☕'
+    },
+    groceries: {
+      label: 'البقاليات والسوبرماركت',
+      desc: 'مواد غذائية، خضار وفواكه طازجة، ومستلزمات المنزل اليومية.',
+      icon: '🛒'
+    },
+    shops: {
+      label: 'المتاجر والخدمات',
+      desc: 'محلات تجارية وخدمات متنوعة موثقة في أحياء دير الزور.',
+      icon: '🏪'
+    }
+  };
+
+  const DEFAULT_PLACES = [
+    {
+      id: 'place_bridge',
+      category: 'historical',
+      name: 'جسر دير الزور المعلق',
+      address: 'ضفاف نهر الفرات - وسط دير الزور',
+      desc: 'الرمز المعماري والتاريخي الأشهر لعروس الفرات، يربط ضفتي النهر ويشكل مقصداً للتنزه والتصوير التذكاري.',
+      coverImg: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=80',
+      gallery: [],
+      whatsapp: '',
+      hours: 'مفتوح للزيارة دائماً',
+      ownerUser: '',
+      ownerPass: '',
+      items: []
+    },
+    {
+      id: 'place_park',
+      category: 'tourism',
+      name: 'حديقة الكورنيش وضفاف الفرات',
+      address: 'شارع الكورنيش النهري - دير الزور',
+      desc: 'مساحات خضراء وجلسات عائلية مطلة مباشرة على مياه نهر الفرات، مثالية للجلسات المسائية والعائلات.',
+      coverImg: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80',
+      gallery: [],
+      whatsapp: '',
+      hours: '08:00 ص - 12:00 م',
+      ownerUser: '',
+      ownerPass: '',
+      items: []
+    },
+    {
+      id: 'place_forat_rest',
+      category: 'restaurants',
+      name: 'مطعم ليالي الفرات للمشويات والمأكولات الديرية',
+      address: 'حي القصور - الشارع العام - دير الزور',
+      desc: 'نقدم أشهى المشويات الحلبية والديرية، الفوارغ، الثريد الديري، والوجبات العائلية بجلسات تراثية راقية.',
+      coverImg: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80',
+      gallery: [
+        'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
+        'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=600&q=80'
+      ],
+      whatsapp: '963900000001',
+      hours: '11:00 ص - 01:00 ص',
+      ownerUser: 'forat_rest',
+      ownerPass: '1122',
+      items: [
+        {
+          id: 101,
+          name: 'كيلو مشاوي مشكلة ديرية',
+          price: '120,000 ل.س',
+          desc: 'كباب لحم غنم، شقف، شيش طاووق مع مقبلات وخبز ساخن.',
+          img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80',
+          available: true
+        },
+        {
+          id: 102,
+          name: 'وجبة شاورما عربي دبل',
+          price: '32,000 ل.س',
+          desc: 'تقدم مع بطاطا مقلية، مثومة، ومخلل.',
+          img: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=400&q=80',
+          available: true
+        },
+        {
+          id: 103,
+          name: 'عصير ليمون ونعناع طازج',
+          price: '12,000 ل.س',
+          desc: 'منعش ومحضّر من الليمون الطبيعي.',
+          img: '',
+          available: true
+        }
+      ]
+    },
+    {
+      id: 'place_dallah_cafe',
+      category: 'cafes',
+      name: 'كافيتريا الدلة التراثية',
+      address: 'قرب دوار الدلة - دير الزور',
+      desc: 'قهوة عربية أصيلة على الحطب، مشروبات ساخنة، عصائر فريش، وجلسات شبابية وعائلية هادئة.',
+      coverImg: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80',
+      gallery: [],
+      whatsapp: '963900000002',
+      hours: '09:00 ص - 02:00 ص',
+      ownerUser: 'dallah_cafe',
+      ownerPass: '2233',
+      items: [
+        {
+          id: 201,
+          name: 'دلة قهوة عربية بالهيل',
+          price: '25,000 ل.س',
+          desc: 'تكفي 4 أشخاص مع تمر فاخر.',
+          img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80',
+          available: true
+        },
+        {
+          id: 202,
+          name: 'موهيتو فواكه استوائية',
+          price: '18,000 ل.س',
+          desc: 'مشروب بارد منعش بالنعناع والليمون.',
+          img: '',
+          available: true
+        }
+      ]
+    },
+    {
+      id: 'place_khair_grocery',
+      category: 'groceries',
+      name: 'بقالية وسوبرماركت الخير',
+      address: 'حي الجورة - شارع التكايا - دير الزور',
+      desc: 'جميع المواد الغذائية، الألبان والأجبان، المعلبات، والخضار الطازجة بأسعار منافسة وتوصيل ضمن الحي.',
+      coverImg: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80',
+      gallery: [],
+      whatsapp: '963900000003',
+      hours: '07:30 ص - 11:30 م',
+      ownerUser: 'khair_shop',
+      ownerPass: '3344',
+      items: [
+        {
+          id: 301,
+          name: 'زيت زيتون بلدي (1 لتر)',
+          price: '65,000 ل.س',
+          desc: 'عصرة أولى صافي ومضمون.',
+          img: '',
+          available: true
+        },
+        {
+          id: 302,
+          name: 'جبنة بلدية ديرية (كيلو)',
+          price: '55,000 ل.س',
+          desc: 'طازجة يومياً من الريف الفراتي.',
+          img: '',
+          available: true
+        }
+      ]
+    }
+  ];
+
+  const SUPER_ADMIN = {
+    username: 'admin',
+    password: '1994'
+  };
+
+  let placesData = [];
+  let currentCategory = 'all';
+  let currentSearch = '';
+  let currentSession = null; // { role: 'super' } أو { role: 'owner', placeId: '...' }
+  let saUploadedCover = '';
+  let oaNewItemUploadedImg = '';
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function loadStorage() {
+    try {
+      const raw = localStorage.getItem('deir_guide_places_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          placesData = parsed;
+          return;
+        }
+      }
+    } catch (e) {}
+    placesData = JSON.parse(JSON.stringify(DEFAULT_PLACES));
+    saveStorage();
+  }
+
+  function saveStorage() {
+    try {
+      localStorage.setItem('deir_guide_places_v1', JSON.stringify(placesData));
+    } catch (e) {
+      alert('تنبيه: مساحة التخزين المحلية ممتلئة بسبب حجم الصور، حاول استخدام صور أصغر حجماً.');
+    }
+  }
+
+  // ضغط الصور المرفوعة من الهاتف حتى لا تمتلئ الذاكرة وتبقى سريعة جداً
+  function compressImageFile(file, maxWidth, callback) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      const img = new Image();
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        let width = img.width;
+        let height = img.height;
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+        callback(compressedDataUrl);
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function updateCategoryCounts() {
+    const counts = {
+      all: placesData.length,
+      historical: 0,
+      tourism: 0,
+      restaurants: 0,
+      cafes: 0,
+      groceries: 0,
+      shops: 0
+    };
+    placesData.forEach(function (p) {
+      if (counts[p.category] !== undefined) {
+        counts[p.category] += 1;
+      }
+    });
+    Object.keys(counts).forEach(function (key) {
+      const el = document.getElementById('count-' + key);
+      if (el) el.textContent = counts[key];
+    });
+  }
+
+  function selectCategory(cat) {
+    currentCategory = cat || 'all';
+    const meta = CATEGORY_META[currentCategory] || CATEGORY_META.all;
+    document.getElementById('current-category-title').textContent = meta.label;
+    document.getElementById('current-category-desc').textContent = meta.desc;
+
+    document.querySelectorAll('.quick-cat-btn').forEach(function (btn) {
+      const isMatch = btn.getAttribute('data-cat') === currentCategory;
+      btn.className = isMatch
+        ? 'quick-cat-btn bg-euphrates-900 text-white text-xs font-extrabold px-3.5 py-2 rounded-2xl shrink-0 shadow-xs transition'
+        : 'quick-cat-btn bg-white text-euphrates-900 border border-sandstone-300 text-xs font-bold px-3.5 py-2 rounded-2xl shrink-0 transition';
+    });
+
+    document.querySelectorAll('.drawer-cat-btn').forEach(function (btn) {
+      const isMatch = btn.getAttribute('data-drawer-cat') === currentCategory;
+      btn.className = isMatch
+        ? 'drawer-cat-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl bg-euphrates-900 text-white text-xs font-extrabold transition'
+        : 'drawer-cat-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl hover:bg-sandstone-100 text-euphrates-900 text-xs font-bold transition';
+    });
+
+    renderPlacesList();
+  }
+
+  function renderPlacesList() {
+    updateCategoryCounts();
+    const container = document.getElementById('places-list-container');
+    const q = currentSearch.trim().toLowerCase();
+
+    const filtered = placesData.filter(function (place) {
+      const catOk = currentCategory === 'all' || place.category === currentCategory;
+      const searchOk = !q ||
+        place.name.toLowerCase().includes(q) ||
+        place.address.toLowerCase().includes(q) ||
+        place.desc.toLowerCase().includes(q);
+      return catOk && searchOk;
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML =
+        '<div class="bg-white p-8 rounded-3xl border border-sandstone-200 text-center space-y-2">' +
+          '<p class="text-3xl">🏜️</p>' +
+          '<p class="text-sm font-extrabold text-euphrates-900">لا توجد نتائج مطابقة حالياً</p>' +
+          '<p class="text-xs text-gray-500">جرّب البحث بكلمة أخرى أو اختر قسماً آخر من القائمة الجانبية.</p>' +
+        '</div>';
+      return;
+    }
+
+    container.innerHTML = filtered.map(function (place) {
+      const meta = CATEGORY_META[place.category] || CATEGORY_META.shops;
+      const itemsCount = Array.isArray(place.items) ? place.items.length : 0;
+      const isLandmark = place.category === 'historical' || place.category === 'tourism';
+
+      return (
+        '<article data-place-id="' + escapeHtml(place.id) + '" class="place-card cursor-pointer bg-white rounded-3xl overflow-hidden border border-sandstone-200 shadow-sm hover:shadow-md active:scale-[0.99] transition">' +
+          '<div class="relative h-40">' +
+            '<img src="' + escapeHtml(place.coverImg || 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80') + '" alt="' + escapeHtml(place.name) + '" class="w-full h-full object-cover" />' +
+            '<div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>' +
+            '<span class="absolute top-3 right-3 bg-euphrates-900/90 text-amberheritage-100 text-[10px] font-extrabold px-2.5 py-1 rounded-full border border-amberheritage-500/40">' +
+              meta.icon + ' ' + escapeHtml(meta.label) +
+            '</span>' +
+            '<span class="absolute top-3 left-3 bg-palm-700/95 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">' +
+              '✓ موثق' +
+            '</span>' +
+            '<div class="absolute bottom-3 right-3.5 left-3.5 text-white">' +
+              '<h3 class="text-base font-extrabold leading-snug">' + escapeHtml(place.name) + '</h3>' +
+              '<p class="text-[11px] text-sandstone-100 mt-0.5">📍 ' + escapeHtml(place.address) + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="p-3.5 flex items-center justify-between gap-2">' +
+            '<p class="text-xs text-gray-600 line-clamp-1 flex-1">' + escapeHtml(place.desc) + '</p>' +
+            '<span class="shrink-0 bg-amberheritage-100 text-amberheritage-600 text-[11px] font-extrabold px-3 py-1.5 rounded-xl">' +
+              (isLandmark ? 'التفاصيل ←' : (itemsCount > 0 ? 'القائمة (' + itemsCount + ') ←' : 'التفاصيل ←')) +
+            '</span>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+
+    container.querySelectorAll('.place-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        openPlaceDetailsModal(card.getAttribute('data-place-id'));
+      });
+    });
+  }
+
+  function openPlaceDetailsModal(placeId) {
+    const place = placesData.find(function (p) { return p.id === placeId; });
+    if (!place) return;
+
+    const meta = CATEGORY_META[place.category] || CATEGORY_META.shops;
+    document.getElementById('detail-cover-img').src = place.coverImg || 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80';
+    document.getElementById('detail-badge').textContent = meta.icon + ' ' + meta.label;
+    document.getElementById('detail-hours-badge').textContent = place.hours || 'مفتوح';
+    document.getElementById('detail-name').textContent = place.name;
+    document.getElementById('detail-address').textContent = '📍 ' + place.address;
+    document.getElementById('detail-desc').textContent = place.desc;
+
+    // أزرار الواتساب والخريطة
+    const waLink = document.getElementById('detail-whatsapp-link');
+    const cleanPhone = String(place.whatsapp || '').replace(/[^0-9]/g, '');
+    if (cleanPhone) {
+      waLink.classList.remove('hidden');
+      waLink.href = 'https://wa.me/' + cleanPhone + '?text=' + encodeURIComponent('مرحباً ' + place.name + '، تواصلت معكم عبر تطبيق دليلك في الدير.');
+    } else {
+      waLink.classList.add('hidden');
+    }
+
+    const mapLink = document.getElementById('detail-map-link');
+    mapLink.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.name + ' دير الزور');
+
+    // معرض الصور
+    const gallerySec = document.getElementById('detail-gallery-section');
+    const galleryGrid = document.getElementById('detail-gallery-grid');
+    if (Array.isArray(place.gallery) && place.gallery.length > 0) {
+      gallerySec.classList.remove('hidden');
+      galleryGrid.innerHTML = place.gallery.map(function (imgUrl) {
+        return '<img src="' + escapeHtml(imgUrl) + '" alt="صورة" class="w-28 h-24 rounded-2xl object-cover border border-sandstone-300 shrink-0" />';
+      }).join('');
+    } else {
+      gallerySec.classList.add('hidden');
+    }
+
+    // قائمة الطعام أو المنتجات
+    const menuSec = document.getElementById('detail-menu-section');
+    const menuList = document.getElementById('detail-menu-list');
+    const isLandmark = place.category === 'historical' || place.category === 'tourism';
+
+    if (isLandmark) {
+      menuSec.classList.add('hidden');
+    } else {
+      menuSec.classList.remove('hidden');
+      const items = Array.isArray(place.items) ? place.items : [];
+      document.getElementById('detail-menu-title').textContent =
+        place.category === 'groceries' || place.category === 'shops'
+          ? '🛍️ المنتجات والأسعار المتوفرة'
+          : '🍽️ قائمة الطعام والمشروبات';
+      document.getElementById('detail-menu-count').textContent = items.length + ' أصناف';
+
+      if (items.length === 0) {
+        menuList.innerHTML = '<p class="text-xs text-gray-500 bg-white p-4 rounded-2xl border border-sandstone-200 text-center">لم يقم صاحب المكان بإضافة الأصناف بعد.</p>';
+      } else {
+        menuList.innerHTML = items.map(function (item) {
+          const isAvail = item.available !== false;
+          return (
+            '<div class="bg-white p-3 rounded-2xl border border-sandstone-200 flex items-center gap-3 ' + (!isAvail ? 'opacity-65' : '') + '">' +
+              (item.img
+                ? '<img src="' + escapeHtml(item.img) + '" alt="' + escapeHtml(item.name) + '" class="w-16 h-16 rounded-xl object-cover border border-sandstone-200 shrink-0" />'
+                : '<div class="w-16 h-16 rounded-xl bg-sandstone-100 flex items-center justify-center text-2xl shrink-0">🍴</div>') +
+              '<div class="flex-1 min-w-0">' +
+                '<div class="flex items-center justify-between gap-1">' +
+                  '<h4 class="text-xs font-extrabold text-euphrates-900 truncate">' + escapeHtml(item.name) + '</h4>' +
+                  (!isAvail ? '<span class="text-[10px] font-bold bg-red-100 text-red-700 px-2 py-0.5 rounded-full shrink-0">غير متوفر</span>' : '') +
+                '</div>' +
+                '<p class="text-[11px] text-gray-500 line-clamp-2 mt-0.5">' + escapeHtml(item.desc || '') + '</p>' +
+                '<p class="text-xs font-extrabold text-amberheritage-600 mt-1">' + escapeHtml(item.price) + '</p>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+    }
+
+    document.getElementById('place-details-modal').classList.remove('hidden');
+  }
+
+  // =========================================================================
+  // نظام الجلسات والدخول (زائر / إدارة عامة / صاحب محل)
+  // =========================================================================
+  function enterAsVisitor() {
+    document.getElementById('welcome-screen').classList.add('hidden');
+    document.getElementById('main-app-screen').classList.remove('hidden');
+    updateSessionUI();
+    renderPlacesList();
+  }
+
+  function updateSessionUI() {
+    const banner = document.getElementById('active-session-banner');
+    const headerBtn = document.getElementById('header-role-btn');
+
+    if (!currentSession) {
+      banner.classList.add('hidden');
+      headerBtn.textContent = '🔐 الإدارة';
+      return;
+    }
+
+    banner.classList.remove('hidden');
+    if (currentSession.role === 'super') {
+      document.getElementById('session-role-title').textContent = '👑 الإدارة العامة الرئيسية';
+      document.getElementById('session-role-sub').textContent = 'صلاحية كاملة لتأسيس المعالم وتوثيق المتاجر';
+      headerBtn.textContent = '👑 لوحتي';
+    } else if (currentSession.role === 'owner') {
+      const myPlace = placesData.find(function (p) { return p.id === currentSession.placeId; });
+      document.getElementById('session-role-title').textContent = '🏪 مدير: ' + (myPlace ? myPlace.name : 'متجري');
+      document.getElementById('session-role-sub').textContent = 'إدارة القائمة، الأسعار، وصور المكان';
+      headerBtn.textContent = '⚙️ إدارة متجري';
+    }
+  }
+
+  function handleAdminLogin() {
+    const u = document.getElementById('login-username-input').value.trim();
+    const p = document.getElementById('login-password-input').value.trim();
+    const errEl = document.getElementById('login-error-msg');
+
+    if (u === SUPER_ADMIN.username && p === SUPER_ADMIN.password) {
+      errEl.classList.add('hidden');
+      currentSession = { role: 'super' };
+      document.getElementById('admin-login-modal').classList.add('hidden');
+      enterAsVisitor();
+      openSuperAdminDashboard();
+      return;
+    }
+
+    const matchedPlace = placesData.find(function (pl) {
+      return pl.ownerUser && pl.ownerUser === u && pl.ownerPass === p;
+    });
+
+    if (matchedPlace) {
+      errEl.classList.add('hidden');
+      currentSession = { role: 'owner', placeId: matchedPlace.id };
+      document.getElementById('admin-login-modal').classList.add('hidden');
+      enterAsVisitor();
+      openOwnerAdminDashboard(matchedPlace.id);
+      return;
+    }
+
+    errEl.classList.remove('hidden');
+  }
+
+  // =========================================================================
+  // لوحة الإدارة العامة الكبيرة (Super Admin)
+  // =========================================================================
+  function openSuperAdminDashboard() {
+    saUploadedCover = '';
+    document.getElementById('sa-cover-status').textContent = 'لم يتم اختيار صورة بعد';
+    document.getElementById('sa-cover-preview').classList.add('hidden');
+    renderSuperAdminManageList();
+    document.getElementById('super-admin-modal').classList.remove('hidden');
+  }
+
+  function renderSuperAdminManageList() {
+    const listEl = document.getElementById('sa-places-manage-list');
+    listEl.innerHTML = placesData.map(function (pl, idx) {
+      const meta = CATEGORY_META[pl.category] || CATEGORY_META.shops;
+      const hasOwner = Boolean(pl.ownerUser);
+      return (
+        '<div class="bg-white p-3.5 rounded-2xl border border-sandstone-200 shadow-xs space-y-2">' +
+          '<div class="flex items-start justify-between gap-2">' +
+            '<div class="flex items-center gap-2.5">' +
+              '<img src="' + escapeHtml(pl.coverImg || '') + '" class="w-12 h-12 rounded-xl object-cover border border-sandstone-200 shrink-0" />' +
+              '<div>' +
+                '<span class="text-[10px] font-bold text-amberheritage-600">' + meta.icon + ' ' + escapeHtml(meta.label) + '</span>' +
+                '<h5 class="text-xs font-extrabold text-euphrates-900">' + escapeHtml(pl.name) + '</h5>' +
+                '<p class="text-[10px] text-gray-500">📍 ' + escapeHtml(pl.address) + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" data-del-idx="' + idx + '" class="sa-delete-place-btn text-[11px] bg-red-50 text-red-600 font-bold px-2.5 py-1 rounded-xl">حذف</button>' +
+          '</div>' +
+          (hasOwner
+            ? '<div class="bg-sandstone-50 px-3 py-2 rounded-xl border border-sandstone-200 flex items-center justify-between text-[11px]">' +
+                '<span>👤 حساب التاجر: <b dir="ltr">' + escapeHtml(pl.ownerUser) + '</b> | الرمز: <b dir="ltr">' + escapeHtml(pl.ownerPass) + '</b></span>' +
+                '<button type="button" data-open-owner-id="' + escapeHtml(pl.id) + '" class="sa-preview-owner-btn text-euphrates-800 font-extrabold underline">فتح لوحته</button>' +
+              '</div>'
+            : '<p class="text-[10px] text-gray-400">معلم عام (يُدار من الإدارة الرئيسية فقط)</p>') +
+        '</div>'
+      );
+    }).join('');
+
+    listEl.querySelectorAll('.sa-delete-place-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const idx = Number(btn.getAttribute('data-del-idx'));
+        if (confirm('هل تريد حذف هذا المكان نهائياً من الدليل؟')) {
+          placesData.splice(idx, 1);
+          saveStorage();
+          renderSuperAdminManageList();
+          renderPlacesList();
+        }
+      });
+    });
+
+    listEl.querySelectorAll('.sa-preview-owner-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const pid = btn.getAttribute('data-open-owner-id');
+        document.getElementById('super-admin-modal').classList.add('hidden');
+        openOwnerAdminDashboard(pid);
+      });
+    });
+  }
+
+  function handleSuperAdminCreatePlace() {
+    const category = document.getElementById('sa-category').value;
+    const name = document.getElementById('sa-name').value.trim();
+    const address = document.getElementById('sa-address').value.trim();
+    const desc = document.getElementById('sa-desc').value.trim();
+    const ownerUser = document.getElementById('sa-owner-user').value.trim();
+    const ownerPass = document.getElementById('sa-owner-pass').value.trim();
+    const whatsapp = document.getElementById('sa-whatsapp').value.trim().replace(/[^0-9]/g, '');
+
+    if (!name || !address) {
+      alert('يرجى إدخال اسم المكان والعنوان في دير الزور.');
+      return;
+    }
+
+    const isLandmark = category === 'historical' || category === 'tourism';
+    if (!isLandmark && (!ownerUser || !ownerPass)) {
+      alert('يرجى تحديد اسم مستخدم وكلمة مرور لصاحب المطعم أو المتجر ليتمكن من إدارة صفحته.');
+      return;
+    }
+
+    if (ownerUser) {
+      const duplicate = placesData.some(function (p) { return p.ownerUser === ownerUser; }) || ownerUser === SUPER_ADMIN.username;
+      if (duplicate) {
+        alert('اسم المستخدم هذا مستخدم مسبقاً، اختر اسماً مختلفاً لصاحب العمل.');
+        return;
+      }
+    }
+
+    const defaultCoverByCat = {
+      historical: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=80',
+      tourism: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80',
+      restaurants: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80',
+      cafes: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80',
+      groceries: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80',
+      shops: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80'
+    };
+
+    const newPlace = {
+      id: 'place_' + Date.now(),
+      category: category,
+      name: name,
+      address: address,
+      desc: desc || 'منشأة موثقة في دليل دير الزور الشامل.',
+      coverImg: saUploadedCover || defaultCoverByCat[category],
+      gallery: [],
+      whatsapp: whatsapp,
+      hours: '09:00 ص - 11:00 م',
+      ownerUser: isLandmark ? '' : ownerUser,
+      ownerPass: isLandmark ? '' : ownerPass,
+      items: []
+    };
+
+    placesData.unshift(newPlace);
+    saveStorage();
+    renderPlacesList();
+    renderSuperAdminManageList();
+
+    document.getElementById('sa-name').value = '';
+    document.getElementById('sa-address').value = '';
+    document.getElementById('sa-desc').value = '';
+    document.getElementById('sa-owner-user').value = '';
+    document.getElementById('sa-owner-pass').value = '';
+    document.getElementById('sa-whatsapp').value = '';
+    saUploadedCover = '';
+    document.getElementById('sa-cover-status').textContent = 'لم يتم اختيار صورة بعد';
+    document.getElementById('sa-cover-preview').classList.add('hidden');
+
+    alert('✅ تم تأسيس وتوثيق "' + name + '" بنجاح!
+' +
+      (!isLandmark ? ('بيانات دخول صاحب العمل:
+اسم المستخدم: ' + ownerUser + '
+كلمة المرور: ' + ownerPass) : ''));
+  }
+
+  // =========================================================================
+  // لوحة الإدارة المبسطة لصاحب المطعم أو المتجر (Owner Dashboard)
+  // =========================================================================
+  let editingPlaceId = null;
+
+  function openOwnerAdminDashboard(placeId) {
+    const place = placesData.find(function (p) { return p.id === placeId; });
+    if (!place) return;
+    editingPlaceId = placeId;
+    oaNewItemUploadedImg = '';
+    document.getElementById('oa-new-item-img-status').textContent = 'بدون صورة';
+
+    document.getElementById('oa-header-place-name').textContent = place.name;
+    document.getElementById('oa-place-name').value = place.name;
+    document.getElementById('oa-place-address').value = place.address;
+    document.getElementById('oa-place-whatsapp').value = place.whatsapp || '';
+    document.getElementById('oa-place-desc').value = place.desc || '';
+    document.getElementById('oa-cover-preview').src = place.coverImg || '';
+
+    renderOwnerGalleryList(place);
+    renderOwnerItemsList(place);
+    document.getElementById('owner-admin-modal').classList.remove('hidden');
+  }
+
+  function renderOwnerGalleryList(place) {
+    const galEl = document.getElementById('oa-gallery-list');
+    const gallery = Array.isArray(place.gallery) ? place.gallery : [];
+    if (gallery.length === 0) {
+      galEl.innerHTML = '<p class="text-[11px] text-gray-400 py-2">لا توجد صور إضافية في المعرض بعد.</p>';
+      return;
+    }
+    galEl.innerHTML = gallery.map(function (src, idx) {
+      return (
+        '<div class="relative shrink-0">' +
+          '<img src="' + escapeHtml(src) + '" class="w-20 h-20 rounded-2xl object-cover border border-sandstone-300" />' +
+          '<button type="button" data-gal-idx="' + idx + '" class="oa-del-gal-btn absolute -top-1.5 -left-1.5 w-6 h-6 rounded-full bg-red-600 text-white text-[10px] font-bold shadow">✕</button>' +
+        '</div>'
+      );
+    }).join('');
+
+    galEl.querySelectorAll('.oa-del-gal-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const idx = Number(btn.getAttribute('data-gal-idx'));
+        place.gallery.splice(idx, 1);
+        renderOwnerGalleryList(place);
+      });
+    });
+  }
+
+  function renderOwnerItemsList(place) {
+    const listEl = document.getElementById('oa-items-list');
+    const items = Array.isArray(place.items) ? place.items : [];
+    if (items.length === 0) {
+      listEl.innerHTML = '<p class="text-xs text-gray-400 text-center py-3">القائمة فارغة حالياً، أضف أول صنف من الأعلى.</p>';
+      return;
+    }
+
+    listEl.innerHTML = items.map(function (item, idx) {
+      const isAvail = item.available !== false;
+      return (
+        '<div class="bg-sandstone-50 p-3 rounded-2xl border border-sandstone-200 space-y-2">' +
+          '<div class="flex items-center gap-2.5">' +
+            (item.img
+              ? '<img src="' + escapeHtml(item.img) + '" class="w-12 h-12 rounded-xl object-cover border border-sandstone-300 shrink-0" />'
+              : '<div class="w-12 h-12 rounded-xl bg-white border border-sandstone-200 flex items-center justify-center text-xl shrink-0">🍴</div>') +
+            '<div class="flex-1 space-y-1">' +
+              '<input type="text" data-item-idx="' + idx + '" data-field="name" value="' + escapeHtml(item.name) + '" class="oa-item-input w-full bg-white px-2.5 py-1 rounded-lg border border-sandstone-300 text-xs font-extrabold text-euphrates-900" />' +
+              '<input type="text" data-item-idx="' + idx + '" data-field="price" value="' + escapeHtml(item.price) + '" class="oa-item-input w-full bg-white px-2.5 py-1 rounded-lg border border-sandstone-300 text-xs font-bold text-amberheritage-600" />' +
+            '</div>' +
+          '</div>' +
+          '<div class="flex items-center justify-between gap-2 pt-1">' +
+            '<label class="cursor-pointer bg-white border border-sandstone-300 text-[10px] font-bold px-2.5 py-1.5 rounded-xl text-euphrates-900">' +
+              '📷 تغيير الصورة' +
+              '<input type="file" accept="image/*" data-item-idx="' + idx + '" class="oa-change-item-img hidden" />' +
+            '</label>' +
+            '<div class="flex items-center gap-1.5">' +
+              '<button type="button" data-item-idx="' + idx + '" class="oa-toggle-avail-btn text-[10px] font-extrabold px-2.5 py-1.5 rounded-xl ' + (isAvail ? 'bg-palm-100 text-palm-700' : 'bg-red-100 text-red-700') + '">' +
+                (isAvail ? '✅ متوفر' : '❌ نفد') +
+              '</button>' +
+              '<button type="button" data-item-idx="' + idx + '" class="oa-del-item-btn text-[10px] font-bold px-2.5 py-1.5 rounded-xl bg-red-50 text-red-600">حذف</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    listEl.querySelectorAll('.oa-item-input').forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        const idx = Number(inp.getAttribute('data-item-idx'));
+        const field = inp.getAttribute('data-field');
+        if (place.items[idx]) place.items[idx][field] = inp.value;
+      });
+    });
+
+    listEl.querySelectorAll('.oa-change-item-img').forEach(function (fileInp) {
+      fileInp.addEventListener('change', function (e) {
+        const idx = Number(fileInp.getAttribute('data-item-idx'));
+        const file = e.target.files && e.target.files[0];
+        compressImageFile(file, 500, function (dataUrl) {
+          if (place.items[idx]) {
+            place.items[idx].img = dataUrl;
+            renderOwnerItemsList(place);
+          }
+        });
+      });
+    });
+
+    listEl.querySelectorAll('.oa-toggle-avail-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const idx = Number(btn.getAttribute('data-item-idx'));
+        if (place.items[idx]) {
+          place.items[idx].available = place.items[idx].available === false ? true : false;
+          renderOwnerItemsList(place);
+        }
+      });
+    });
+
+    listEl.querySelectorAll('.oa-del-item-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const idx = Number(btn.getAttribute('data-item-idx'));
+        place.items.splice(idx, 1);
+        renderOwnerItemsList(place);
+      });
+    });
+  }
+
+  function handleOwnerAddItem() {
+    const place = placesData.find(function (p) { return p.id === editingPlaceId; });
+    if (!place) return;
+
+    const name = document.getElementById('oa-new-item-name').value.trim();
+    const price = document.getElementById('oa-new-item-price').value.trim();
+    const desc = document.getElementById('oa-new-item-desc').value.trim();
+
+    if (!name || !price) {
+      alert('يرجى إدخال اسم الصنف والسعر.');
+      return;
+    }
+
+    if (!Array.isArray(place.items)) place.items = [];
+    place.items.unshift({
+      id: Date.now(),
+      name: name,
+      price: price,
+      desc: desc,
+      img: oaNewItemUploadedImg,
+      available: true
+    });
+
+    document.getElementById('oa-new-item-name').value = '';
+    document.getElementById('oa-new-item-price').value = '';
+    document.getElementById('oa-new-item-desc').value = '';
+    oaNewItemUploadedImg = '';
+    document.getElementById('oa-new-item-img-status').textContent = 'بدون صورة';
+
+    renderOwnerItemsList(place);
+  }
+
+  function handleOwnerSaveAll() {
+    const place = placesData.find(function (p) { return p.id === editingPlaceId; });
+    if (!place) return;
+
+    const newName = document.getElementById('oa-place-name').value.trim();
+    const newAddr = document.getElementById('oa-place-address').value.trim();
+    const newWa = document.getElementById('oa-place-whatsapp').value.trim().replace(/[^0-9]/g, '');
+    const newDesc = document.getElementById('oa-place-desc').value.trim();
+
+    if (newName) place.name = newName;
+    if (newAddr) place.address = newAddr;
+    place.whatsapp = newWa;
+    place.desc = newDesc;
+
+    saveStorage();
+    updateSessionUI();
+    renderPlacesList();
+    document.getElementById('owner-admin-modal').classList.add('hidden');
+    alert('✅ تم حفظ ونشر التعديلات والصور على صفحتك بنجاح!');
+  }
+
+  // =========================================================================
+  // ربط جميع الأحداث
+  // =========================================================================
+  function bindEvents() {
+    document.getElementById('enter-visitor-btn').addEventListener('click', enterAsVisitor);
+
+    document.getElementById('open-admin-login-btn').addEventListener('click', function () {
+      document.getElementById('login-error-msg').classList.add('hidden');
+      document.getElementById('admin-login-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('close-login-modal-btn').addEventListener('click', function () {
+      document.getElementById('admin-login-modal').classList.add('hidden');
+    });
+
+    document.getElementById('submit-admin-login-btn').addEventListener('click', handleAdminLogin);
+
+    // زر الهيدر العلوي (إدارة)
+    document.getElementById('header-role-btn').addEventListener('click', function () {
+      if (!currentSession) {
+        document.getElementById('login-error-msg').classList.add('hidden');
+        document.getElementById('admin-login-modal').classList.remove('hidden');
+      } else if (currentSession.role === 'super') {
+        openSuperAdminDashboard();
+      } else if (currentSession.role === 'owner') {
+        openOwnerAdminDashboard(currentSession.placeId);
+      }
+    });
+
+    document.getElementById('open-my-dashboard-btn').addEventListener('click', function () {
+      if (!currentSession) return;
+      if (currentSession.role === 'super') openSuperAdminDashboard();
+      if (currentSession.role === 'owner') openOwnerAdminDashboard(currentSession.placeId);
+    });
+
+    document.getElementById('logout-session-btn').addEventListener('click', function () {
+      currentSession = null;
+      updateSessionUI();
+      alert('تم تسجيل الخروج من وضع الإدارة.');
+    });
+
+    // القائمة الجانبية المنسدلة
+    document.getElementById('open-drawer-btn').addEventListener('click', function () {
+      document.getElementById('side-drawer-overlay').classList.remove('hidden');
+    });
+
+    document.getElementById('close-drawer-btn').addEventListener('click', function () {
+      document.getElementById('side-drawer-overlay').classList.add('hidden');
+    });
+
+    document.getElementById('side-drawer-overlay').addEventListener('click', function (e) {
+      if (e.target === document.getElementById('side-drawer-overlay')) {
+        document.getElementById('side-drawer-overlay').classList.add('hidden');
+      }
+    });
+
+    document.getElementById('drawer-switch-welcome-btn').addEventListener('click', function () {
+      document.getElementById('side-drawer-overlay').classList.add('hidden');
+      document.getElementById('main-app-screen').classList.add('hidden');
+      document.getElementById('welcome-screen').classList.remove('hidden');
+    });
+
+    document.querySelectorAll('.drawer-cat-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectCategory(btn.getAttribute('data-drawer-cat'));
+        document.getElementById('side-drawer-overlay').classList.add('hidden');
+      });
+    });
+
+    document.querySelectorAll('.quick-cat-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectCategory(btn.getAttribute('data-cat'));
+      });
+    });
+
+    document.getElementById('global-search-input').addEventListener('input', function (e) {
+      currentSearch = e.target.value;
+      renderPlacesList();
+    });
+
+    document.getElementById('close-place-detail-btn').addEventListener('click', function () {
+      document.getElementById('place-details-modal').classList.add('hidden');
+    });
+
+    // أحداث لوحة الإدارة العامة (Super Admin)
+    document.getElementById('close-super-admin-btn').addEventListener('click', function () {
+      document.getElementById('super-admin-modal').classList.add('hidden');
+    });
+
+    document.getElementById('super-tab-create').addEventListener('click', function () {
+      document.getElementById('super-tab-create').className = 'super-tab-btn bg-euphrates-900 text-white text-xs font-extrabold py-2.5 rounded-xl transition';
+      document.getElementById('super-tab-manage').className = 'super-tab-btn bg-sandstone-100 text-euphrates-900 text-xs font-extrabold py-2.5 rounded-xl transition';
+      document.getElementById('super-panel-create').classList.remove('hidden');
+      document.getElementById('super-panel-manage').classList.add('hidden');
+    });
+
+    document.getElementById('super-tab-manage').addEventListener('click', function () {
+      document.getElementById('super-tab-manage').className = 'super-tab-btn bg-euphrates-900 text-white text-xs font-extrabold py-2.5 rounded-xl transition';
+      document.getElementById('super-tab-create').className = 'super-tab-btn bg-sandstone-100 text-euphrates-900 text-xs font-extrabold py-2.5 rounded-xl transition';
+      document.getElementById('super-panel-manage').classList.remove('hidden');
+      document.getElementById('super-panel-create').classList.add('hidden');
+      renderSuperAdminManageList();
+    });
+
+    document.getElementById('sa-category').addEventListener('change', function (e) {
+      const isLandmark = e.target.value === 'historical' || e.target.value === 'tourism';
+      document.getElementById('sa-merchant-credentials-box').style.display = isLandmark ? 'none' : 'block';
+    });
+
+    document.getElementById('sa-cover-file').addEventListener('change', function (e) {
+      const file = e.target.files && e.target.files[0];
+      compressImageFile(file, 800, function (dataUrl) {
+        saUploadedCover = dataUrl;
+        document.getElementById('sa-cover-status').textContent = '✓ تم تجهيز الصورة';
+        const prev = document.getElementById('sa-cover-preview');
+        prev.src = dataUrl;
+        prev.classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('sa-create-submit-btn').addEventListener('click', handleSuperAdminCreatePlace);
+
+    // أحداث لوحة الإدارة المبسطة لصاحب المحل (Owner Admin)
+    document.getElementById('close-owner-admin-btn').addEventListener('click', function () {
+      document.getElementById('owner-admin-modal').classList.add('hidden');
+    });
+
+    document.getElementById('oa-cover-file').addEventListener('change', function (e) {
+      const place = placesData.find(function (p) { return p.id === editingPlaceId; });
+      const file = e.target.files && e.target.files[0];
+      compressImageFile(file, 800, function (dataUrl) {
+        if (place) {
+          place.coverImg = dataUrl;
+          document.getElementById('oa-cover-preview').src = dataUrl;
+        }
+      });
+    });
+
+    document.getElementById('oa-gallery-file').addEventListener('change', function (e) {
+      const place = placesData.find(function (p) { return p.id === editingPlaceId; });
+      const file = e.target.files && e.target.files[0];
+      compressImageFile(file, 700, function (dataUrl) {
+        if (place) {
+          if (!Array.isArray(place.gallery)) place.gallery = [];
+          place.gallery.push(dataUrl);
+          renderOwnerGalleryList(place);
+        }
+      });
+    });
+
+    document.getElementById('oa-new-item-file').addEventListener('change', function (e) {
+      const file = e.target.files && e.target.files[0];
+      compressImageFile(file, 500, function (dataUrl) {
+        oaNewItemUploadedImg = dataUrl;
+        document.getElementById('oa-new-item-img-status').textContent = '✓ صورة جاهزة';
+      });
+    });
+
+    document.getElementById('oa-add-item-btn').addEventListener('click', handleOwnerAddItem);
+    document.getElementById('oa-save-all-btn').addEventListener('click', handleOwnerSaveAll);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    loadStorage();
+    bindEvents();
+  });
+})();
+</script>
+
+</body>
+</html>
