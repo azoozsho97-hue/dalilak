@@ -515,6 +515,10 @@
               <label class="block text-[11px] font-bold text-gray-600 mb-1">وصف مختصر:</label>
               <textarea id="sa-desc" rows="2" placeholder="نبذة عن المكان أو الخدمات المقدمة..." class="w-full px-3 py-2 rounded-xl border border-sandstone-300 text-xs"></textarea>
             </div>
+            <div id="sa-landmark-map-box">
+              <label class="block text-[11px] font-bold text-gray-600 mb-1">رابط الموقع على خرائط جوجل (للمعالم والحدائق):</label>
+              <input type="url" id="sa-landmark-map-url" placeholder="https://maps.google.com/?q=..." class="w-full px-3 py-2 rounded-xl border border-sandstone-300 text-xs font-bold text-left" dir="ltr" />
+            </div>
 
             <div>
               <label class="block text-[11px] font-bold text-gray-600 mb-1">صورة الغلاف الرئيسية (من هاتفك أو رابط):</label>
@@ -546,6 +550,10 @@
               <div>
                 <label class="block text-[10px] font-bold text-gray-700 mb-1">رقم واتساب المكان (اختياري):</label>
                 <input type="text" id="sa-whatsapp" placeholder="9639XXXXXXXX" class="w-full px-2.5 py-2 rounded-xl bg-white border border-sandstone-300 text-xs font-bold text-left" dir="ltr" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-gray-700 mb-1">رابط الموقع على خرائط جوجل (اختياري):</label>
+                <input type="url" id="sa-map-url" placeholder="https://maps.google.com/?q=..." class="w-full px-2.5 py-2 rounded-xl bg-white border border-sandstone-300 text-xs font-bold text-left" dir="ltr" />
               </div>
             </div>
 
@@ -597,6 +605,10 @@
               <label class="block text-[11px] font-bold text-gray-600 mb-1">رقم الواتساب:</label>
               <input type="text" id="oa-place-whatsapp" class="w-full px-3 py-2 rounded-xl border border-sandstone-300 text-xs font-bold text-left" dir="ltr" />
             </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-600 mb-1">رابط موقع المحل على خرائط جوجل (Google Maps):</label>
+            <input type="url" id="oa-place-map-url" placeholder="https://maps.google.com/?q=... أو رابط مشاركة الخريطة" class="w-full px-3 py-2 rounded-xl border border-sandstone-300 text-xs font-bold text-left" dir="ltr" />
           </div>
 
           <div>
@@ -1043,7 +1055,12 @@
     }
 
     const mapLink = document.getElementById('detail-map-link');
-    mapLink.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.name + ' دير الزور');
+    const customMapUrl = String(place.mapUrl || '').trim();
+    if (customMapUrl && /^https?:\/\//i.test(customMapUrl)) {
+      mapLink.href = customMapUrl;
+    } else {
+      mapLink.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.name + ' ' + (place.address || 'دير الزور'));
+    }
 
     // معرض الصور
     const gallerySec = document.getElementById('detail-gallery-section');
@@ -1231,6 +1248,9 @@
     const ownerUser = document.getElementById('sa-owner-user').value.trim();
     const ownerPass = document.getElementById('sa-owner-pass').value.trim();
     const whatsapp = document.getElementById('sa-whatsapp').value.trim().replace(/[^0-9]/g, '');
+    const mapUrlInput = isLandmark
+      ? document.getElementById('sa-landmark-map-url').value.trim()
+      : document.getElementById('sa-map-url').value.trim();
 
     if (!name || !address) {
       alert('يرجى إدخال اسم المكان والعنوان في دير الزور.');
@@ -1269,6 +1289,7 @@
       coverImg: saUploadedCover || defaultCoverByCat[category],
       gallery: [],
       whatsapp: whatsapp,
+      mapUrl: mapUrlInput,
       hours: '09:00 ص - 11:00 م',
       ownerUser: isLandmark ? '' : ownerUser,
       ownerPass: isLandmark ? '' : ownerPass,
@@ -1286,15 +1307,14 @@
     document.getElementById('sa-owner-user').value = '';
     document.getElementById('sa-owner-pass').value = '';
     document.getElementById('sa-whatsapp').value = '';
+    document.getElementById('sa-map-url').value = '';
+    document.getElementById('sa-landmark-map-url').value = '';
     saUploadedCover = '';
     document.getElementById('sa-cover-status').textContent = 'لم يتم اختيار صورة بعد';
     document.getElementById('sa-cover-preview').classList.add('hidden');
 
-    alert('✅ تم تأسيس وتوثيق "' + name + '" بنجاح!
-' +
-      (!isLandmark ? ('بيانات دخول صاحب العمل:
-اسم المستخدم: ' + ownerUser + '
-كلمة المرور: ' + ownerPass) : ''));
+    alert('✅ تم تأسيس وتوثيق "' + name + '" بنجاح!' +
+      (!isLandmark ? ('\nبيانات دخول صاحب العمل:\nاسم المستخدم: ' + ownerUser + '\nكلمة المرور: ' + ownerPass) : ''));
   }
 
   // =========================================================================
@@ -1313,6 +1333,7 @@
     document.getElementById('oa-place-name').value = place.name;
     document.getElementById('oa-place-address').value = place.address;
     document.getElementById('oa-place-whatsapp').value = place.whatsapp || '';
+    document.getElementById('oa-place-map-url').value = place.mapUrl || '';
     document.getElementById('oa-place-desc').value = place.desc || '';
     document.getElementById('oa-cover-preview').src = place.coverImg || '';
 
@@ -1462,11 +1483,13 @@
     const newName = document.getElementById('oa-place-name').value.trim();
     const newAddr = document.getElementById('oa-place-address').value.trim();
     const newWa = document.getElementById('oa-place-whatsapp').value.trim().replace(/[^0-9]/g, '');
+    const newMapUrl = document.getElementById('oa-place-map-url').value.trim();
     const newDesc = document.getElementById('oa-place-desc').value.trim();
 
     if (newName) place.name = newName;
     if (newAddr) place.address = newAddr;
     place.whatsapp = newWa;
+    place.mapUrl = newMapUrl;
     place.desc = newDesc;
 
     saveStorage();
@@ -1583,6 +1606,7 @@
     document.getElementById('sa-category').addEventListener('change', function (e) {
       const isLandmark = e.target.value === 'historical' || e.target.value === 'tourism';
       document.getElementById('sa-merchant-credentials-box').style.display = isLandmark ? 'none' : 'block';
+      document.getElementById('sa-landmark-map-box').style.display = isLandmark ? 'block' : 'none';
     });
 
     document.getElementById('sa-cover-file').addEventListener('change', function (e) {
