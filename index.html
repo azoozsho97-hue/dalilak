@@ -196,7 +196,7 @@
 
         <div class="text-center flex-1">
           <h1 class="font-heritage text-2xl font-bold leading-none text-white">دليلك في الدير</h1>
-          <p id="header-subtitle" class="text-[10px] text-amberheritage-100 font-semibold mt-1">عروس الفرات • دير الزور</p>
+          <p id="header-subtitle" class="text-[10px] text-amberheritage-100 font-semibold mt-1">نبض وادي الفرات • دير الزور</p>
         </div>
 
         <!-- زر الرجوع لشاشة الدخول أو فتح لوحة الإدارة إن كان مسجلاً -->
@@ -472,6 +472,34 @@
         </button>
       </div>
 
+      <!-- إعدادات اللوحة الإعلانية العلوية الدائمة (للمدير العام) -->
+      <div id="sa-top-ad-box" class="mx-4 mt-3 bg-white p-3.5 rounded-2xl border border-amberheritage-500/40 shadow-xs space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-extrabold text-euphrates-900">📣 تخصيص اللوحة الإعلانية العلوية</h4>
+          <span id="sa-top-ad-status" class="text-[10px] font-bold text-amberheritage-600">إعلان افتراضي</span>
+        </div>
+        <div class="grid grid-cols-1 gap-2">
+          <input type="text" id="sa-top-ad-title" placeholder="عنوان الإعلان (مثال: عرض خاص لمطعم الفرات)" class="w-full px-3 py-2 rounded-xl border border-sandstone-300 text-xs font-bold" />
+          <input type="text" id="sa-top-ad-desc" placeholder="نص الإعلان أو التفاصيل المختصرة" class="w-full px-3 py-2 rounded-xl border border-sandstone-300 text-xs" />
+          <select id="sa-top-ad-target-place" class="w-full px-3 py-2 rounded-xl border border-sandstone-300 text-xs font-bold bg-white">
+            <option value="">بدون ربط بمتجر (إعلان عام فقط)</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <label class="cursor-pointer bg-euphrates-100 hover:bg-euphrates-200 text-euphrates-900 text-[11px] font-extrabold px-3 py-2 rounded-xl border border-euphrates-700/20 shrink-0">
+            🖼️ صورة الإعلان
+            <input type="file" id="sa-top-ad-file" accept="image/*" class="hidden" />
+          </label>
+          <span id="sa-top-ad-img-label" class="text-[10px] text-gray-500 truncate flex-1">بدون صورة إعلان</span>
+          <button type="button" id="sa-top-ad-save-btn" class="bg-euphrates-900 hover:bg-euphrates-950 text-white text-[11px] font-extrabold px-3 py-2 rounded-xl transition shrink-0">
+            حفظ الإعلان
+          </button>
+          <button type="button" id="sa-top-ad-reset-btn" class="bg-sandstone-100 hover:bg-sandstone-200 text-euphrates-900 text-[11px] font-bold px-2.5 py-2 rounded-xl transition shrink-0">
+            افتراضي
+          </button>
+        </div>
+      </div>
+
       <div class="p-4 overflow-y-auto flex-1 space-y-4 no-scrollbar">
 
         <!-- القسم الأول: إنشاء وتوثيق مكان جديد + توليد حساب لصاحبه -->
@@ -718,7 +746,7 @@
       category: 'historical',
       name: 'جسر دير الزور المعلق',
       address: 'ضفاف نهر الفرات - وسط دير الزور',
-      desc: 'الرمز المعماري والتاريخي الأشهر لعروس الفرات، يربط ضفتي النهر ويشكل مقصداً للتنزه والتصوير التذكاري.',
+      desc: 'الرمز المعماري والتاريخي الأشهر لنبض وادي الفرات، يربط ضفتي النهر ويشكل مقصداً للتنزه والتصوير التذكاري.',
       coverImg: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=80',
       gallery: [],
       whatsapp: '',
@@ -858,6 +886,8 @@
   let currentSession = null; // { role: 'super' } أو { role: 'owner', placeId: '...' }
   let saUploadedCover = '';
   let oaNewItemUploadedImg = '';
+  let topAdData = { title: '', desc: '', img: '', targetPlaceId: '' };
+  let saDraftTopAdImg = '';
 
   function escapeHtml(str) {
     return String(str || '')
@@ -880,6 +910,108 @@
     } catch (e) {}
     placesData = JSON.parse(JSON.stringify(DEFAULT_PLACES));
     saveStorage();
+  }
+
+  function loadTopAdStorage() {
+    try {
+      const raw = localStorage.getItem('deir_guide_top_ad_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          topAdData = {
+            title: String(parsed.title || ''),
+            desc: String(parsed.desc || ''),
+            img: String(parsed.img || ''),
+            targetPlaceId: String(parsed.targetPlaceId || '')
+          };
+        }
+      }
+    } catch (e) {}
+  }
+
+  function saveTopAdStorage() {
+    try {
+      localStorage.setItem('deir_guide_top_ad_v1', JSON.stringify(topAdData));
+    } catch (e) {
+      alert('تعذر حفظ صورة الإعلان بسبب حجم التخزين المحلي.');
+    }
+  }
+
+  function renderTopAdBanner() {
+    const banner = document.getElementById('hero-banner-card');
+    const titleEl = document.getElementById('current-category-title');
+    const descEl = document.getElementById('current-category-desc');
+    if (!banner || !titleEl || !descEl) return;
+
+    const linkedPlace = topAdData.targetPlaceId
+      ? placesData.find(function (p) { return p.id === topAdData.targetPlaceId; })
+      : null;
+
+    const hasCustom = Boolean(topAdData.title || topAdData.desc || topAdData.img || linkedPlace);
+    titleEl.textContent = topAdData.title || (linkedPlace ? linkedPlace.name : 'أعلن عن نشاطك هنا في دليلك');
+    descEl.textContent = topAdData.desc || (linkedPlace ? ('اضغط لفتح صفحة ' + linkedPlace.name + ' وعرض القائمة.') : 'تواصل مباشرة لعرض إعلانك أو متجرك أمام الزوار.');
+
+    let imgEl = document.getElementById('top-ad-custom-img');
+    const displayImg = topAdData.img || (linkedPlace ? linkedPlace.coverImg : '');
+    if (displayImg) {
+      if (!imgEl) {
+        imgEl = document.createElement('img');
+        imgEl.id = 'top-ad-custom-img';
+        imgEl.alt = 'صورة الإعلان';
+        imgEl.className = 'w-14 h-14 rounded-2xl object-cover border border-sandstone-300 shrink-0';
+        const leftBox = banner.querySelector('div.flex.items-start');
+        if (leftBox) {
+          leftBox.insertBefore(imgEl, leftBox.firstChild);
+        }
+      }
+      imgEl.src = displayImg;
+      imgEl.classList.remove('hidden');
+    } else if (imgEl) {
+      imgEl.classList.add('hidden');
+    }
+
+    const leftBox = banner.querySelector('div.flex.items-start');
+    if (leftBox) {
+      if (linkedPlace) {
+        leftBox.classList.add('cursor-pointer');
+        leftBox.onclick = function () {
+          openPlaceDetailsModal(linkedPlace.id);
+        };
+      } else {
+        leftBox.classList.remove('cursor-pointer');
+        leftBox.onclick = null;
+      }
+    }
+
+    const statusEl = document.getElementById('sa-top-ad-status');
+    if (statusEl) {
+      statusEl.textContent = linkedPlace
+        ? ('مرتبط بـ: ' + linkedPlace.name)
+        : (hasCustom ? 'إعلان مخصص نشط' : 'إعلان افتراضي');
+    }
+  }
+
+  function populateTopAdTargetSelect() {
+    const sel = document.getElementById('sa-top-ad-target-place');
+    if (!sel) return;
+    const optionsHtml = ['<option value="">بدون ربط بمتجر (إعلان عام فقط)</option>'].concat(
+      placesData.map(function (pl) {
+        return '<option value="' + escapeHtml(pl.id) + '">' + escapeHtml(pl.name) + '</option>';
+      })
+    );
+    sel.innerHTML = optionsHtml.join('');
+    sel.value = topAdData.targetPlaceId || '';
+  }
+
+  function syncSuperAdminTopAdInputs() {
+    saDraftTopAdImg = topAdData.img || '';
+    populateTopAdTargetSelect();
+    const titleInp = document.getElementById('sa-top-ad-title');
+    const descInp = document.getElementById('sa-top-ad-desc');
+    const imgLbl = document.getElementById('sa-top-ad-img-label');
+    if (titleInp) titleInp.value = topAdData.title || '';
+    if (descInp) descInp.value = topAdData.desc || '';
+    if (imgLbl) imgLbl.textContent = saDraftTopAdImg ? '✓ صورة إعلان محفوظة' : 'بدون صورة إعلان';
   }
 
   function saveStorage() {
@@ -1180,6 +1312,7 @@
     saUploadedCover = '';
     document.getElementById('sa-cover-status').textContent = 'لم يتم اختيار صورة بعد';
     document.getElementById('sa-cover-preview').classList.add('hidden');
+    syncSuperAdminTopAdInputs();
     renderSuperAdminManageList();
     document.getElementById('super-admin-modal').classList.remove('hidden');
   }
@@ -1695,6 +1828,44 @@
 
     document.getElementById('oa-add-item-btn').addEventListener('click', handleOwnerAddItem);
     document.getElementById('oa-save-all-btn').addEventListener('click', handleOwnerSaveAll);
+
+    var topAdFileInp = document.getElementById('sa-top-ad-file');
+    if (topAdFileInp) {
+      topAdFileInp.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        compressImageFile(file, 700, function (dataUrl) {
+          saDraftTopAdImg = dataUrl;
+          var lbl = document.getElementById('sa-top-ad-img-label');
+          if (lbl) lbl.textContent = '✓ تم تجهيز صورة الإعلان';
+        });
+      });
+    }
+
+    var topAdSaveBtn = document.getElementById('sa-top-ad-save-btn');
+    if (topAdSaveBtn) {
+      topAdSaveBtn.addEventListener('click', function () {
+        var t = (document.getElementById('sa-top-ad-title').value || '').trim();
+        var d = (document.getElementById('sa-top-ad-desc').value || '').trim();
+        var targetSel = document.getElementById('sa-top-ad-target-place');
+        var targetId = targetSel ? targetSel.value : '';
+        topAdData = { title: t, desc: d, img: saDraftTopAdImg, targetPlaceId: targetId };
+        saveTopAdStorage();
+        renderTopAdBanner();
+        alert('✅ تم تحديث اللوحة الإعلانية العلوية بنجاح.');
+      });
+    }
+
+    var topAdResetBtn = document.getElementById('sa-top-ad-reset-btn');
+    if (topAdResetBtn) {
+      topAdResetBtn.addEventListener('click', function () {
+        topAdData = { title: '', desc: '', img: '', targetPlaceId: '' };
+        saDraftTopAdImg = '';
+        saveTopAdStorage();
+        syncSuperAdminTopAdInputs();
+        renderTopAdBanner();
+        alert('تمت استعادة الإعلان الافتراضي للوحة العلوية.');
+      });
+    }
   }
 
   window.AppActions = {
@@ -1728,7 +1899,9 @@
   };
 
   loadStorage();
+  loadTopAdStorage();
   bindEvents();
+  renderTopAdBanner();
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       loadStorage();
