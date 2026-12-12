@@ -239,23 +239,19 @@
     <!-- المحتوى الرئيسي -->
     <main class="px-4 pt-4 flex-1">
 
-      <!-- بطاقة ترحيبية تراثية مصغرة -->
-      <div id="hero-banner-card" class="relative rounded-3xl overflow-hidden shadow-md border border-sandstone-300 mb-4">
-        <img
-          src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80"
-          alt="ضفاف الفرات"
-          class="w-full h-36 object-cover"
-        />
-        <div class="absolute inset-0 bg-gradient-to-l from-euphrates-950/90 via-euphrates-900/70 to-transparent"></div>
-        <div class="absolute inset-0 p-4 flex flex-col justify-center text-white">
-          <span class="inline-block w-fit bg-amberheritage-500 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full mb-1.5">
-            اكتشف دير الزور
-          </span>
-          <h2 id="current-category-title" class="text-lg font-extrabold leading-snug">جميع المعالم والوجهات</h2>
-          <p id="current-category-desc" class="text-[11px] text-sandstone-100 mt-0.5 max-w-[260px]">
-            افتح القائمة الجانبية ☰ للتنقل بين المعالم الأثرية، الحدائق، المطاعم، والبقاليات.
-          </p>
+      <!-- مساحة إعلانية دائمة أعلى الواجهة بدل الصورة -->
+      <div id="hero-banner-card" class="bg-white rounded-3xl p-3.5 shadow-md border-2 border-amberheritage-500/40 mb-4 flex items-center justify-between gap-3">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="text-2xl shrink-0 mt-0.5">📣</span>
+          <div class="min-w-0">
+            <span class="inline-block bg-amberheritage-100 text-amberheritage-600 text-[10px] font-extrabold px-2 py-0.5 rounded-full mb-0.5">مساحة إعلانية</span>
+            <h2 id="current-category-title" class="text-sm font-extrabold text-euphrates-900 leading-snug truncate">أعلن عن نشاطك هنا في دليلك</h2>
+            <p id="current-category-desc" class="text-[11px] text-gray-600 leading-snug mt-0.5">تواصل مباشرة لعرض إعلانك أو متجرك أمام الزوار.</p>
+          </div>
         </div>
+        <a id="top-ad-whatsapp-btn" href="https://wa.me/905387672695?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%AF%D9%84%D9%8A%D9%84%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AF%D9%8A%D8%B1%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B9%D8%B1%D8%B6%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%88%D8%A7%D8%AC%D9%87%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9." target="_blank" rel="noopener" class="shrink-0 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-[11px] font-extrabold px-3 py-2.5 rounded-2xl shadow-sm transition text-center">
+          💬 واتساب
+        </a>
       </div>
 
       <!-- أزرار اختصار سريعة للأقسام -->
@@ -944,8 +940,10 @@
   function selectCategory(cat) {
     currentCategory = cat || 'all';
     const meta = CATEGORY_META[currentCategory] || CATEGORY_META.all;
-    document.getElementById('current-category-title').textContent = meta.label;
-    document.getElementById('current-category-desc').textContent = meta.desc;
+    var waBtn = document.getElementById('top-ad-whatsapp-btn');
+    if (waBtn) {
+      waBtn.href = 'https://wa.me/905387672695?text=' + encodeURIComponent('مرحباً إدارة دليلك في الدير، أرغب بعرض إعلان في قسم: ' + meta.label);
+    }
 
     document.querySelectorAll('.quick-cat-btn').forEach(function (btn) {
       const isMatch = btn.getAttribute('data-cat') === currentCategory;
@@ -980,16 +978,11 @@
     });
 
     if (filtered.length === 0) {
-      var catName = (CATEGORY_META[currentCategory] && CATEGORY_META[currentCategory].label) || 'هذا القسم';
-      var adMsg = encodeURIComponent('مرحباً إدارة دليلك في الدير، أرغب بعرض إعلان أو إضافة مكان في قسم: ' + catName);
       container.innerHTML =
-        '<div class="bg-white p-6 rounded-3xl border-2 border-amberheritage-500/40 text-center space-y-3 shadow-sm">' +
-          '<p class="text-3xl">📣</p>' +
-          '<h4 class="text-sm font-extrabold text-euphrates-900">مساحة إعلانية جاهزة لك في ' + escapeHtml(catName) + '</h4>' +
-          '<p class="text-xs text-gray-600 leading-relaxed">هل تملك مطعماً أو متجراً أو نشاطاً في دير الزور وترغب بعرض إعلانك هنا ليصل للزوار مباشرة؟ تواصل مع الإدارة الآن.</p>' +
-          '<a href="https://wa.me/905387672695?text=' + adMsg + '" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-extrabold px-4 py-2.5 rounded-2xl shadow-sm transition">' +
-            '<span>💬 تواصل واتساب لعرض إعلانك</span>' +
-          '</a>' +
+        '<div class="bg-white p-8 rounded-3xl border border-sandstone-200 text-center space-y-2">' +
+          '<p class="text-3xl">🏜️</p>' +
+          '<p class="text-sm font-extrabold text-euphrates-900">لا توجد نتائج مطابقة حالياً</p>' +
+          '<p class="text-xs text-gray-500">جرّب البحث بكلمة أخرى أو اختر قسماً آخر من القائمة الجانبية.</p>' +
         '</div>';
       return;
     }
