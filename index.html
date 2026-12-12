@@ -146,7 +146,7 @@
     <!-- خانتا الدخول الرئيسيتان -->
     <div class="space-y-3.5 mb-4">
       <!-- الخانة الأولى: الدخول للزوار -->
-      <button type="button" id="enter-visitor-btn" class="w-full text-right bg-gradient-to-l from-euphrates-900 to-euphrates-800 hover:from-euphrates-950 hover:to-euphrates-900 active:scale-[0.99] transition text-white p-4 rounded-3xl shadow-lg border border-amberheritage-500/50 flex items-center justify-between">
+      <button type="button" id="enter-visitor-btn" onclick="window.AppActions && window.AppActions.enterVisitor()" class="w-full text-right bg-gradient-to-l from-euphrates-900 to-euphrates-800 hover:from-euphrates-950 hover:to-euphrates-900 active:scale-[0.99] transition text-white p-4 rounded-3xl shadow-lg border border-amberheritage-500/50 flex items-center justify-between">
         <div class="flex items-center gap-3.5">
           <div class="w-12 h-12 rounded-2xl bg-amberheritage-500 text-white flex items-center justify-center text-2xl shadow-inner shrink-0">
             🧭
@@ -161,7 +161,7 @@
       </button>
 
       <!-- الخانة الثانية: تسجيل دخول كمدير -->
-      <button type="button" id="open-admin-login-btn" class="w-full text-right bg-white hover:bg-sandstone-100 active:scale-[0.99] transition text-euphrates-900 p-4 rounded-3xl shadow-md border-2 border-sandstone-300 flex items-center justify-between">
+      <button type="button" id="open-admin-login-btn" onclick="window.AppActions && window.AppActions.openLogin()" class="w-full text-right bg-white hover:bg-sandstone-100 active:scale-[0.99] transition text-euphrates-900 p-4 rounded-3xl shadow-md border-2 border-sandstone-300 flex items-center justify-between">
         <div class="flex items-center gap-3.5">
           <div class="w-12 h-12 rounded-2xl bg-sandstone-100 border border-sandstone-300 text-euphrates-900 flex items-center justify-center text-2xl shrink-0">
             🔐
@@ -190,7 +190,7 @@
     <header class="sticky top-0 z-30 header-arch text-white px-4 py-3.5 rounded-b-3xl shadow-md">
       <div class="flex items-center justify-between gap-2">
         <!-- زر فتح القائمة الجانبية المنسدلة -->
-        <button type="button" id="open-drawer-btn" class="w-11 h-11 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 transition flex items-center justify-center border border-amberheritage-500/40" aria-label="القائمة الرئيسية">
+        <button type="button" id="open-drawer-btn" onclick="window.AppActions && window.AppActions.openDrawer()" class="w-11 h-11 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 transition flex items-center justify-center border border-amberheritage-500/40" aria-label="القائمة الرئيسية">
           <span class="text-xl">☰</span>
         </button>
 
@@ -200,7 +200,7 @@
         </div>
 
         <!-- زر الرجوع لشاشة الدخول أو فتح لوحة الإدارة إن كان مسجلاً -->
-        <button type="button" id="header-role-btn" class="px-3 py-2 rounded-2xl bg-amberheritage-500 hover:bg-amberheritage-600 text-white text-[11px] font-extrabold shadow transition">
+        <button type="button" id="header-role-btn" onclick="window.AppActions && window.AppActions.headerRoleClick()" class="px-3 py-2 rounded-2xl bg-amberheritage-500 hover:bg-amberheritage-600 text-white text-[11px] font-extrabold shadow transition">
           🔐 الإدارة
         </button>
       </div>
@@ -302,7 +302,7 @@
               <h2 class="font-heritage text-2xl font-bold">دليلك في الدير</h2>
               <p class="text-[11px] text-amberheritage-100">أقسام ومعالم دير الزور</p>
             </div>
-            <button type="button" id="close-drawer-btn" class="w-8 h-8 rounded-full bg-white/15 text-white font-bold flex items-center justify-center">✕</button>
+            <button type="button" id="close-drawer-btn" onclick="window.AppActions && window.AppActions.closeDrawer()" class="w-8 h-8 rounded-full bg-white/15 text-white font-bold flex items-center justify-center">✕</button>
           </div>
           <div class="absolute -left-3 -bottom-3 text-6xl opacity-15">🌉</div>
         </div>
@@ -426,7 +426,7 @@
           <h3 class="text-base font-extrabold text-euphrates-900">🔐 تسجيل دخول الإدارة</h3>
           <p class="text-[11px] text-gray-500">أدخل اسم المستخدم وكلمة المرور المخصصة لك</p>
         </div>
-        <button type="button" id="close-login-modal-btn" class="w-8 h-8 rounded-full bg-sandstone-100 text-gray-600 font-bold">✕</button>
+        <button type="button" id="close-login-modal-btn" onclick="window.AppActions && window.AppActions.closeLogin()" class="w-8 h-8 rounded-full bg-sandstone-100 text-gray-600 font-bold">✕</button>
       </div>
 
       <div class="space-y-3">
@@ -444,17 +444,11 @@
           بيانات الدخول غير صحيحة، تأكد من اسم المستخدم وكلمة المرور.
         </p>
 
-        <button type="button" id="submit-admin-login-btn" class="w-full bg-euphrates-900 hover:bg-euphrates-950 text-white text-xs font-extrabold py-3.5 rounded-2xl shadow-md transition">
+        <button type="button" id="submit-admin-login-btn" onclick="window.AppActions && window.AppActions.submitLogin()" class="w-full bg-euphrates-900 hover:bg-euphrates-950 text-white text-xs font-extrabold py-3.5 rounded-2xl shadow-md transition">
           دخول لوحة الإدارة
         </button>
 
-        <!-- بطاقة مساعدة للاختبار السريع -->
-        <div class="bg-sandstone-50 p-3 rounded-2xl border border-sandstone-200 text-[11px] text-gray-600 space-y-1">
-          <p class="font-extrabold text-euphrates-900">حسابات جاهزة للتجربة المباشرة:</p>
-          <p>• <b>الإدارة العامة (أنت):</b> <code dir="ltr" class="bg-white px-1.5 py-0.5 rounded border">admin</code> / <code dir="ltr" class="bg-white px-1.5 py-0.5 rounded border">1994</code></p>
-          <p>• <b>مدير مطعم الفرات:</b> <code dir="ltr" class="bg-white px-1.5 py-0.5 rounded border">forat_rest</code> / <code dir="ltr" class="bg-white px-1.5 py-0.5 rounded border">1122</code></p>
-          <p>• <b>مدير بقالية الخير:</b> <code dir="ltr" class="bg-white px-1.5 py-0.5 rounded border">khair_shop</code> / <code dir="ltr" class="bg-white px-1.5 py-0.5 rounded border">3344</code></p>
-        </div>
+
       </div>
     </div>
   </div>
@@ -557,7 +551,7 @@
               </div>
             </div>
 
-            <button type="button" id="sa-create-submit-btn" class="w-full bg-euphrates-900 hover:bg-euphrates-950 text-white text-xs font-extrabold py-3.5 rounded-2xl shadow-md transition">
+            <button type="button" id="sa-create-submit-btn" onclick="window.AppActions && window.AppActions.createPlace()" class="w-full bg-euphrates-900 hover:bg-euphrates-950 text-white text-xs font-extrabold py-3.5 rounded-2xl shadow-md transition">
               ✅ اعتماد وتوثيق المكان في الدليل
             </button>
           </div>
@@ -673,7 +667,7 @@
       </div>
 
       <div class="p-3.5 bg-white border-t border-sandstone-200">
-        <button type="button" id="oa-save-all-btn" class="w-full bg-euphrates-900 hover:bg-euphrates-950 text-white text-xs font-extrabold py-3.5 rounded-2xl shadow-md transition">
+        <button type="button" id="oa-save-all-btn" onclick="window.AppActions && window.AppActions.saveOwner()" class="w-full bg-euphrates-900 hover:bg-euphrates-950 text-white text-xs font-extrabold py-3.5 rounded-2xl shadow-md transition">
           💾 حفظ ونشر التعديلات على صفحتي الآن
         </button>
       </div>
@@ -1668,10 +1662,44 @@
     document.getElementById('oa-save-all-btn').addEventListener('click', handleOwnerSaveAll);
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    loadStorage();
-    bindEvents();
-  });
+  window.AppActions = {
+    enterVisitor: enterAsVisitor,
+    openLogin: function () {
+      document.getElementById('login-error-msg').classList.add('hidden');
+      document.getElementById('admin-login-modal').classList.remove('hidden');
+    },
+    closeLogin: function () {
+      document.getElementById('admin-login-modal').classList.add('hidden');
+    },
+    submitLogin: handleAdminLogin,
+    headerRoleClick: function () {
+      if (!currentSession) {
+        document.getElementById('login-error-msg').classList.add('hidden');
+        document.getElementById('admin-login-modal').classList.remove('hidden');
+      } else if (currentSession.role === 'super') {
+        openSuperAdminDashboard();
+      } else if (currentSession.role === 'owner') {
+        openOwnerAdminDashboard(currentSession.placeId);
+      }
+    },
+    openDrawer: function () {
+      document.getElementById('side-drawer-overlay').classList.remove('hidden');
+    },
+    closeDrawer: function () {
+      document.getElementById('side-drawer-overlay').classList.add('hidden');
+    },
+    createPlace: handleSuperAdminCreatePlace,
+    saveOwner: handleOwnerSaveAll
+  };
+
+  loadStorage();
+  bindEvents();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      loadStorage();
+      bindEvents();
+    });
+  }
 })();
 </script>
 
