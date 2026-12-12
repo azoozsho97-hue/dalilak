@@ -136,16 +136,17 @@
       </div>
     </div>
 
-    <!-- زخرفة فاصلة -->
-    <div class="flex items-center justify-center gap-3 my-4">
+    <!-- زخرفة فاصلة (الرمز الزخرفي الأيسر يفتح دخول الإدارة) -->
+    <div class="flex items-center justify-center gap-3 my-3">
+      <button type="button" id="secret-admin-ornament-btn" onclick="window.AppActions && window.AppActions.openLogin()" aria-label="زخرفة" class="text-amberheritage-600/85 hover:text-amberheritage-600 text-base font-bold px-1.5 py-0.5 rounded-full focus:outline-none cursor-pointer select-none">❖</button>
       <span class="h-[1px] flex-1 bg-amberheritage-500/40"></span>
-      <span class="text-amberheritage-600 text-sm font-extrabold">❖ الأصالة الفراتية والخدمة العصرية ❖</span>
+      <span class="text-amberheritage-600 text-xs font-extrabold">الأصالة الفراتية والخدمة العصرية</span>
       <span class="h-[1px] flex-1 bg-amberheritage-500/40"></span>
+      <span class="text-amberheritage-600/85 text-base font-bold px-1 select-none">❖</span>
     </div>
 
-    <!-- خانتا الدخول الرئيسيتان -->
-    <div class="space-y-3.5 mb-4">
-      <!-- الخانة الأولى: الدخول للزوار -->
+    <!-- دخول الزوار + لوحة إعلانية ثانية في الواجهة الأولى -->
+    <div class="space-y-3 mb-3">
       <button type="button" id="enter-visitor-btn" onclick="window.AppActions && window.AppActions.enterVisitor()" class="w-full text-right bg-gradient-to-l from-euphrates-900 to-euphrates-800 hover:from-euphrates-950 hover:to-euphrates-900 active:scale-[0.99] transition text-white p-4 rounded-3xl shadow-lg border border-amberheritage-500/50 flex items-center justify-between">
         <div class="flex items-center gap-3.5">
           <div class="w-12 h-12 rounded-2xl bg-amberheritage-500 text-white flex items-center justify-center text-2xl shadow-inner shrink-0">
@@ -154,26 +155,28 @@
           <div>
             <span class="inline-block text-[10px] font-bold bg-white/15 px-2.5 py-0.5 rounded-full mb-1">تصفح مباشر مجاني</span>
             <h2 class="text-base font-extrabold">الدخول للزوار</h2>
-            <p class="text-[11px] text-euphrates-100">استكشف معالم الدير، المطاعم، المنيو، والأسعار فوراً</p>
+            <p class="text-[11px] text-euphrates-100">استكشف معالم الدير، المطاعم، الصيدليات، المنيو، والأسعار فوراً</p>
           </div>
         </div>
         <span class="text-xl font-bold text-amberheritage-500 pl-1">←</span>
       </button>
 
-      <!-- الخانة الثانية: تسجيل دخول كمدير -->
-      <button type="button" id="open-admin-login-btn" onclick="window.AppActions && window.AppActions.openLogin()" class="w-full text-right bg-white hover:bg-sandstone-100 active:scale-[0.99] transition text-euphrates-900 p-4 rounded-3xl shadow-md border-2 border-sandstone-300 flex items-center justify-between">
-        <div class="flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-sandstone-100 border border-sandstone-300 text-euphrates-900 flex items-center justify-center text-2xl shrink-0">
-            🔐
-          </div>
-          <div>
-            <span class="inline-block text-[10px] font-bold bg-amberheritage-100 text-amberheritage-600 px-2.5 py-0.5 rounded-full mb-1">حسابات موثقة</span>
-            <h2 class="text-base font-extrabold">تسجيل دخول كمدير</h2>
-            <p class="text-[11px] text-gray-600">لأصحاب المطاعم والمتاجر المعتمدة والإدارة العامة</p>
+      <!-- لوحة إعلانية ثانية على شاشة الترحيب (صورة ملء المساحة + نص داخلي + واتساب المتجر) -->
+      <div id="welcome-second-ad-card" class="relative overflow-hidden bg-white rounded-3xl min-h-[112px] p-3.5 shadow-md border-2 border-amberheritage-500/40 flex items-center justify-between gap-3">
+        <img id="welcome-second-ad-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover z-0" />
+        <div id="welcome-second-ad-scrim" class="hidden absolute inset-0 bg-gradient-to-l from-euphrates-950/85 via-euphrates-900/65 to-black/45 z-0"></div>
+        <div id="welcome-second-ad-content" class="relative z-10 flex items-start gap-2.5 min-w-0 flex-1">
+          <span id="welcome-second-ad-emoji" class="text-2xl shrink-0 mt-0.5">✨</span>
+          <div class="min-w-0">
+            <span id="welcome-second-ad-badge" class="inline-block bg-amberheritage-100 text-amberheritage-600 text-[10px] font-extrabold px-2 py-0.5 rounded-full mb-0.5">لوحة إعلانات</span>
+            <h3 id="welcome-second-ad-title" class="text-sm font-extrabold text-euphrates-900 leading-snug">احجز مساحة إعلانك المميز هنا</h3>
+            <p id="welcome-second-ad-desc" class="text-[11px] text-gray-600 leading-snug mt-0.5 line-clamp-2">عروض، مطاعم، صيدليات، أو متاجر حيوانات أليفة في دير الزور.</p>
           </div>
         </div>
-        <span class="text-xl font-bold text-euphrates-800 pl-1">←</span>
-      </button>
+        <a id="welcome-second-ad-wa-btn" href="https://wa.me/905387672695?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%AF%D9%84%D9%8A%D9%84%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AF%D9%8A%D8%B1%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D8%A7%D9%84%D9%84%D9%88%D8%AD%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9." target="_blank" rel="noopener" class="relative z-10 shrink-0 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-[11px] font-extrabold px-3 py-2.5 rounded-2xl shadow-sm transition text-center">
+          💬 واتساب
+        </a>
+      </div>
     </div>
 
     <footer class="text-center text-[11px] text-gray-500 pb-2">
@@ -277,6 +280,27 @@
         <button type="button" data-cat="shops" class="quick-cat-btn bg-white text-euphrates-900 border border-sandstone-300 text-xs font-bold px-3.5 py-2 rounded-2xl shrink-0 transition">
           🏪 متاجر أخرى
         </button>
+        <button type="button" data-cat="pets" class="quick-cat-btn bg-white text-euphrates-900 border border-sandstone-300 text-xs font-bold px-3.5 py-2 rounded-2xl shrink-0 transition">
+          🐾 متجر حيوانات أليفة
+        </button>
+        <button type="button" data-cat="pharmacies" class="quick-cat-btn bg-white text-euphrates-900 border border-sandstone-300 text-xs font-bold px-3.5 py-2 rounded-2xl shrink-0 transition">
+          💊 صيدليات
+        </button>
+        <button type="button" data-cat="car_repair" class="quick-cat-btn bg-white text-euphrates-900 border border-sandstone-300 text-xs font-bold px-3.5 py-2 rounded-2xl shrink-0 transition">
+          🔧 صيانة سيارات
+        </button>
+        <button type="button" data-cat="exchange" class="quick-cat-btn bg-white text-euphrates-900 border border-sandstone-300 text-xs font-bold px-3.5 py-2 rounded-2xl shrink-0 transition">
+          💱 محلات صرافة
+        </button>
+        <button type="button" data-cat="mosques" class="quick-cat-btn bg-white text-euphrates-900 border border-sandstone-300 text-xs font-bold px-3.5 py-2 rounded-2xl shrink-0 transition">
+          🕌 مسجد
+        </button>
+        <button type="button" data-cat="checkpoints" class="quick-cat-btn bg-white text-euphrates-900 border border-sandstone-300 text-xs font-bold px-3.5 py-2 rounded-2xl shrink-0 transition">
+          🛡️ نقطة أمن
+        </button>
+        <button type="button" data-cat="medical" class="quick-cat-btn bg-white text-euphrates-900 border border-sandstone-300 text-xs font-bold px-3.5 py-2 rounded-2xl shrink-0 transition">
+          🏥 مركز طبي
+        </button>
       </div>
 
       <!-- شبكة عرض المعالم والمطاعم والمتاجر -->
@@ -339,6 +363,41 @@
           <button type="button" data-drawer-cat="shops" class="drawer-cat-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl hover:bg-sandstone-100 text-euphrates-900 text-xs font-bold transition">
             <span class="flex items-center gap-2.5"><span class="text-lg">🏪</span> المتاجر والخدمات</span>
             <span id="count-shops" class="bg-sandstone-200 text-euphrates-900 px-2 py-0.5 rounded-full text-[10px]">0</span>
+          </button>
+
+          <button type="button" data-drawer-cat="pets" class="drawer-cat-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl hover:bg-sandstone-100 text-euphrates-900 text-xs font-bold transition">
+            <span class="flex items-center gap-2.5"><span class="text-lg">🐾</span> متجر حيوانات أليفة</span>
+            <span id="count-pets" class="bg-sandstone-200 text-euphrates-900 px-2 py-0.5 rounded-full text-[10px]">0</span>
+          </button>
+
+          <button type="button" data-drawer-cat="pharmacies" class="drawer-cat-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl hover:bg-sandstone-100 text-euphrates-900 text-xs font-bold transition">
+            <span class="flex items-center gap-2.5"><span class="text-lg">💊</span> صيدليات</span>
+            <span id="count-pharmacies" class="bg-sandstone-200 text-euphrates-900 px-2 py-0.5 rounded-full text-[10px]">0</span>
+          </button>
+
+          <button type="button" data-drawer-cat="car_repair" class="drawer-cat-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl hover:bg-sandstone-100 text-euphrates-900 text-xs font-bold transition">
+            <span class="flex items-center gap-2.5"><span class="text-lg">🔧</span> صيانة سيارات</span>
+            <span id="count-car_repair" class="bg-sandstone-200 text-euphrates-900 px-2 py-0.5 rounded-full text-[10px]">0</span>
+          </button>
+
+          <button type="button" data-drawer-cat="exchange" class="drawer-cat-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl hover:bg-sandstone-100 text-euphrates-900 text-xs font-bold transition">
+            <span class="flex items-center gap-2.5"><span class="text-lg">💱</span> محلات صرافة</span>
+            <span id="count-exchange" class="bg-sandstone-200 text-euphrates-900 px-2 py-0.5 rounded-full text-[10px]">0</span>
+          </button>
+
+          <button type="button" data-drawer-cat="mosques" class="drawer-cat-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl hover:bg-sandstone-100 text-euphrates-900 text-xs font-bold transition">
+            <span class="flex items-center gap-2.5"><span class="text-lg">🕌</span> مسجد</span>
+            <span id="count-mosques" class="bg-sandstone-200 text-euphrates-900 px-2 py-0.5 rounded-full text-[10px]">0</span>
+          </button>
+
+          <button type="button" data-drawer-cat="checkpoints" class="drawer-cat-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl hover:bg-sandstone-100 text-euphrates-900 text-xs font-bold transition">
+            <span class="flex items-center gap-2.5"><span class="text-lg">🛡️</span> نقطة أمن</span>
+            <span id="count-checkpoints" class="bg-sandstone-200 text-euphrates-900 px-2 py-0.5 rounded-full text-[10px]">0</span>
+          </button>
+
+          <button type="button" data-drawer-cat="medical" class="drawer-cat-btn w-full flex items-center justify-between px-3.5 py-3 rounded-2xl hover:bg-sandstone-100 text-euphrates-900 text-xs font-bold transition">
+            <span class="flex items-center gap-2.5"><span class="text-lg">🏥</span> مركز طبي</span>
+            <span id="count-medical" class="bg-sandstone-200 text-euphrates-900 px-2 py-0.5 rounded-full text-[10px]">0</span>
           </button>
         </nav>
       </div>
@@ -472,18 +531,27 @@
         </button>
       </div>
 
-      <!-- إعدادات اللوحة الإعلانية العلوية الدائمة (للمدير العام) -->
+      <!-- إعدادات لوحة الإعلانات الدورية في الواجهة الأولى (تبديل تلقائي كل 3 دقائق بين 3 متاجر/إعلانات) -->
       <div id="sa-top-ad-box" class="mx-4 mt-3 bg-white p-3.5 rounded-2xl border border-amberheritage-500/40 shadow-xs space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h4 class="text-xs font-extrabold text-euphrates-900">📣 تخصيص اللوحة الإعلانية العلوية</h4>
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="text-xs font-extrabold text-euphrates-900">📣 لوحة الإعلانات (تبديل تلقائي كل 3 دقائق)</h4>
           <span id="sa-top-ad-status" class="text-[10px] font-bold text-amberheritage-600">إعلان افتراضي</span>
         </div>
+
+        <!-- اختيار الخانة الإعلانية (1 / 2 / 3) -->
+        <div class="grid grid-cols-3 gap-1.5" id="sa-ad-slot-tabs">
+          <button type="button" data-ad-slot="0" class="sa-ad-slot-btn bg-euphrates-900 text-white text-[11px] font-extrabold py-1.5 rounded-xl transition">إعلان 1</button>
+          <button type="button" data-ad-slot="1" class="sa-ad-slot-btn bg-sandstone-100 text-euphrates-900 text-[11px] font-bold py-1.5 rounded-xl transition">إعلان 2</button>
+          <button type="button" data-ad-slot="2" class="sa-ad-slot-btn bg-sandstone-100 text-euphrates-900 text-[11px] font-bold py-1.5 rounded-xl transition">إعلان 3</button>
+        </div>
+
         <div class="grid grid-cols-1 gap-2">
-          <input type="text" id="sa-top-ad-title" placeholder="عنوان الإعلان (مثال: عرض خاص لمطعم الفرات)" class="w-full px-3 py-2 rounded-xl border border-sandstone-300 text-xs font-bold" />
-          <input type="text" id="sa-top-ad-desc" placeholder="نص الإعلان أو التفاصيل المختصرة" class="w-full px-3 py-2 rounded-xl border border-sandstone-300 text-xs" />
           <select id="sa-top-ad-target-place" class="w-full px-3 py-2 rounded-xl border border-sandstone-300 text-xs font-bold bg-white">
-            <option value="">بدون ربط بمتجر (إعلان عام فقط)</option>
+            <option value="">اختر متجراً لربط الصورة والاسم والواتساب تلقائياً (أو إعلان حر)</option>
           </select>
+          <input type="text" id="sa-top-ad-title" placeholder="عنوان الإعلان / اسم المتجر (يظهر داخل الصورة)" class="w-full px-3 py-2 rounded-xl border border-sandstone-300 text-xs font-bold" />
+          <input type="text" id="sa-top-ad-desc" placeholder="نص الإعلان أو العروض المختصرة (يظهر داخل الصورة)" class="w-full px-3 py-2 rounded-xl border border-sandstone-300 text-xs" />
+          <input type="text" id="sa-top-ad-whatsapp" placeholder="رقم واتساب المتجر المعلن (مثال: 9639XXXXXXXX) — يطغى على رقم المتجر إن وُجد" class="w-full px-3 py-2 rounded-xl border border-sandstone-300 text-xs font-bold text-left" dir="ltr" />
         </div>
         <div class="flex items-center justify-between gap-2">
           <label class="cursor-pointer bg-euphrates-100 hover:bg-euphrates-200 text-euphrates-900 text-[11px] font-extrabold px-3 py-2 rounded-xl border border-euphrates-700/20 shrink-0">
@@ -514,6 +582,13 @@
                 <option value="cafes">☕ كافيتريا / مقهى</option>
                 <option value="groceries">🛒 بقالية / سوبرماركت</option>
                 <option value="shops">🏪 متجر / خدمة أخرى</option>
+                <option value="pets">🐾 متجر حيوانات أليفة</option>
+                <option value="pharmacies">💊 صيدليات</option>
+                <option value="car_repair">🔧 صيانة سيارات</option>
+                <option value="exchange">💱 محلات صرافة</option>
+                <option value="mosques">🕌 مسجد</option>
+                <option value="checkpoints">🛡️ نقطة أمن</option>
+                <option value="medical">🏥 مركز طبي</option>
                 <option value="historical">🏛️ معلم أثري وتاريخي (بدون حساب تاجر)</option>
                 <option value="tourism">🌳 مكان سياحي / حديقة (بدون حساب تاجر)</option>
               </select>
@@ -737,6 +812,41 @@
       label: 'المتاجر والخدمات',
       desc: 'محلات تجارية وخدمات متنوعة موثقة في أحياء دير الزور.',
       icon: '🏪'
+    },
+    pets: {
+      label: 'متجر حيوانات أليفة',
+      desc: 'مستلزمات، أغذية، وعناية بالحيوانات الأليفة في دير الزور.',
+      icon: '🐾'
+    },
+    pharmacies: {
+      label: 'صيدليات',
+      desc: 'صيدليات معتمدة لتوفير الأدوية والمستلزمات الطبية والصحية.',
+      icon: '💊'
+    },
+    car_repair: {
+      label: 'صيانة سيارات',
+      desc: 'ميكانيك، كهرباء سيارات، زيوت، وإطارات في دير الزور.',
+      icon: '🔧'
+    },
+    exchange: {
+      label: 'محلات صرافة',
+      desc: 'مكاتب ومحال الصرافة والحوالات المالية المعتمدة.',
+      icon: '💱'
+    },
+    mosques: {
+      label: 'مسجد',
+      desc: 'مساجد وجوامع دير الزور وأماكن العبادة.',
+      icon: '🕌'
+    },
+    checkpoints: {
+      label: 'نقطة أمن',
+      desc: 'نقاط ومراكز الأمن والسلامة العامة في المنطقة.',
+      icon: '🛡️'
+    },
+    medical: {
+      label: 'مركز طبي',
+      desc: 'مراكز طبية وعيادات ومستوصفات لتقديم الرعاية الصحية.',
+      icon: '🏥'
     }
   };
 
@@ -953,12 +1063,7 @@
         }
 
         if (val.topAd && typeof val.topAd === 'object') {
-          topAdData = {
-            title: String(val.topAd.title || ''),
-            desc: String(val.topAd.desc || ''),
-            img: String(val.topAd.img || ''),
-            targetPlaceId: String(val.topAd.targetPlaceId || '')
-          };
+          normalizeTopAdPayload(val.topAd);
           try { localStorage.setItem('deir_guide_top_ad_v1', JSON.stringify(topAdData)); } catch (e) {}
           renderTopAdBanner();
           if (!document.getElementById('super-admin-modal').classList.contains('hidden')) {
@@ -975,8 +1080,87 @@
   let currentSession = null; // { role: 'super' } أو { role: 'owner', placeId: '...' }
   let saUploadedCover = '';
   let oaNewItemUploadedImg = '';
-  let topAdData = { title: '', desc: '', img: '', targetPlaceId: '' };
+  const AD_ROTATION_INTERVAL_MS = 180000; // 3 دقائق لكل إعلان
+  let activeAdSlotIndex = 0;
+  let editingAdSlotIndex = 0;
+  let adRotationTimer = null;
+  let topAdData = {
+    ads: [
+      { title: '', desc: '', img: '', targetPlaceId: '', whatsapp: '' },
+      { title: '', desc: '', img: '', targetPlaceId: '', whatsapp: '' },
+      { title: '', desc: '', img: '', targetPlaceId: '', whatsapp: '' }
+    ]
+  };
   let saDraftTopAdImg = '';
+
+  function makeEmptyAdSlot() {
+    return { title: '', desc: '', img: '', targetPlaceId: '', whatsapp: '' };
+  }
+
+  function normalizeTopAdPayload(raw) {
+    if (!raw || typeof raw !== 'object') {
+      topAdData = { ads: [makeEmptyAdSlot(), makeEmptyAdSlot(), makeEmptyAdSlot()] };
+      return;
+    }
+    if (Array.isArray(raw.ads)) {
+      const slots = [0, 1, 2].map(function (i) {
+        const item = raw.ads[i] || {};
+        return {
+          title: String(item.title || ''),
+          desc: String(item.desc || ''),
+          img: String(item.img || ''),
+          targetPlaceId: String(item.targetPlaceId || ''),
+          whatsapp: String(item.whatsapp || '')
+        };
+      });
+      topAdData = { ads: slots };
+      return;
+    }
+    // توافق مع الهيكل السابق (إعلان واحد)
+    topAdData = {
+      ads: [
+        {
+          title: String(raw.title || ''),
+          desc: String(raw.desc || ''),
+          img: String(raw.img || ''),
+          targetPlaceId: String(raw.targetPlaceId || ''),
+          whatsapp: String(raw.whatsapp || '')
+        },
+        makeEmptyAdSlot(),
+        makeEmptyAdSlot()
+      ]
+    };
+  }
+
+  function isAdSlotConfigured(slot) {
+    if (!slot) return false;
+    return Boolean(slot.title || slot.desc || slot.img || slot.targetPlaceId || slot.whatsapp);
+  }
+
+  function getConfiguredAdIndices() {
+    const indices = [];
+    for (let i = 0; i < 3; i++) {
+      if (isAdSlotConfigured(topAdData.ads[i])) {
+        indices.push(i);
+      }
+    }
+    return indices;
+  }
+
+  function restartAdRotationTimer() {
+    if (adRotationTimer) {
+      clearInterval(adRotationTimer);
+      adRotationTimer = null;
+    }
+    adRotationTimer = setInterval(function () {
+      const activeIndices = getConfiguredAdIndices();
+      if (activeIndices.length <= 1) return;
+      const currentPos = activeIndices.indexOf(activeAdSlotIndex);
+      const nextPos = currentPos === -1 ? 0 : (currentPos + 1) % activeIndices.length;
+      activeAdSlotIndex = activeIndices[nextPos];
+      renderTopAdBanner();
+    }, AD_ROTATION_INTERVAL_MS);
+  }
 
   function escapeHtml(str) {
     return String(str || '')
@@ -1006,16 +1190,11 @@
       const raw = localStorage.getItem('deir_guide_top_ad_v1');
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === 'object') {
-          topAdData = {
-            title: String(parsed.title || ''),
-            desc: String(parsed.desc || ''),
-            img: String(parsed.img || ''),
-            targetPlaceId: String(parsed.targetPlaceId || '')
-          };
-        }
+        normalizeTopAdPayload(parsed);
       }
     } catch (e) {}
+    const activeIndices = getConfiguredAdIndices();
+    activeAdSlotIndex = activeIndices.length > 0 ? activeIndices[0] : 0;
   }
 
   function saveTopAdStorage() {
@@ -1028,79 +1207,140 @@
   }
 
   function renderTopAdBanner() {
-    const banner = document.getElementById('hero-banner-card');
-    const titleEl = document.getElementById('current-category-title');
-    const descEl = document.getElementById('current-category-desc');
-    if (!banner || !titleEl || !descEl) return;
+    const card = document.getElementById('welcome-second-ad-card');
+    const bgImg = document.getElementById('welcome-second-ad-bg-img');
+    const scrim = document.getElementById('welcome-second-ad-scrim');
+    const emojiEl = document.getElementById('welcome-second-ad-emoji');
+    const badgeEl = document.getElementById('welcome-second-ad-badge');
+    const titleEl = document.getElementById('welcome-second-ad-title');
+    const descEl = document.getElementById('welcome-second-ad-desc');
+    const waBtn = document.getElementById('welcome-second-ad-wa-btn');
+    const contentBox = document.getElementById('welcome-second-ad-content');
+    if (!card || !titleEl || !descEl) return;
 
-    const linkedPlace = topAdData.targetPlaceId
-      ? placesData.find(function (p) { return p.id === topAdData.targetPlaceId; })
+    const activeIndices = getConfiguredAdIndices();
+    if (activeIndices.length > 0 && activeIndices.indexOf(activeAdSlotIndex) === -1) {
+      activeAdSlotIndex = activeIndices[0];
+    }
+    const slot = topAdData.ads[activeAdSlotIndex] || makeEmptyAdSlot();
+
+    const linkedPlace = slot.targetPlaceId
+      ? placesData.find(function (p) { return p.id === slot.targetPlaceId; })
       : null;
 
-    const hasCustom = Boolean(topAdData.title || topAdData.desc || topAdData.img || linkedPlace);
-    titleEl.textContent = topAdData.title || (linkedPlace ? linkedPlace.name : 'أعلن عن نشاطك هنا في دليلك');
-    descEl.textContent = topAdData.desc || (linkedPlace ? ('اضغط لفتح صفحة ' + linkedPlace.name + ' وعرض القائمة.') : 'تواصل مباشرة لعرض إعلانك أو متجرك أمام الزوار.');
+    const displayTitle = slot.title || (linkedPlace ? linkedPlace.name : 'احجز مساحة إعلانك المميز هنا');
+    const displayDesc = slot.desc || (linkedPlace ? (linkedPlace.desc || ('عروض وخدمات ' + linkedPlace.name + ' في دير الزور.')) : 'عروض، مطاعم، صيدليات، أو متاجر حيوانات أليفة في دير الزور.');
+    const displayImg = slot.img || (linkedPlace ? linkedPlace.coverImg : '');
+    const hasCustom = isAdSlotConfigured(slot);
 
-    let imgEl = document.getElementById('top-ad-custom-img');
-    const displayImg = topAdData.img || (linkedPlace ? linkedPlace.coverImg : '');
-    if (displayImg) {
-      if (!imgEl) {
-        imgEl = document.createElement('img');
-        imgEl.id = 'top-ad-custom-img';
-        imgEl.alt = 'صورة الإعلان';
-        imgEl.className = 'w-14 h-14 rounded-2xl object-cover border border-sandstone-300 shrink-0';
-        const leftBox = banner.querySelector('div.flex.items-start');
-        if (leftBox) {
-          leftBox.insertBefore(imgEl, leftBox.firstChild);
-        }
+    titleEl.textContent = displayTitle;
+    descEl.textContent = displayDesc;
+
+    if (displayImg && bgImg) {
+      bgImg.src = displayImg;
+      bgImg.classList.remove('hidden');
+      if (scrim) scrim.classList.remove('hidden');
+      if (emojiEl) emojiEl.classList.add('hidden');
+      if (badgeEl) {
+        badgeEl.className = 'inline-block bg-amberheritage-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full mb-1 shadow-xs';
+        const catLabel = linkedPlace ? (CATEGORY_META[linkedPlace.category]?.label || 'إعلان متجر') : 'لوحة إعلانات';
+        badgeEl.textContent = activeIndices.length > 1
+          ? (catLabel + ' • ' + (activeIndices.indexOf(activeAdSlotIndex) + 1) + '/' + activeIndices.length)
+          : catLabel;
       }
-      imgEl.src = displayImg;
-      imgEl.classList.remove('hidden');
-    } else if (imgEl) {
-      imgEl.classList.add('hidden');
+      titleEl.className = 'text-base font-extrabold text-white leading-snug drop-shadow';
+      descEl.className = 'text-[11px] text-sandstone-100 leading-snug mt-0.5 line-clamp-2 drop-shadow-xs';
+      card.className = 'relative overflow-hidden bg-euphrates-950 rounded-3xl min-h-[136px] p-4 shadow-lg border-2 border-amberheritage-500/60 flex items-end justify-between gap-3';
+    } else {
+      if (bgImg) {
+        bgImg.src = '';
+        bgImg.classList.add('hidden');
+      }
+      if (scrim) scrim.classList.add('hidden');
+      if (emojiEl) emojiEl.classList.remove('hidden');
+      if (badgeEl) {
+        badgeEl.className = 'inline-block bg-amberheritage-100 text-amberheritage-600 text-[10px] font-extrabold px-2 py-0.5 rounded-full mb-0.5';
+        badgeEl.textContent = 'لوحة إعلانات';
+      }
+      titleEl.className = 'text-sm font-extrabold text-euphrates-900 leading-snug';
+      descEl.className = 'text-[11px] text-gray-600 leading-snug mt-0.5 line-clamp-2';
+      card.className = 'relative overflow-hidden bg-white rounded-3xl min-h-[112px] p-3.5 shadow-md border-2 border-amberheritage-500/40 flex items-center justify-between gap-3';
     }
 
-    const leftBox = banner.querySelector('div.flex.items-start');
-    if (leftBox) {
+    if (waBtn) {
+      const overridePhone = String(slot.whatsapp || '').replace(/[^0-9]/g, '');
+      const placePhone = linkedPlace ? String(linkedPlace.whatsapp || '').replace(/[^0-9]/g, '') : '';
+      const targetPhone = overridePhone || placePhone || '905387672695';
+      const msgText = (overridePhone || placePhone)
+        ? ('مرحباً ' + displayTitle + '، شاهدت إعلانكم في تطبيق دليلك في الدير.')
+        : 'مرحباً إدارة دليلك في الدير، أرغب بحجز مساحة إعلانية في الواجهة الأولى.';
+      waBtn.href = 'https://wa.me/' + targetPhone + '?text=' + encodeURIComponent(msgText);
+    }
+
+    if (contentBox) {
       if (linkedPlace) {
-        leftBox.classList.add('cursor-pointer');
-        leftBox.onclick = function () {
+        contentBox.classList.add('cursor-pointer');
+        contentBox.onclick = function () {
+          enterAsVisitor();
           openPlaceDetailsModal(linkedPlace.id);
         };
       } else {
-        leftBox.classList.remove('cursor-pointer');
-        leftBox.onclick = null;
+        contentBox.classList.remove('cursor-pointer');
+        contentBox.onclick = null;
       }
     }
 
     const statusEl = document.getElementById('sa-top-ad-status');
     if (statusEl) {
-      statusEl.textContent = linkedPlace
-        ? ('مرتبط بـ: ' + linkedPlace.name)
-        : (hasCustom ? 'إعلان مخصص نشط' : 'إعلان افتراضي');
+      if (activeIndices.length > 1) {
+        statusEl.textContent = 'تبديل تلقائي كل 3 د (' + activeIndices.length + ' متاجر)';
+      } else if (linkedPlace) {
+        statusEl.textContent = 'مرتبط بـ: ' + linkedPlace.name;
+      } else if (hasCustom) {
+        statusEl.textContent = 'إعلان مخصص نشط';
+      } else {
+        statusEl.textContent = 'إعلان افتراضي';
+      }
     }
   }
 
   function populateTopAdTargetSelect() {
     const sel = document.getElementById('sa-top-ad-target-place');
     if (!sel) return;
-    const optionsHtml = ['<option value="">بدون ربط بمتجر (إعلان عام فقط)</option>'].concat(
+    const slot = topAdData.ads[editingAdSlotIndex] || makeEmptyAdSlot();
+    const optionsHtml = ['<option value="">اختر متجراً لربط الصورة والاسم والواتساب تلقائياً (أو إعلان حر)</option>'].concat(
       placesData.map(function (pl) {
         return '<option value="' + escapeHtml(pl.id) + '">' + escapeHtml(pl.name) + '</option>';
       })
     );
     sel.innerHTML = optionsHtml.join('');
-    sel.value = topAdData.targetPlaceId || '';
+    sel.value = slot.targetPlaceId || '';
+  }
+
+  function updateAdSlotTabStyles() {
+    document.querySelectorAll('.sa-ad-slot-btn').forEach(function (btn) {
+      const idx = Number(btn.getAttribute('data-ad-slot'));
+      const isActive = idx === editingAdSlotIndex;
+      const configured = isAdSlotConfigured(topAdData.ads[idx]);
+      btn.className = isActive
+        ? 'sa-ad-slot-btn bg-euphrates-900 text-white text-[11px] font-extrabold py-1.5 rounded-xl transition'
+        : 'sa-ad-slot-btn bg-sandstone-100 text-euphrates-900 text-[11px] font-bold py-1.5 rounded-xl transition';
+      btn.textContent = 'إعلان ' + (idx + 1) + (configured ? ' ●' : '');
+    });
   }
 
   function syncSuperAdminTopAdInputs() {
-    saDraftTopAdImg = topAdData.img || '';
+    const slot = topAdData.ads[editingAdSlotIndex] || makeEmptyAdSlot();
+    saDraftTopAdImg = slot.img || '';
+    updateAdSlotTabStyles();
     populateTopAdTargetSelect();
     const titleInp = document.getElementById('sa-top-ad-title');
     const descInp = document.getElementById('sa-top-ad-desc');
+    const waInp = document.getElementById('sa-top-ad-whatsapp');
     const imgLbl = document.getElementById('sa-top-ad-img-label');
-    if (titleInp) titleInp.value = topAdData.title || '';
-    if (descInp) descInp.value = topAdData.desc || '';
+    if (titleInp) titleInp.value = slot.title || '';
+    if (descInp) descInp.value = slot.desc || '';
+    if (waInp) waInp.value = slot.whatsapp || '';
     if (imgLbl) imgLbl.textContent = saDraftTopAdImg ? '✓ صورة إعلان محفوظة' : 'بدون صورة إعلان';
   }
 
@@ -1147,7 +1387,14 @@
       restaurants: 0,
       cafes: 0,
       groceries: 0,
-      shops: 0
+      shops: 0,
+      pets: 0,
+      pharmacies: 0,
+      car_repair: 0,
+      exchange: 0,
+      mosques: 0,
+      checkpoints: 0,
+      medical: 0
     };
     placesData.forEach(function (p) {
       if (counts[p.category] !== undefined) {
@@ -1529,7 +1776,14 @@
       restaurants: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80',
       cafes: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80',
       groceries: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80',
-      shops: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80'
+      shops: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80',
+      pets: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=900&q=80',
+      pharmacies: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=900&q=80',
+      car_repair: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=80',
+      exchange: 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80',
+      mosques: 'https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=80',
+      checkpoints: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80',
+      medical: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80'
     };
 
     const newPlace = {
@@ -1757,10 +2011,7 @@
   function bindEvents() {
     document.getElementById('enter-visitor-btn').addEventListener('click', enterAsVisitor);
 
-    document.getElementById('open-admin-login-btn').addEventListener('click', function () {
-      document.getElementById('login-error-msg').classList.add('hidden');
-      document.getElementById('admin-login-modal').classList.remove('hidden');
-    });
+
 
     document.getElementById('close-login-modal-btn').addEventListener('click', function () {
       document.getElementById('admin-login-modal').classList.add('hidden');
@@ -1932,29 +2183,68 @@
       });
     }
 
+    var topAdTargetSel = document.getElementById('sa-top-ad-target-place');
+    if (topAdTargetSel) {
+      topAdTargetSel.addEventListener('change', function (e) {
+        var pid = e.target.value;
+        if (!pid) return;
+        var pl = placesData.find(function (item) { return item.id === pid; });
+        if (!pl) return;
+        var titleInp = document.getElementById('sa-top-ad-title');
+        var descInp = document.getElementById('sa-top-ad-desc');
+        var waInp = document.getElementById('sa-top-ad-whatsapp');
+        var imgLbl = document.getElementById('sa-top-ad-img-label');
+        if (titleInp && !titleInp.value.trim()) titleInp.value = pl.name || '';
+        if (descInp && !descInp.value.trim()) descInp.value = pl.desc || '';
+        if (waInp && pl.whatsapp) waInp.value = pl.whatsapp;
+        if (pl.coverImg) {
+          saDraftTopAdImg = pl.coverImg;
+          if (imgLbl) imgLbl.textContent = '✓ تم جلب صورة المتجر تلقائياً';
+        }
+      });
+    }
+
+    document.querySelectorAll('.sa-ad-slot-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        editingAdSlotIndex = Number(btn.getAttribute('data-ad-slot'));
+        syncSuperAdminTopAdInputs();
+      });
+    });
+
     var topAdSaveBtn = document.getElementById('sa-top-ad-save-btn');
     if (topAdSaveBtn) {
       topAdSaveBtn.addEventListener('click', function () {
         var t = (document.getElementById('sa-top-ad-title').value || '').trim();
         var d = (document.getElementById('sa-top-ad-desc').value || '').trim();
+        var wa = (document.getElementById('sa-top-ad-whatsapp').value || '').trim().replace(/[^0-9]/g, '');
         var targetSel = document.getElementById('sa-top-ad-target-place');
         var targetId = targetSel ? targetSel.value : '';
-        topAdData = { title: t, desc: d, img: saDraftTopAdImg, targetPlaceId: targetId };
+        topAdData.ads[editingAdSlotIndex] = {
+          title: t,
+          desc: d,
+          img: saDraftTopAdImg,
+          targetPlaceId: targetId,
+          whatsapp: wa
+        };
+        activeAdSlotIndex = editingAdSlotIndex;
         saveTopAdStorage();
+        updateAdSlotTabStyles();
         renderTopAdBanner();
-        alert('✅ تم تحديث اللوحة الإعلانية العلوية بنجاح.');
+        restartAdRotationTimer();
+        alert('✅ تم حفظ الإعلان رقم (' + (editingAdSlotIndex + 1) + ') وسيتم التبديل التلقائي كل 3 دقائق بين الإعلانات المفعلة.');
       });
     }
 
     var topAdResetBtn = document.getElementById('sa-top-ad-reset-btn');
     if (topAdResetBtn) {
       topAdResetBtn.addEventListener('click', function () {
-        topAdData = { title: '', desc: '', img: '', targetPlaceId: '' };
+        topAdData.ads[editingAdSlotIndex] = makeEmptyAdSlot();
         saDraftTopAdImg = '';
         saveTopAdStorage();
         syncSuperAdminTopAdInputs();
         renderTopAdBanner();
-        alert('تمت استعادة الإعلان الافتراضي للوحة العلوية.');
+        restartAdRotationTimer();
+        alert('تم تفريغ الإعلان رقم (' + (editingAdSlotIndex + 1) + ').');
       });
     }
   }
@@ -1993,6 +2283,7 @@
   loadTopAdStorage();
   bindEvents();
   renderTopAdBanner();
+  restartAdRotationTimer();
   initCloudSync();
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
