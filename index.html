@@ -880,6 +880,90 @@
     password: '1994'
   };
 
+  // إعدادات قاعدة البيانات السحابية (Firebase Realtime Database)
+  // استبدل القيم التالية ببيانات مشروعك من Firebase Console لتفعيل المزامنة الفورية للجميع
+  const FIREBASE_CONFIG = {
+    apiKey: '',
+    authDomain: '',
+    databaseURL: '',
+    projectId: '',
+    storageBucket: '',
+    messagingSenderId: '',
+    appId: ''
+  };
+
+  let cloudDbRef = null;
+  let cloudSyncReady = false;
+
+  function hasValidFirebaseConfig() {
+    return Boolean(
+      FIREBASE_CONFIG &&
+      typeof FIREBASE_CONFIG.databaseURL === 'string' &&
+      FIREBASE_CONFIG.databaseURL.trim().startsWith('https://') &&
+      FIREBASE_CONFIG.apiKey &&
+      FIREBASE_CONFIG.projectId
+    );
+  }
+
+  function pushCloudState() {
+    if (!cloudDbRef) return;
+    try {
+      cloudDbRef.set({
+        places: placesData,
+        topAd: topAdData,
+        updatedAt: Date.now()
+      });
+    } catch (e) {}
+  }
+
+  window.__initCloudSyncRetry = initCloudSync;
+  function initCloudSync() {
+    if (!hasValidFirebaseConfig()) return;
+    try {
+      if (typeof firebase === 'undefined') return;
+      if (!firebase.apps || firebase.apps.length === 0) {
+        firebase.initializeApp(FIREBASE_CONFIG);
+      }
+      cloudDbRef = firebase.database().ref('daliluk_al_deir_v1');
+
+      cloudDbRef.on('value', function (snap) {
+        const val = snap.val();
+        if (!val || typeof val !== 'object') {
+          if (!cloudSyncReady) {
+            cloudSyncReady = true;
+            pushCloudState();
+          }
+          return;
+        }
+        cloudSyncReady = true;
+
+        if (Array.isArray(val.places) && val.places.length > 0) {
+          placesData = val.places;
+          try { localStorage.setItem('deir_guide_places_v1', JSON.stringify(placesData)); } catch (e) {}
+          renderPlacesList();
+          if (!document.getElementById('super-admin-modal').classList.contains('hidden')) {
+            renderSuperAdminManageList();
+            populateTopAdTargetSelect();
+          }
+        }
+
+        if (val.topAd && typeof val.topAd === 'object') {
+          topAdData = {
+            title: String(val.topAd.title || ''),
+            desc: String(val.topAd.desc || ''),
+            img: String(val.topAd.img || ''),
+            targetPlaceId: String(val.topAd.targetPlaceId || '')
+          };
+          try { localStorage.setItem('deir_guide_top_ad_v1', JSON.stringify(topAdData)); } catch (e) {}
+          renderTopAdBanner();
+          if (!document.getElementById('super-admin-modal').classList.contains('hidden')) {
+            syncSuperAdminTopAdInputs();
+          }
+        }
+      });
+    } catch (e) {}
+  }
+
   let placesData = [];
   let currentCategory = 'all';
   let currentSearch = '';
@@ -935,6 +1019,7 @@
     } catch (e) {
       alert('تعذر حفظ صورة الإعلان بسبب حجم التخزين المحلي.');
     }
+    pushCloudState();
   }
 
   function renderTopAdBanner() {
@@ -1020,6 +1105,7 @@
     } catch (e) {
       alert('تنبيه: مساحة التخزين المحلية ممتلئة بسبب حجم الصور، حاول استخدام صور أصغر حجماً.');
     }
+    pushCloudState();
   }
 
   // ضغط الصور المرفوعة من الهاتف حتى لا تمتلئ الذاكرة وتبقى سريعة جداً
@@ -1902,13 +1988,21 @@
   loadTopAdStorage();
   bindEvents();
   renderTopAdBanner();
+  initCloudSync();
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       loadStorage();
-      bindEvents();
+      loadTopAdStorage();
+      renderTopAdBanner();
+      initCloudSync();
     });
   }
 })();
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>
+  if (window.__initCloudSyncRetry) window.__initCloudSyncRetry();
 </script>
 
 </body>
