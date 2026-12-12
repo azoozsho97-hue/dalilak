@@ -970,20 +970,26 @@
     const q = currentSearch.trim().toLowerCase();
 
     const filtered = placesData.filter(function (place) {
+      const visibleOk = !place.hidden;
       const catOk = currentCategory === 'all' || place.category === currentCategory;
       const searchOk = !q ||
         place.name.toLowerCase().includes(q) ||
         place.address.toLowerCase().includes(q) ||
         place.desc.toLowerCase().includes(q);
-      return catOk && searchOk;
+      return visibleOk && catOk && searchOk;
     });
 
     if (filtered.length === 0) {
+      var catName = (CATEGORY_META[currentCategory] && CATEGORY_META[currentCategory].label) || 'هذا القسم';
+      var adMsg = encodeURIComponent('مرحباً إدارة دليلك في الدير، أرغب بعرض إعلان أو إضافة مكان في قسم: ' + catName);
       container.innerHTML =
-        '<div class="bg-white p-8 rounded-3xl border border-sandstone-200 text-center space-y-2">' +
-          '<p class="text-3xl">🏜️</p>' +
-          '<p class="text-sm font-extrabold text-euphrates-900">لا توجد نتائج مطابقة حالياً</p>' +
-          '<p class="text-xs text-gray-500">جرّب البحث بكلمة أخرى أو اختر قسماً آخر من القائمة الجانبية.</p>' +
+        '<div class="bg-white p-6 rounded-3xl border-2 border-amberheritage-500/40 text-center space-y-3 shadow-sm">' +
+          '<p class="text-3xl">📣</p>' +
+          '<h4 class="text-sm font-extrabold text-euphrates-900">مساحة إعلانية جاهزة لك في ' + escapeHtml(catName) + '</h4>' +
+          '<p class="text-xs text-gray-600 leading-relaxed">هل تملك مطعماً أو متجراً أو نشاطاً في دير الزور وترغب بعرض إعلانك هنا ليصل للزوار مباشرة؟ تواصل مع الإدارة الآن.</p>' +
+          '<a href="https://wa.me/905387672695?text=' + adMsg + '" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-extrabold px-4 py-2.5 rounded-2xl shadow-sm transition">' +
+            '<span>💬 تواصل واتساب لعرض إعلانك</span>' +
+          '</a>' +
         '</div>';
       return;
     }
@@ -1201,17 +1207,53 @@
                 '<p class="text-[10px] text-gray-500">📍 ' + escapeHtml(pl.address) + '</p>' +
               '</div>' +
             '</div>' +
-            '<button type="button" data-del-idx="' + idx + '" class="sa-delete-place-btn text-[11px] bg-red-50 text-red-600 font-bold px-2.5 py-1 rounded-xl">حذف</button>' +
+            '<div class="flex items-center gap-1.5 shrink-0">' +
+              '<button type="button" data-toggle-hide-idx="' + idx + '" class="sa-toggle-hide-btn text-[11px] font-bold px-2.5 py-1 rounded-xl ' + (pl.hidden ? 'bg-palm-100 text-palm-700' : 'bg-amberheritage-100 text-amberheritage-600') + '">' +
+                (pl.hidden ? 'إظهار' : 'إخفاء') +
+              '</button>' +
+              '<button type="button" data-del-idx="' + idx + '" class="sa-delete-place-btn text-[11px] bg-red-50 text-red-600 font-bold px-2.5 py-1 rounded-xl">حذف</button>' +
+            '</div>' +
           '</div>' +
           (hasOwner
-            ? '<div class="bg-sandstone-50 px-3 py-2 rounded-xl border border-sandstone-200 flex items-center justify-between text-[11px]">' +
+            ? '<div class="bg-sandstone-50 px-3 py-2 rounded-xl border border-sandstone-200 flex items-center justify-between gap-2 text-[11px]">' +
                 '<span>👤 حساب التاجر: <b dir="ltr">' + escapeHtml(pl.ownerUser) + '</b> | الرمز: <b dir="ltr">' + escapeHtml(pl.ownerPass) + '</b></span>' +
-                '<button type="button" data-open-owner-id="' + escapeHtml(pl.id) + '" class="sa-preview-owner-btn text-euphrates-800 font-extrabold underline">فتح لوحته</button>' +
+                '<div class="flex items-center gap-2 shrink-0">' +
+                  '<button type="button" data-open-owner-id="' + escapeHtml(pl.id) + '" class="sa-preview-owner-btn text-euphrates-800 font-extrabold underline">فتح لوحته</button>' +
+                  '<button type="button" data-del-acc-idx="' + idx + '" class="sa-delete-acc-btn text-red-600 font-extrabold underline">حذف الحساب</button>' +
+                '</div>' +
               '</div>'
             : '<p class="text-[10px] text-gray-400">معلم عام (يُدار من الإدارة الرئيسية فقط)</p>') +
         '</div>'
       );
     }).join('');
+
+    listEl.querySelectorAll('.sa-toggle-hide-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const idx = Number(btn.getAttribute('data-toggle-hide-idx'));
+        if (placesData[idx]) {
+          placesData[idx].hidden = !placesData[idx].hidden;
+          saveStorage();
+          renderSuperAdminManageList();
+          renderPlacesList();
+        }
+      });
+    });
+
+    listEl.querySelectorAll('.sa-delete-acc-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const idx = Number(btn.getAttribute('data-del-acc-idx'));
+        if (placesData[idx] && confirm('هل تريد حذف حساب دخول التاجر لهذا المكان مع الإبقاء على المكان؟')) {
+          placesData[idx].ownerUser = '';
+          placesData[idx].ownerPass = '';
+          if (currentSession && currentSession.role === 'owner' && currentSession.placeId === placesData[idx].id) {
+            currentSession = null;
+            updateSessionUI();
+          }
+          saveStorage();
+          renderSuperAdminManageList();
+        }
+      });
+    });
 
     listEl.querySelectorAll('.sa-delete-place-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
