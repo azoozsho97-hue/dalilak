@@ -1248,6 +1248,7 @@
     const ownerUser = document.getElementById('sa-owner-user').value.trim();
     const ownerPass = document.getElementById('sa-owner-pass').value.trim();
     const whatsapp = document.getElementById('sa-whatsapp').value.trim().replace(/[^0-9]/g, '');
+    const isLandmark = category === 'historical' || category === 'tourism';
     const mapUrlInput = isLandmark
       ? document.getElementById('sa-landmark-map-url').value.trim()
       : document.getElementById('sa-map-url').value.trim();
@@ -1256,8 +1257,6 @@
       alert('يرجى إدخال اسم المكان والعنوان في دير الزور.');
       return;
     }
-
-    const isLandmark = category === 'historical' || category === 'tourism';
     if (!isLandmark && (!ownerUser || !ownerPass)) {
       alert('يرجى تحديد اسم مستخدم وكلمة مرور لصاحب المطعم أو المتجر ليتمكن من إدارة صفحته.');
       return;
@@ -1605,6 +1604,13 @@
 
     document.getElementById('sa-category').addEventListener('change', function (e) {
       const isLandmark = e.target.value === 'historical' || e.target.value === 'tourism';
+      const merchantMapEl = document.getElementById('sa-map-url');
+      const landmarkMapEl = document.getElementById('sa-landmark-map-url');
+      if (isLandmark && merchantMapEl.value.trim() && !landmarkMapEl.value.trim()) {
+        landmarkMapEl.value = merchantMapEl.value.trim();
+      } else if (!isLandmark && landmarkMapEl.value.trim() && !merchantMapEl.value.trim()) {
+        merchantMapEl.value = landmarkMapEl.value.trim();
+      }
       document.getElementById('sa-merchant-credentials-box').style.display = isLandmark ? 'none' : 'block';
       document.getElementById('sa-landmark-map-box').style.display = isLandmark ? 'block' : 'none';
     });
