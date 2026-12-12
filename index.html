@@ -534,7 +534,7 @@
       <!-- إعدادات لوحة الإعلانات الدورية في الواجهة الأولى (تبديل تلقائي كل 3 دقائق بين 3 متاجر/إعلانات) -->
       <div id="sa-top-ad-box" class="mx-4 mt-3 bg-white p-3.5 rounded-2xl border border-amberheritage-500/40 shadow-xs space-y-2.5">
         <div class="flex items-center justify-between gap-2">
-          <h4 class="text-xs font-extrabold text-euphrates-900">📣 لوحة الإعلانات (تبديل تلقائي كل 3 دقائق)</h4>
+          <h4 class="text-xs font-extrabold text-euphrates-900">📣 لوحة الإعلانات (تبديل تلقائي كل 4 ثوانٍ)</h4>
           <span id="sa-top-ad-status" class="text-[10px] font-bold text-amberheritage-600">إعلان افتراضي</span>
         </div>
 
@@ -1080,7 +1080,7 @@
   let currentSession = null; // { role: 'super' } أو { role: 'owner', placeId: '...' }
   let saUploadedCover = '';
   let oaNewItemUploadedImg = '';
-  const AD_ROTATION_INTERVAL_MS = 180000; // 3 دقائق لكل إعلان
+  const AD_ROTATION_INTERVAL_MS = 4000; // 4 ثوانٍ لكل إعلان
   let activeAdSlotIndex = 0;
   let editingAdSlotIndex = 0;
   let adRotationTimer = null;
@@ -1293,7 +1293,7 @@
     const statusEl = document.getElementById('sa-top-ad-status');
     if (statusEl) {
       if (activeIndices.length > 1) {
-        statusEl.textContent = 'تبديل تلقائي كل 3 د (' + activeIndices.length + ' متاجر)';
+        statusEl.textContent = 'تبديل تلقائي كل 4 ث (' + activeIndices.length + ' متاجر)';
       } else if (linkedPlace) {
         statusEl.textContent = 'مرتبط بـ: ' + linkedPlace.name;
       } else if (hasCustom) {
@@ -2231,7 +2231,7 @@
         updateAdSlotTabStyles();
         renderTopAdBanner();
         restartAdRotationTimer();
-        alert('✅ تم حفظ الإعلان رقم (' + (editingAdSlotIndex + 1) + ') وسيتم التبديل التلقائي كل 3 دقائق بين الإعلانات المفعلة.');
+        alert('✅ تم حفظ الإعلان رقم (' + (editingAdSlotIndex + 1) + ') وسيتم التبديل التلقائي كل 4 ثوانٍ بين الإعلانات المفعلة.');
       });
     }
 
