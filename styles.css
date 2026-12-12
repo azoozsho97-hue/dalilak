@@ -1,0 +1,167 @@
+/* daliluk-al-deir - 3D icons, shadows, cards, and gentle motion */
+.icon-3d,
+.cat-icon,
+.nav-icon,
+.card-icon,
+.action-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.24s ease;
+  box-shadow:
+    0 8px 18px -4px rgba(9, 35, 44, 0.28),
+    0 3px 6px -1px rgba(16, 59, 74, 0.16),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -2px 4px rgba(9, 35, 44, 0.12);
+}
+
+.icon-3d:hover,
+.cat-icon:hover,
+.nav-icon:hover,
+.card-icon:hover,
+.action-icon:hover,
+button:hover .icon-3d,
+a:hover .icon-3d {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow:
+    0 14px 24px -5px rgba(9, 35, 44, 0.34),
+    0 6px 10px -2px rgba(16, 59, 74, 0.2),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(9, 35, 44, 0.14);
+}
+
+.icon-3d:active,
+.cat-icon:active,
+button:active .icon-3d {
+  transform: translateY(1px) scale(0.97);
+  box-shadow:
+    0 3px 8px -2px rgba(9, 35, 44, 0.25),
+    inset 0 2px 4px rgba(9, 35, 44, 0.22);
+}
+
+svg.pop-icon,
+i.pop-icon {
+  filter: drop-shadow(0 4px 7px rgba(9, 35, 44, 0.28))
+          drop-shadow(0 1px 2px rgba(9, 35, 44, 0.18));
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+svg.pop-icon:hover,
+i.pop-icon:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 7px 12px rgba(9, 35, 44, 0.35))
+          drop-shadow(0 2px 4px rgba(9, 35, 44, 0.22));
+}
+
+@keyframes dalilukFloatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes dalilukRevealUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-card,
+.welcome-card,
+.second-screen-card,
+.banner-card,
+.ad-board,
+.billboard,
+.promo-banner,
+.store-card {
+  animation: dalilukRevealUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  box-shadow:
+    0 12px 28px -8px rgba(9, 35, 44, 0.2),
+    0 4px 10px -3px rgba(16, 59, 74, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-card:hover,
+.banner-card:hover,
+.ad-board:hover,
+.billboard:hover,
+.promo-banner:hover,
+.store-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 18px 34px -10px rgba(9, 35, 44, 0.28),
+    0 8px 16px -4px rgba(16, 59, 74, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.hero-img,
+.welcome-img,
+.banner-img,
+.ad-image,
+.store-img,
+.featured-img {
+  border-radius: 14px;
+  box-shadow:
+    0 10px 22px -6px rgba(9, 35, 44, 0.26),
+    0 3px 8px -2px rgba(9, 35, 44, 0.14);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.35s ease;
+}
+
+.hero-img:hover,
+.welcome-img:hover,
+.banner-img:hover,
+.ad-image:hover,
+.store-img:hover,
+.featured-img:hover {
+  transform: scale(1.025) translateY(-2px);
+  box-shadow:
+    0 16px 30px -8px rgba(9, 35, 44, 0.34),
+    0 6px 12px -3px rgba(9, 35, 44, 0.2);
+}
+
+.hero-float {
+  animation: dalilukFloatGentle 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-3d,
+  .cat-icon,
+  .nav-icon,
+  .card-icon,
+  .action-icon,
+  .hero-card,
+  .welcome-card,
+  .second-screen-card,
+  .banner-card,
+  .ad-board,
+  .billboard,
+  .promo-banner,
+  .store-card,
+  .hero-img,
+  .welcome-img,
+  .banner-img,
+  .ad-image,
+  .store-img,
+  .featured-img,
+  .hero-float,
+  svg.pop-icon,
+  i.pop-icon {
+    animation: none !important;
+    transition: none !important;
+  }
+}
