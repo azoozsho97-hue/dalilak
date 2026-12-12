@@ -912,6 +912,11 @@
         places: placesData,
         topAd: topAdData,
         updatedAt: Date.now()
+      }, function (err) {
+        if (err) {
+          console.error('Firebase sync error:', err);
+          alert('تنبيه السحابة: تعذر حفظ التحديث في Firebase، تحقق من قواعد (Rules) في Realtime Database.');
+        }
       });
     } catch (e) {}
   }
