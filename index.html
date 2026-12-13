@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دليلك في الدير</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>دليلك في الدير - أهلاً بكم في دير الزور</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -16,27 +16,171 @@
       background-color: #f4f5f7;
       color: #1e242b;
       padding-bottom: 30px;
+      overflow-x: hidden;
     }
 
-    /* 1. الهيدر وشريط البحث */
+    /* 1. الهيدر العلوي: زر القائمة الجانبية + اسم التطبيق والترحيب + البحث */
     .app-header {
-      background-color: #0d222b;
-      padding: 12px 14px;
+      background: linear-gradient(135deg, #0d222b 0%, #153442 100%);
+      padding: 12px 14px 14px;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      box-shadow: 0 3px 12px rgba(0,0,0,0.18);
+      color: #ffffff;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .menu-toggle-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .menu-toggle-btn:active {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .brand-title-box {
+      flex: 1;
+      text-align: right;
+    }
+
+    .app-main-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: #d4af37;
+      line-height: 1.2;
+    }
+
+    .app-welcome-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
     }
 
     .search-box {
       width: 100%;
-      background: #e9ecef;
+      background: #f1f3f5;
       border: none;
       border-radius: 25px;
-      padding: 10px 16px;
+      padding: 9px 16px;
       font-size: 13px;
       color: #333;
       outline: none;
+    }
+
+    /* القائمة الجانبية المنسدلة (Side Drawer) */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 998;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: -280px;
+      width: 270px;
+      height: 100%;
+      background: #0d222b;
+      color: #ffffff;
+      z-index: 999;
+      padding: 20px 16px;
+      transition: right 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -4px 0 18px rgba(0,0,0,0.25);
+    }
+
+    .side-drawer.open {
+      right: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+
+    .drawer-header h2 {
+      margin: 0;
+      font-size: 17px;
+      color: #d4af37;
+    }
+
+    .close-drawer-btn {
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .drawer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+    }
+
+    .drawer-links li button, .drawer-links li a {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.06);
+      border: none;
+      color: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: right;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .drawer-links li button:hover, .drawer-links li a:hover {
+      background: rgba(212, 175, 55, 0.2);
+      color: #d4af37;
     }
 
     /* 2. المساحة الإعلانية الموسّعة والمتحركة كل 4 ثوانٍ */
@@ -47,7 +191,7 @@
     .ad-slider {
       position: relative;
       width: 100%;
-      height: 155px; /* مساحة موسّعة ومريحة بصرياً */
+      height: 155px;
       border-radius: 18px;
       overflow: hidden;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
@@ -152,25 +296,46 @@
       background: #d4af37;
     }
 
-    /* 3. شريط القائمة المنسدلة للانتقال السريع */
-    .filter-bar {
-      padding: 8px 14px;
+    /* 3. شريط حجز المساحة الإعلانية أسفل البانر */
+    .ad-booking-bar {
+      margin: 6px 14px 10px;
+      padding: 9px 12px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
 
-    .category-select {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid #dce1e7;
-      background-color: #ffffff;
-      font-size: 13px;
+    .ad-booking-text {
+      font-size: 12.5px;
       font-weight: 700;
       color: #0d222b;
-      outline: none;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      margin: 0;
+    }
+
+    .ad-booking-wa-btn {
+      background: #25d366;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(37, 211, 102, 0.3);
+      transition: transform 0.15s ease;
+    }
+
+    .ad-booking-wa-btn:active {
+      transform: scale(0.96);
     }
 
     /* 4. شبكة الكتالوجات (المجلدات الرئيسية) */
@@ -178,7 +343,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      padding: 8px 14px;
+      padding: 4px 14px 8px;
     }
 
     .catalog-card {
@@ -232,7 +397,7 @@
     /* 5. عرض المتاجر المدمجة داخل الكتالوج */
     .stores-view {
       display: none;
-      padding: 8px 14px;
+      padding: 4px 14px 8px;
     }
 
     .stores-header {
@@ -342,8 +507,36 @@
 </head>
 <body>
 
-  <!-- 1. شريط البحث -->
+  <!-- القائمة الجانبية المنسدلة (Side Drawer) -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer(false)"></div>
+  <aside class="side-drawer" id="sideDrawer">
+    <div class="drawer-header">
+      <h2>دليلك في الدير</h2>
+      <button class="close-drawer-btn" onclick="toggleDrawer(false)">✕</button>
+    </div>
+    <ul class="drawer-links">
+      <li><button onclick="showAllCatalogs(); toggleDrawer(false);">🏠 الصفحة الرئيسية (الكتالوجات)</button></li>
+      <li><button onclick="openCatalog('landmarks'); toggleDrawer(false);">🏛️ معالم أثرية</button></li>
+      <li><button onclick="openCatalog('restaurants'); toggleDrawer(false);">🍽️ مطاعم وكافيهات</button></li>
+      <li><button onclick="openCatalog('groceries'); toggleDrawer(false);">🛒 بقاليات وأسواق</button></li>
+      <li><button onclick="openCatalog('pharmacies'); toggleDrawer(false);">⚕️ صيدليات ومراكز طبية</button></li>
+      <li><button onclick="openCatalog('mosques'); toggleDrawer(false);">🕌 مساجد وجوامع</button></li>
+      <li><button onclick="openCatalog('parks'); toggleDrawer(false);">🌳 حدائق ومتنزهات</button></li>
+      <li><button onclick="openCatalog('exchange'); toggleDrawer(false);">💱 صرافة وحوالات</button></li>
+      <li><button onclick="openCatalog('services'); toggleDrawer(false);">🛠️ خدمات وصيانة</button></li>
+      <li><a href="https://wa.me/905387672695" target="_blank">📢 أضف متجرك أو أعلن معنا</a></li>
+    </ul>
+  </aside>
+
+  <!-- 1. الهيدر العلوي مع زر القائمة + اسم التطبيق والترحيب + البحث -->
   <header class="app-header">
+    <div class="header-top-row">
+      <button class="menu-toggle-btn" onclick="toggleDrawer(true)" aria-label="القائمة">☰</button>
+      <div class="brand-title-box">
+        <h1 class="app-main-title">دليلك في الدير</h1>
+        <p class="app-welcome-sub">أهلاً بكم في دير الزور — دليلك الشامل للمدينة</p>
+      </div>
+    </div>
     <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن معلم أثري، مطعم، حديقة، أو حي في الدير..." onkeyup="handleSearch()" />
   </header>
 
@@ -354,19 +547,10 @@
     </div>
   </section>
 
-  <!-- 3. القائمة المنسدلة للأقسام -->
-  <section class="filter-bar">
-    <select id="categoryDropdown" class="category-select" onchange="selectFromDropdown(this.value)">
-      <option value="all">📂 عرض جميع الكتالوجات (الأقسام الرئيسية)</option>
-      <option value="landmarks">🏛️ معالم أثرية وتاريخية</option>
-      <option value="restaurants">🍽️ مطاعم ومأكولات</option>
-      <option value="groceries">🛒 بقاليات وسوبر ماركت</option>
-      <option value="pharmacies">⚕️ صيدليات ومراكز طبية</option>
-      <option value="mosques">🕌 مساجد وجوامع</option>
-      <option value="parks">🌳 حدائق ومتنزهات</option>
-      <option value="exchange">💱 صرافة وحوالات مالية</option>
-      <option value="services">🛠️ خدمات وصيانة</option>
-    </select>
+  <!-- 3. شريط حجز المساحة الإعلانية أسفل القائمة الإعلانية -->
+  <section class="ad-booking-bar">
+    <p class="ad-booking-text">لحجز هذه المساحة الإعلانية تواصل معنا</p>
+    <a href="https://wa.me/905387672695" target="_blank" class="ad-booking-wa-btn">واتساب الإدارة 💬</a>
   </section>
 
   <!-- 4. شبكة الكتالوجات الرئيسية -->
@@ -384,6 +568,12 @@
   </section>
 
   <script>
+    // فتح وإغلاق القائمة الجانبية
+    function toggleDrawer(show) {
+      document.getElementById("sideDrawer").classList.toggle("open", show);
+      document.getElementById("drawerOverlay").classList.toggle("open", show);
+    }
+
     // بيانات الإعلانات المتحركة (كل 4 ثوانٍ)
     const adsData = [
       {
@@ -404,7 +594,7 @@
         badge: "أعلن معنا في دليلك",
         title: "اجعل متجرك في الصدارة",
         subtitle: "مساحة إعلانية مميزة تصل لآلاف الزوار يومياً",
-        wa: "https://wa.me/963900000000",
+        wa: "https://wa.me/905387672695",
         bg: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80"
       }
     ];
@@ -485,7 +675,7 @@
       setInterval(() => {
         currentAdIndex = (currentAdIndex + 1) % adsData.length;
         updateAdSlide();
-      }, 4000); // تقليب كل 4 ثوانٍ
+      }, 4000);
     }
 
     function goToAd(index) {
@@ -521,12 +711,10 @@
       const cat = catalogs.find(c => c.id === catId);
       if (!cat) return;
 
-      document.getElementById("categoryDropdown").value = catId;
       document.getElementById("catalogsContainer").style.display = "none";
       document.getElementById("storesContainer").style.display = "block";
       document.getElementById("selectedCategoryTitle").innerText = cat.name;
 
-      // خلط النتائج عشوائياً في كل زيارة لضمان تكافؤ الفرص بين جميع المحلات
       const filtered = placesData
         .filter(p => p.category === catId)
         .sort(() => Math.random() - 0.5);
@@ -561,18 +749,8 @@
       `).join("");
     }
 
-    // --- التحكم بالقائمة المنسدلة ---
-    function selectFromDropdown(val) {
-      if (val === "all") {
-        showAllCatalogs();
-      } else {
-        openCatalog(val);
-      }
-    }
-
     // --- العودة للكتالوجات ---
     function showAllCatalogs() {
-      document.getElementById("categoryDropdown").value = "all";
       document.getElementById("storesContainer").style.display = "none";
       document.getElementById("catalogsContainer").style.display = "grid";
       document.getElementById("searchInput").value = "";
