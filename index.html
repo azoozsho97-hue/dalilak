@@ -76,35 +76,6 @@
       color: #e2e8f0;
     }
 
-    .sync-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 7px;
-      padding: 3px 11px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.08);
-      color: #cbd5e1;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .sync-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #f59e0b;
-    }
-
-    .sync-dot.online {
-      background: #22c55e;
-    }
-
-    .sync-dot.offline {
-      background: #ef4444;
-    }
-
     .entry-cards-stack {
       display: flex;
       flex-direction: column;
@@ -922,10 +893,6 @@
     <div class="entry-top-brand">
       <h1 class="entry-title">دليلك في الدير</h1>
       <p class="entry-welcome">أهلاً بكم في دير الزور</p>
-      <div class="sync-pill" style="display:none;" aria-hidden="true">
-        <span class="sync-dot" id="cloudSyncDot"></span>
-        <span id="cloudSyncText">جاري الاتصال بالسحابة...</span>
-      </div>
     </div>
 
     <div class="entry-cards-stack">
