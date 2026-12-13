@@ -31,7 +31,7 @@
       position: relative;
     }
 
-    /* زخرفة مخفية في الزاوية العلوية لفتح تسجيل دخول الإدارة */
+    /* زخرفة شبه مخفية في الزاوية العلوية لفتح تسجيل دخول الإدارة */
     .hidden-admin-ornament {
       position: absolute;
       top: 14px;
@@ -39,10 +39,10 @@
       width: 40px;
       height: 40px;
       border-radius: 11px;
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      background: rgba(255, 255, 255, 0.03);
-      color: rgba(212, 175, 55, 0.55);
-      font-size: 17px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(212, 175, 55, 0.14);
+      font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -53,8 +53,7 @@
     }
 
     .hidden-admin-ornament:hover {
-      border-color: rgba(212, 175, 55, 0.7);
-      color: #d4af37;
+      color: rgba(212, 175, 55, 0.35);
     }
 
     .entry-top-brand {
@@ -923,7 +922,7 @@
     <div class="entry-top-brand">
       <h1 class="entry-title">دليلك في الدير</h1>
       <p class="entry-welcome">أهلاً بكم في دير الزور</p>
-      <div class="sync-pill">
+      <div class="sync-pill" style="display:none;" aria-hidden="true">
         <span class="sync-dot" id="cloudSyncDot"></span>
         <span id="cloudSyncText">جاري الاتصال بالسحابة...</span>
       </div>
