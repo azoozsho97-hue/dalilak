@@ -19,7 +19,307 @@
       overflow-x: hidden;
     }
 
-    /* 1. الهيدر العلوي: زر القائمة الجانبية + اسم التطبيق والترحيب + البحث */
+    /* ==================== الصفحة الأولى: بوابة الدخول ==================== */
+    #entryPage {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #0b1d24 0%, #13313d 55%, #0a181e 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 14px 24px;
+      position: relative;
+    }
+
+    /* زخرفة مخفية في الزاوية العلوية لفتح تسجيل دخول الإدارة */
+    .hidden-admin-ornament {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(212, 175, 55, 0.55);
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      z-index: 10;
+      transition: all 0.25s ease;
+    }
+
+    .hidden-admin-ornament:hover {
+      border-color: rgba(212, 175, 55, 0.7);
+      color: #d4af37;
+    }
+
+    .entry-top-brand {
+      text-align: center;
+      padding-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .entry-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 900;
+      color: #d4af37;
+    }
+
+    .entry-welcome {
+      margin: 3px 0 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .entry-cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 440px;
+      width: 100%;
+      margin: auto;
+    }
+
+    /* الصورة الأولى: بطاقة/صورة قابلة للضغط للدخول كزائر */
+    .visitor-image-card {
+      position: relative;
+      width: 100%;
+      height: 158px;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      background-image: url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=80');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      padding: 14px 16px;
+      transition: transform 0.16s ease;
+    }
+
+    .visitor-image-card:active {
+      transform: scale(0.98);
+    }
+
+    .visitor-image-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8, 22, 28, 0.92) 15%, rgba(8, 22, 28, 0.25) 100%);
+      z-index: 1;
+    }
+
+    .visitor-card-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .visitor-card-label {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #d4af37;
+    }
+
+    .visitor-card-sub {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: #e2e8f0;
+    }
+
+    .visitor-enter-pill {
+      background: #d4af37;
+      color: #0b1d24;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 7px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* المساحة الإعلانية في الصفحة الأولى والثانية (3 إعلانات تتغير كل 4 ثوانٍ) */
+    .ad-block {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .main-ad-block {
+      padding: 12px 14px 4px;
+    }
+
+    .ad-slider {
+      position: relative;
+      width: 100%;
+      height: 158px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+      background: #162830;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .ad-slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      background-size: cover;
+      background-position: center;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+    }
+
+    .ad-slide.active {
+      display: flex;
+      z-index: 2;
+    }
+
+    .ad-slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.84) 100%);
+      z-index: 1;
+    }
+
+    .ad-content {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+      max-width: 66%;
+    }
+
+    .ad-badge {
+      display: inline-block;
+      background: #d4af37;
+      color: #0d222b;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 12px;
+      margin-bottom: 5px;
+    }
+
+    .ad-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 3px;
+      line-height: 1.25;
+    }
+
+    .ad-subtitle {
+      font-size: 11.5px;
+      color: #e2e8f0;
+      margin: 0;
+    }
+
+    .ad-cta {
+      position: relative;
+      z-index: 2;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .ad-dots {
+      position: absolute;
+      bottom: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 3;
+    }
+
+    .ad-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.45);
+      cursor: pointer;
+    }
+
+    .ad-dot.active {
+      width: 16px;
+      border-radius: 6px;
+      background: #d4af37;
+    }
+
+    /* شريط حجز المساحة الإعلانية في سطر واحد مع اختصار واتساب في النهاية */
+    .ad-booking-strip {
+      padding: 6px 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    }
+
+    .main-ad-block .ad-booking-strip {
+      margin-top: 7px;
+    }
+
+    .ad-booking-single-line {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0d222b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+
+    .ad-wa-shortcut {
+      background: #25d366;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 14px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .entry-footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: rgba(226, 232, 240, 0.55);
+      padding-top: 10px;
+    }
+
+    /* ==================== الصفحة الثانية: التطبيق الرئيسي (الدليل) ==================== */
+    #mainAppPage {
+      display: none;
+    }
+
     .app-header {
       background: linear-gradient(135deg, #0d222b 0%, #153442 100%);
       padding: 12px 14px 14px;
@@ -51,11 +351,6 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.2s;
-    }
-
-    .menu-toggle-btn:active {
-      background: rgba(255, 255, 255, 0.25);
     }
 
     .brand-title-box {
@@ -89,7 +384,6 @@
       outline: none;
     }
 
-    /* القائمة الجانبية المنسدلة (Side Drawer) */
     .drawer-overlay {
       position: fixed;
       inset: 0;
@@ -183,167 +477,11 @@
       color: #d4af37;
     }
 
-    /* 2. المساحة الإعلانية الموسّعة والمتحركة كل 4 ثوانٍ */
-    .ad-slider-wrapper {
-      padding: 12px 14px 6px;
-    }
-
-    .ad-slider {
-      position: relative;
-      width: 100%;
-      height: 155px;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-      background: #1a2a33;
-    }
-
-    .ad-slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.6s ease-in-out;
-      background-size: cover;
-      background-position: center;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px;
-    }
-
-    .ad-slide.active {
-      opacity: 1;
-      visibility: visible;
-      z-index: 2;
-    }
-
-    .ad-slide::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.82) 100%);
-      z-index: 1;
-    }
-
-    .ad-content {
-      position: relative;
-      z-index: 2;
-      color: #fff;
-      max-width: 65%;
-    }
-
-    .ad-badge {
-      display: inline-block;
-      background: #d4af37;
-      color: #0d222b;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 10px;
-      border-radius: 12px;
-      margin-bottom: 6px;
-    }
-
-    .ad-title {
-      font-size: 18px;
-      font-weight: 800;
-      margin: 0 0 4px;
-      line-height: 1.3;
-    }
-
-    .ad-subtitle {
-      font-size: 12px;
-      color: #e2e8f0;
-      margin: 0;
-    }
-
-    .ad-cta {
-      position: relative;
-      z-index: 2;
-      background: #25d366;
-      color: #fff;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 9px 16px;
-      border-radius: 22px;
-      box-shadow: 0 4px 10px rgba(37, 211, 102, 0.35);
-      white-space: nowrap;
-    }
-
-    .ad-dots {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 6px;
-      z-index: 3;
-    }
-
-    .ad-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.4);
-      cursor: pointer;
-      transition: all 0.3s;
-    }
-
-    .ad-dot.active {
-      width: 18px;
-      border-radius: 6px;
-      background: #d4af37;
-    }
-
-    /* 3. شريط حجز المساحة الإعلانية أسفل البانر */
-    .ad-booking-bar {
-      margin: 6px 14px 10px;
-      padding: 9px 12px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-    }
-
-    .ad-booking-text {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #0d222b;
-      margin: 0;
-    }
-
-    .ad-booking-wa-btn {
-      background: #25d366;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 6px 14px;
-      border-radius: 20px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(37, 211, 102, 0.3);
-      transition: transform 0.15s ease;
-    }
-
-    .ad-booking-wa-btn:active {
-      transform: scale(0.96);
-    }
-
-    /* 4. شبكة الكتالوجات (المجلدات الرئيسية) */
     .catalogs-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      padding: 4px 14px 8px;
+      padding: 10px 14px 8px;
     }
 
     .catalog-card {
@@ -394,10 +532,9 @@
       display: inline-block;
     }
 
-    /* 5. عرض المتاجر المدمجة داخل الكتالوج */
     .stores-view {
       display: none;
-      padding: 4px 14px 8px;
+      padding: 10px 14px 8px;
     }
 
     .stores-header {
@@ -428,7 +565,6 @@
       color: #0d222b;
     }
 
-    /* البطاقة الأفقية المدمجة للمتجر */
     .store-card {
       background: #ffffff;
       border-radius: 14px;
@@ -503,95 +639,373 @@
     .btn-wa { background: #25d366; color: #fff; }
     .btn-map { background: #2b343b; color: #fff; }
     .btn-info { background: #e9ecef; color: #0d222b; }
+
+    /* ==================== نافذة تسجيل الدخول للإدارة (عامة + ثانوية) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .admin-login-box {
+      background: #ffffff;
+      color: #1e242b;
+      width: 100%;
+      max-width: 370px;
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-top h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      color: #0d222b;
+    }
+
+    .modal-close {
+      background: #f1f3f5;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .role-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .role-tab {
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid #dce1e7;
+      background: #f8f9fa;
+      font-size: 12px;
+      font-weight: 800;
+      color: #495057;
+      cursor: pointer;
+    }
+
+    .role-tab.active {
+      background: #0d222b;
+      color: #d4af37;
+      border-color: #0d222b;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .login-submit-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: none;
+      background: #0d222b;
+      color: #d4af37;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .login-msg {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    #adminPanelModal .admin-login-box {
+      max-width: 420px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .admin-badge-role {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .panel-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .del-btn {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
 
-  <!-- القائمة الجانبية المنسدلة (Side Drawer) -->
-  <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer(false)"></div>
-  <aside class="side-drawer" id="sideDrawer">
-    <div class="drawer-header">
-      <h2>دليلك في الدير</h2>
-      <button class="close-drawer-btn" onclick="toggleDrawer(false)">✕</button>
-    </div>
-    <ul class="drawer-links">
-      <li><button onclick="showAllCatalogs(); toggleDrawer(false);">🏠 الصفحة الرئيسية (الكتالوجات)</button></li>
-      <li><button onclick="openCatalog('landmarks'); toggleDrawer(false);">🏛️ معالم أثرية</button></li>
-      <li><button onclick="openCatalog('restaurants'); toggleDrawer(false);">🍽️ مطاعم وكافيهات</button></li>
-      <li><button onclick="openCatalog('groceries'); toggleDrawer(false);">🛒 بقاليات وأسواق</button></li>
-      <li><button onclick="openCatalog('pharmacies'); toggleDrawer(false);">⚕️ صيدليات ومراكز طبية</button></li>
-      <li><button onclick="openCatalog('mosques'); toggleDrawer(false);">🕌 مساجد وجوامع</button></li>
-      <li><button onclick="openCatalog('parks'); toggleDrawer(false);">🌳 حدائق ومتنزهات</button></li>
-      <li><button onclick="openCatalog('exchange'); toggleDrawer(false);">💱 صرافة وحوالات</button></li>
-      <li><button onclick="openCatalog('services'); toggleDrawer(false);">🛠️ خدمات وصيانة</button></li>
-      <li><a href="https://wa.me/905387672695" target="_blank">📢 أضف متجرك أو أعلن معنا</a></li>
-    </ul>
-  </aside>
+  <!-- ==================== الصفحة الأولى: بوابة الدخول ==================== -->
+  <section id="entryPage">
+    <!-- زخرفة مخفية لفتح نافذة تسجيل الدخول للإدارة -->
+    <div class="hidden-admin-ornament" onclick="openAdminLoginModal()" title="زخرفة">✦</div>
 
-  <!-- 1. الهيدر العلوي مع زر القائمة + اسم التطبيق والترحيب + البحث -->
-  <header class="app-header">
-    <div class="header-top-row">
-      <button class="menu-toggle-btn" onclick="toggleDrawer(true)" aria-label="القائمة">☰</button>
-      <div class="brand-title-box">
-        <h1 class="app-main-title">دليلك في الدير</h1>
-        <p class="app-welcome-sub">أهلاً بكم في دير الزور — دليلك الشامل للمدينة</p>
+    <div class="entry-top-brand">
+      <h1 class="entry-title">دليلك في الدير</h1>
+      <p class="entry-welcome">أهلاً بكم في دير الزور</p>
+    </div>
+
+    <div class="entry-cards-stack">
+      <!-- الصورة الأولى: صورة قابلة للضغط مكتوب عليها الدخول كزائر -->
+      <div class="visitor-image-card" onclick="enterAsVisitor()" role="button" tabindex="0" aria-label="الدخول كزائر">
+        <div class="visitor-card-content">
+          <div>
+            <h2 class="visitor-card-label">الدخول كزائر</h2>
+            <p class="visitor-card-sub">تصفح المعالم والمطاعم والمتاجر في دير الزور</p>
+          </div>
+          <span class="visitor-enter-pill">دخول ←</span>
+        </div>
+      </div>
+
+      <!-- الصورة الثانية: مساحة إعلانية في الصفحة الأولى (3 إعلانات تتغير كل 4 ثوانٍ) + شريط حجز وواتساب -->
+      <div class="ad-block">
+        <div class="ad-slider js-ad-slider"></div>
+        <div class="ad-booking-strip">
+          <p class="ad-booking-single-line">لحجز هذه المساحة الإعلانية تواصل معنا</p>
+          <a href="https://wa.me/905387672695" target="_blank" class="ad-wa-shortcut">واتساب 💬</a>
+        </div>
       </div>
     </div>
-    <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن معلم أثري، مطعم، حديقة، أو حي في الدير..." onkeyup="handleSearch()" />
-  </header>
 
-  <!-- 2. المساحة الإعلانية الموسّعة (تتقلب تلقائياً كل 4 ثوانٍ) -->
-  <section class="ad-slider-wrapper">
-    <div class="ad-slider" id="adSlider">
-      <!-- يتم حقن الإعلانات برمجياً هنا -->
+    <div class="entry-footer-note">دليلك في الدير • جميع الحقوق محفوظة</div>
+  </section>
+
+  <!-- ==================== الصفحة الثانية: التطبيق الرئيسي ==================== -->
+  <div id="mainAppPage">
+
+    <!-- القائمة الجانبية المنسدلة -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer(false)"></div>
+    <aside class="side-drawer" id="sideDrawer">
+      <div class="drawer-header">
+        <h2>دليلك في الدير</h2>
+        <button class="close-drawer-btn" onclick="toggleDrawer(false)">✕</button>
+      </div>
+      <ul class="drawer-links">
+        <li><button onclick="showAllCatalogs(); toggleDrawer(false);">🏠 الكتالوجات الرئيسية</button></li>
+        <li><button onclick="openCatalog('landmarks'); toggleDrawer(false);">🏛️ معالم أثرية</button></li>
+        <li><button onclick="openCatalog('restaurants'); toggleDrawer(false);">🍽️ مطاعم وكافيهات</button></li>
+        <li><button onclick="openCatalog('groceries'); toggleDrawer(false);">🛒 بقاليات وأسواق</button></li>
+        <li><button onclick="openCatalog('pharmacies'); toggleDrawer(false);">⚕️ صيدليات ومراكز طبية</button></li>
+        <li><button onclick="openCatalog('mosques'); toggleDrawer(false);">🕌 مساجد وجوامع</button></li>
+        <li><button onclick="openCatalog('parks'); toggleDrawer(false);">🌳 حدائق ومتنزهات</button></li>
+        <li><button onclick="openCatalog('exchange'); toggleDrawer(false);">💱 صرافة وحوالات</button></li>
+        <li><button onclick="openCatalog('services'); toggleDrawer(false);">🛠️ خدمات وصيانة</button></li>
+        <li><a href="https://wa.me/905387672695" target="_blank">💬 تواصل مع الإدارة (واتساب)</a></li>
+        <li><button onclick="toggleDrawer(false); backToEntryPage();">↩ العودة للصفحة الأولى</button></li>
+      </ul>
+    </aside>
+
+    <!-- الهيدر العلوي -->
+    <header class="app-header">
+      <div class="header-top-row">
+        <button class="menu-toggle-btn" onclick="toggleDrawer(true)" aria-label="القائمة">☰</button>
+        <div class="brand-title-box">
+          <h1 class="app-main-title">دليلك في الدير</h1>
+          <p class="app-welcome-sub">أهلاً بكم في دير الزور</p>
+        </div>
+      </div>
+      <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن معلم أثري، مطعم، حديقة، أو حي في الدير..." onkeyup="handleSearch()" />
+    </header>
+
+    <!-- مساحة إعلانية في الصفحة الثانية (3 إعلانات تتغير كل 4 ثوانٍ) + شريط حجز وواتساب -->
+    <section class="main-ad-block">
+      <div class="ad-slider js-ad-slider"></div>
+      <div class="ad-booking-strip">
+        <p class="ad-booking-single-line">لحجز هذه المساحة الإعلانية تواصل معنا</p>
+        <a href="https://wa.me/905387672695" target="_blank" class="ad-wa-shortcut">واتساب 💬</a>
+      </div>
+    </section>
+
+    <!-- شبكة الكتالوجات الرئيسية -->
+    <main id="catalogsContainer" class="catalogs-grid"></main>
+
+    <!-- واجهة المتاجر عند فتح أي كتالوج -->
+    <section id="storesContainer" class="stores-view">
+      <div class="stores-header">
+        <span class="current-cat-title" id="selectedCategoryTitle">القسم</span>
+        <button class="back-btn" onclick="showAllCatalogs()">العودة للكتالوجات ↩</button>
+      </div>
+      <div id="storesList"></div>
+    </section>
+
+  </div>
+
+  <!-- ==================== نافذة تسجيل الدخول للإدارة (عامة + ثانوية) ==================== -->
+  <div class="modal-backdrop" id="adminLoginModal">
+    <div class="admin-login-box">
+      <div class="modal-top">
+        <h3>تسجيل دخول الإدارة</h3>
+        <button class="modal-close" onclick="closeAdminLoginModal()">✕</button>
+      </div>
+
+      <div class="role-tabs">
+        <button type="button" class="role-tab active" id="tabGeneral" onclick="switchAdminRole('general')">الإدارة العامة</button>
+        <button type="button" class="role-tab" id="tabSub" onclick="switchAdminRole('sub')">إدارة ثانوية (أصحاب متاجر)</button>
+      </div>
+
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="form-group">
+          <label for="adminUsername">اسم المستخدم</label>
+          <input type="text" id="adminUsername" placeholder="أدخل اسم المستخدم" required />
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">كلمة السر</label>
+          <input type="password" id="adminPassword" placeholder="أدخل كلمة السر" required />
+        </div>
+        <button type="submit" class="login-submit-btn">دخول</button>
+        <div class="login-msg" id="loginMessage"></div>
+      </form>
     </div>
-  </section>
+  </div>
 
-  <!-- 3. شريط حجز المساحة الإعلانية أسفل القائمة الإعلانية -->
-  <section class="ad-booking-bar">
-    <p class="ad-booking-text">لحجز هذه المساحة الإعلانية تواصل معنا</p>
-    <a href="https://wa.me/905387672695" target="_blank" class="ad-booking-wa-btn">واتساب الإدارة 💬</a>
-  </section>
+  <!-- ==================== نافذة إدارة سريعة بعد تسجيل الدخول ==================== -->
+  <div class="modal-backdrop" id="adminPanelModal">
+    <div class="admin-login-box">
+      <div class="modal-top">
+        <h3>لوحة الإدارة</h3>
+        <button class="modal-close" onclick="closeAdminPanelModal()">✕</button>
+      </div>
+      <span class="admin-badge-role" id="activeRoleBadge">صلاحية الإدارة</span>
 
-  <!-- 4. شبكة الكتالوجات الرئيسية -->
-  <main id="catalogsContainer" class="catalogs-grid">
-    <!-- يتم توليد المجلدات تلقائياً -->
-  </main>
+      <form onsubmit="addPlaceFromAdmin(event)">
+        <div class="form-group">
+          <label>اسم المكان / المتجر</label>
+          <input type="text" id="newPlaceName" required />
+        </div>
+        <div class="form-group">
+          <label>الكتالوج</label>
+          <select id="newPlaceCategory">
+            <option value="landmarks">معالم أثرية</option>
+            <option value="restaurants">مطاعم وكافيهات</option>
+            <option value="groceries">بقاليات وأسواق</option>
+            <option value="pharmacies">صيدليات ومراكز طبية</option>
+            <option value="mosques">مساجد وجوامع</option>
+            <option value="parks">حدائق ومتنزهات</option>
+            <option value="exchange">صرافة وحوالات</option>
+            <option value="services">خدمات وصيانة</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>وصف مختصر</label>
+          <input type="text" id="newPlaceDesc" required />
+        </div>
+        <div class="form-group">
+          <label>الحي / الموقع</label>
+          <input type="text" id="newPlaceArea" value="دير الزور" required />
+        </div>
+        <div class="form-group">
+          <label>رقم واتساب (اختياري)</label>
+          <input type="text" id="newPlaceWa" placeholder="9639..." />
+        </div>
+        <button type="submit" class="login-submit-btn">+ إضافة إلى الدليل</button>
+      </form>
 
-  <!-- 5. واجهة المتاجر عند فتح أي كتالوج -->
-  <section id="storesContainer" class="stores-view">
-    <div class="stores-header">
-      <span class="current-cat-title" id="selectedCategoryTitle">القسم</span>
-      <button class="back-btn" onclick="showAllCatalogs()">العودة للكتالوجات ↩</button>
+      <hr style="margin: 14px 0; border: none; border-top: 1px solid #e2e8f0;" />
+      <div id="adminPlacesList"></div>
     </div>
-    <div id="storesList"></div>
-  </section>
+  </div>
 
   <script>
+    // التنقل بين الصفحة الأولى والصفحة الثانية
+    function enterAsVisitor() {
+      document.getElementById("entryPage").style.display = "none";
+      document.getElementById("mainAppPage").style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    function backToEntryPage() {
+      document.getElementById("mainAppPage").style.display = "none";
+      document.getElementById("entryPage").style.display = "flex";
+      window.scrollTo(0, 0);
+    }
+
     // فتح وإغلاق القائمة الجانبية
     function toggleDrawer(show) {
       document.getElementById("sideDrawer").classList.toggle("open", show);
       document.getElementById("drawerOverlay").classList.toggle("open", show);
     }
 
-    // بيانات الإعلانات المتحركة (كل 4 ثوانٍ)
+    // 3 إعلانات تتبدل بحيث لا يظهر إلا إعلان واحد كل 4 ثوانٍ
     const adsData = [
       {
-        badge: "ميني ماركت محمود",
+        badge: "إعلان 1 • ميني ماركت محمود",
         title: "عروض سعر قوية",
         subtitle: "حسومات يومية على كافة المواد الغذائية والألبان",
         wa: "https://wa.me/963997719249",
         bg: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80"
       },
       {
-        badge: "مطعم القيصر",
+        badge: "إعلان 2 • مطعم القيصر",
         title: "مشاوي دير الزور الأصلية",
         subtitle: "توصيل سريع لجميع أحياء المدينة - اطلب الآن",
         wa: "https://wa.me/963900000000",
         bg: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80"
       },
       {
-        badge: "أعلن معنا في دليلك",
+        badge: "إعلان 3 • أعلن معنا في دليلك",
         title: "اجعل متجرك في الصدارة",
         subtitle: "مساحة إعلانية مميزة تصل لآلاف الزوار يومياً",
         wa: "https://wa.me/905387672695",
@@ -599,7 +1013,6 @@
       }
     ];
 
-    // تعريف الكتالوجات الرئيسية
     const catalogs = [
       { id: "landmarks", name: "معالم أثرية", img: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=500&q=80" },
       { id: "restaurants", name: "مطاعم وكافيهات", img: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=80" },
@@ -611,8 +1024,7 @@
       { id: "services", name: "خدمات وصيانة", img: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=500&q=80" }
     ];
 
-    // أمثلة لبيانات المتاجر (تستبدل ببيانات Firebase الخاصة بك)
-    const placesData = [
+    let placesData = [
       {
         id: 1,
         category: "groceries",
@@ -648,32 +1060,37 @@
       }
     ];
 
-    // --- تشغيل السلايدر الإعلاني كل 4 ثوانٍ ---
+    // --- تشغيل السلايدر الإعلاني في الصفحتين (3 إعلانات فقط، يتبدل كل 4 ثوانٍ بدون تراكب) ---
     let currentAdIndex = 0;
-    function initAdSlider() {
-      const slider = document.getElementById("adSlider");
-      let slidesHTML = "";
-      let dotsHTML = `<div class="ad-dots">`;
+    const threeAds = adsData.slice(0, 3);
 
-      adsData.forEach((ad, idx) => {
-        slidesHTML += `
-          <div class="ad-slide ${idx === 0 ? 'active' : ''}" style="background-image: url('${ad.bg}')">
-            <div class="ad-content">
-              <span class="ad-badge">${ad.badge}</span>
-              <h3 class="ad-title">${ad.title}</h3>
-              <p class="ad-subtitle">${ad.subtitle}</p>
+    function initAdSliders() {
+      const sliders = document.querySelectorAll(".js-ad-slider");
+      sliders.forEach((slider, sliderIdx) => {
+        let slidesHTML = "";
+        let dotsHTML = `<div class="ad-dots">`;
+
+        threeAds.forEach((ad, idx) => {
+          slidesHTML += `
+            <div class="ad-slide ${idx === 0 ? 'active' : ''}" style="background-image: url('${ad.bg}')">
+              <div class="ad-content">
+                <span class="ad-badge">${ad.badge}</span>
+                <h3 class="ad-title">${ad.title}</h3>
+                <p class="ad-subtitle">${ad.subtitle}</p>
+              </div>
+              <a href="${ad.wa}" target="_blank" class="ad-cta">واتساب 💬</a>
             </div>
-            <a href="${ad.wa}" target="_blank" class="ad-cta">واتساب 💬</a>
-          </div>
-        `;
-        dotsHTML += `<span class="ad-dot ${idx === 0 ? 'active' : ''}" onclick="goToAd(${idx})"></span>`;
+          `;
+          dotsHTML += `<span class="ad-dot ${idx === 0 ? 'active' : ''}" onclick="goToAd(${idx})"></span>`;
+        });
+
+        dotsHTML += `</div>`;
+        slider.dataset.sliderId = sliderIdx;
+        slider.innerHTML = slidesHTML + dotsHTML;
       });
 
-      dotsHTML += `</div>`;
-      slider.innerHTML = slidesHTML + dotsHTML;
-
       setInterval(() => {
-        currentAdIndex = (currentAdIndex + 1) % adsData.length;
+        currentAdIndex = (currentAdIndex + 1) % threeAds.length;
         updateAdSlide();
       }, 4000);
     }
@@ -684,13 +1101,14 @@
     }
 
     function updateAdSlide() {
-      const slides = document.querySelectorAll(".ad-slide");
-      const dots = document.querySelectorAll(".ad-dot");
-      slides.forEach((s, i) => s.classList.toggle("active", i === currentAdIndex));
-      dots.forEach((d, i) => d.classList.toggle("active", i === currentAdIndex));
+      document.querySelectorAll(".js-ad-slider").forEach(slider => {
+        const slides = slider.querySelectorAll(".ad-slide");
+        const dots = slider.querySelectorAll(".ad-dot");
+        slides.forEach((s, i) => s.classList.toggle("active", i === currentAdIndex));
+        dots.forEach((d, i) => d.classList.toggle("active", i === currentAdIndex));
+      });
     }
 
-    // --- رسم الكتالوجات الرئيسية ---
     function renderCatalogs() {
       const container = document.getElementById("catalogsContainer");
       container.innerHTML = catalogs.map(cat => {
@@ -706,7 +1124,6 @@
       }).join("");
     }
 
-    // --- فتح كتالوج معين (مع خلط عشوائي للعدالة بين المتاجر) ---
     function openCatalog(catId) {
       const cat = catalogs.find(c => c.id === catId);
       if (!cat) return;
@@ -722,7 +1139,6 @@
       renderStoresList(filtered);
     }
 
-    // --- عرض قائمة المتاجر المدمجة ---
     function renderStoresList(list) {
       const listContainer = document.getElementById("storesList");
       if (list.length === 0) {
@@ -749,14 +1165,12 @@
       `).join("");
     }
 
-    // --- العودة للكتالوجات ---
     function showAllCatalogs() {
       document.getElementById("storesContainer").style.display = "none";
       document.getElementById("catalogsContainer").style.display = "grid";
       document.getElementById("searchInput").value = "";
     }
 
-    // --- البحث الفوري الشامل ---
     function handleSearch() {
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       if (!query) {
@@ -775,8 +1189,105 @@
       renderStoresList(results);
     }
 
-    // التشغيل عند تحميل الصفحة
-    initAdSlider();
+    // --- نظام تسجيل الدخول للإدارة (عامة + ثانوية) ---
+    let selectedAdminRole = "general";
+    let currentLoggedRole = null;
+
+    function openAdminLoginModal() {
+      document.getElementById("loginMessage").innerText = "";
+      document.getElementById("adminUsername").value = "";
+      document.getElementById("adminPassword").value = "";
+      document.getElementById("adminLoginModal").classList.add("active");
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById("adminLoginModal").classList.remove("active");
+    }
+
+    function switchAdminRole(role) {
+      selectedAdminRole = role;
+      document.getElementById("tabGeneral").classList.toggle("active", role === "general");
+      document.getElementById("tabSub").classList.toggle("active", role === "sub");
+      document.getElementById("loginMessage").innerText = "";
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById("adminUsername").value.trim();
+      const pass = document.getElementById("adminPassword").value.trim();
+      const msg = document.getElementById("loginMessage");
+
+      const isGeneralValid = selectedAdminRole === "general" && user === "admin" && pass === "1234";
+      const isSubValid = selectedAdminRole === "sub" && user === "store" && pass === "1234";
+
+      if (isGeneralValid || isSubValid) {
+        currentLoggedRole = selectedAdminRole;
+        msg.style.color = "#16a34a";
+        msg.innerText = "تم تسجيل الدخول بنجاح...";
+        setTimeout(() => {
+          closeAdminLoginModal();
+          openAdminPanelModal();
+        }, 400);
+      } else {
+        msg.style.color = "#dc2626";
+        msg.innerText = "اسم المستخدم أو كلمة السر غير صحيحة.";
+      }
+    }
+
+    function openAdminPanelModal() {
+      document.getElementById("activeRoleBadge").innerText =
+        currentLoggedRole === "general" ? "صلاحية: الإدارة العامة" : "صلاحية: إدارة ثانوية (صاحب متجر)";
+      renderAdminPlacesList();
+      document.getElementById("adminPanelModal").classList.add("active");
+    }
+
+    function closeAdminPanelModal() {
+      document.getElementById("adminPanelModal").classList.remove("active");
+    }
+
+    function addPlaceFromAdmin(e) {
+      e.preventDefault();
+      const name = document.getElementById("newPlaceName").value.trim();
+      const category = document.getElementById("newPlaceCategory").value;
+      const desc = document.getElementById("newPlaceDesc").value.trim();
+      const area = document.getElementById("newPlaceArea").value.trim();
+      const wa = document.getElementById("newPlaceWa").value.trim();
+
+      placesData.push({
+        id: Date.now(),
+        category,
+        name,
+        desc,
+        area,
+        hours: "مفتوح",
+        wa,
+        map: "https://maps.google.com",
+        img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=300&q=80"
+      });
+
+      e.target.reset();
+      renderCatalogs();
+      renderAdminPlacesList();
+      alert("تمت إضافة المكان بنجاح.");
+    }
+
+    function deletePlace(id) {
+      placesData = placesData.filter(p => p.id !== id);
+      renderCatalogs();
+      renderAdminPlacesList();
+    }
+
+    function renderAdminPlacesList() {
+      const box = document.getElementById("adminPlacesList");
+      box.innerHTML = placesData.map(p => `
+        <div class="panel-item">
+          <span><strong>${p.name}</strong> (${p.area})</span>
+          <button class="del-btn" onclick="deletePlace(${p.id})">حذف</button>
+        </div>
+      `).join("");
+    }
+
+    initAdSliders();
     renderCatalogs();
   </script>
 </body>
