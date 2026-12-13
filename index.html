@@ -617,6 +617,37 @@
       color: #444;
     }
 
+    .store-gallery-mini {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-top: 2px;
+    }
+
+    .store-gallery-mini img {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid #e2e8f0;
+    }
+
+    .store-dishes-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .dish-chip {
+      background: #fef3c7;
+      color: #78350f;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
     .store-actions {
       display: flex;
       gap: 6px;
@@ -640,7 +671,7 @@
     .btn-map { background: #2b343b; color: #fff; }
     .btn-info { background: #e9ecef; color: #0d222b; }
 
-    /* ==================== نافذة تسجيل الدخول للإدارة (عامة + ثانوية) ==================== */
+    /* ==================== نوافذ تسجيل الدخول ولوحة الإدارة ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -660,7 +691,9 @@
       background: #ffffff;
       color: #1e242b;
       width: 100%;
-      max-width: 370px;
+      max-width: 390px;
+      max-height: 90vh;
+      overflow-y: auto;
       border-radius: 18px;
       padding: 20px 18px;
       box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
@@ -671,6 +704,8 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 10px;
     }
 
     .modal-top h3 {
@@ -715,7 +750,7 @@
     }
 
     .form-group {
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .form-group label {
@@ -728,21 +763,32 @@
 
     .form-group input, .form-group select {
       width: 100%;
-      padding: 9px 12px;
+      padding: 8px 11px;
       border-radius: 10px;
       border: 1px solid #cbd5e1;
-      font-size: 13px;
+      font-size: 12.5px;
       outline: none;
     }
 
     .login-submit-btn {
       width: 100%;
-      padding: 11px;
+      padding: 10px;
       border-radius: 12px;
       border: none;
       background: #0d222b;
       color: #d4af37;
-      font-size: 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .secondary-btn {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0d222b;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -755,12 +801,6 @@
       min-height: 18px;
     }
 
-    #adminPanelModal .admin-login-box {
-      max-width: 420px;
-      max-height: 88vh;
-      overflow-y: auto;
-    }
-
     .admin-badge-role {
       display: inline-block;
       background: #fef3c7;
@@ -769,11 +809,26 @@
       font-weight: 800;
       padding: 3px 10px;
       border-radius: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 12px;
+    }
+
+    .section-box h4 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #0d222b;
     }
 
     .panel-item {
-      background: #f8fafc;
+      background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 10px;
       padding: 8px 10px;
@@ -781,6 +836,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-size: 12px;
     }
 
@@ -788,11 +844,43 @@
       background: #ef4444;
       color: #fff;
       border: none;
-      border-radius: 6px;
+      border-radius: 7px;
       padding: 4px 8px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .photo-row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 5px 8px;
+      margin-bottom: 6px;
+      font-size: 11.5px;
+    }
+
+    .photo-row-item img {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .locked-note {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-top: 8px;
     }
   </style>
 </head>
@@ -800,7 +888,7 @@
 
   <!-- ==================== الصفحة الأولى: بوابة الدخول ==================== -->
   <section id="entryPage">
-    <!-- زخرفة مخفية لفتح نافذة تسجيل الدخول للإدارة -->
+    <!-- زخرفة مخفية في الزاوية العلوية لفتح تسجيل دخول الإدارة -->
     <div class="hidden-admin-ornament" onclick="openAdminLoginModal()" title="زخرفة">✦</div>
 
     <div class="entry-top-brand">
@@ -921,54 +1009,138 @@
     </div>
   </div>
 
-  <!-- ==================== نافذة إدارة سريعة بعد تسجيل الدخول ==================== -->
-  <div class="modal-backdrop" id="adminPanelModal">
+  <!-- ==================== نافذة لوحة الإدارة العامة ==================== -->
+  <div class="modal-backdrop" id="generalAdminModal">
     <div class="admin-login-box">
       <div class="modal-top">
-        <h3>لوحة الإدارة</h3>
-        <button class="modal-close" onclick="closeAdminPanelModal()">✕</button>
+        <h3>لوحة الإدارة العامة</h3>
+        <button class="modal-close" onclick="closeGeneralAdminModal()">✕</button>
       </div>
-      <span class="admin-badge-role" id="activeRoleBadge">صلاحية الإدارة</span>
+      <span class="admin-badge-role">صلاحية كاملة: إضافة/حذف متاجر + إدارة كلمات سر أصحاب المتاجر</span>
 
-      <form onsubmit="addPlaceFromAdmin(event)">
-        <div class="form-group">
-          <label>اسم المكان / المتجر</label>
-          <input type="text" id="newPlaceName" required />
-        </div>
-        <div class="form-group">
-          <label>الكتالوج</label>
-          <select id="newPlaceCategory">
-            <option value="landmarks">معالم أثرية</option>
-            <option value="restaurants">مطاعم وكافيهات</option>
-            <option value="groceries">بقاليات وأسواق</option>
-            <option value="pharmacies">صيدليات ومراكز طبية</option>
-            <option value="mosques">مساجد وجوامع</option>
-            <option value="parks">حدائق ومتنزهات</option>
-            <option value="exchange">صرافة وحوالات</option>
-            <option value="services">خدمات وصيانة</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>وصف مختصر</label>
-          <input type="text" id="newPlaceDesc" required />
-        </div>
-        <div class="form-group">
-          <label>الحي / الموقع</label>
-          <input type="text" id="newPlaceArea" value="دير الزور" required />
-        </div>
-        <div class="form-group">
-          <label>رقم واتساب (اختياري)</label>
-          <input type="text" id="newPlaceWa" placeholder="9639..." />
-        </div>
-        <button type="submit" class="login-submit-btn">+ إضافة إلى الدليل</button>
-      </form>
+      <!-- 1. إضافة متجر جديد مع حساب إدارة ثانوية خاص به -->
+      <div class="section-box">
+        <h4>+ إضافة متجر جديد وحساب لصاحبه</h4>
+        <form onsubmit="generalAddStore(event)">
+          <div class="form-group">
+            <label>اسم المتجر</label>
+            <input type="text" id="genStoreName" required />
+          </div>
+          <div class="form-group">
+            <label>القسم (الكتالوج)</label>
+            <select id="genStoreCategory">
+              <option value="landmarks">معالم أثرية</option>
+              <option value="restaurants">مطاعم وكافيهات</option>
+              <option value="groceries">بقاليات وأسواق</option>
+              <option value="pharmacies">صيدليات ومراكز طبية</option>
+              <option value="mosques">مساجد وجوامع</option>
+              <option value="parks">حدائق ومتنزهات</option>
+              <option value="exchange">صرافة وحوالات</option>
+              <option value="services">خدمات وصيانة</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>وصف مختصر</label>
+            <input type="text" id="genStoreDesc" required />
+          </div>
+          <div class="form-group">
+            <label>العنوان / الحي</label>
+            <input type="text" id="genStoreArea" value="دير الزور" required />
+          </div>
+          <div class="form-group">
+            <label>رقم الواتساب</label>
+            <input type="text" id="genStoreWa" placeholder="9639..." />
+          </div>
+          <div class="form-group">
+            <label>اسم مستخدم صاحب المتجر (إدارة ثانوية)</label>
+            <input type="text" id="genOwnerUser" placeholder="مثال: mahmoud_store" required />
+          </div>
+          <div class="form-group">
+            <label>كلمة سر صاحب المتجر</label>
+            <input type="text" id="genOwnerPass" placeholder="مثال: 5566" required />
+          </div>
+          <button type="submit" class="login-submit-btn">إضافة المتجر</button>
+        </form>
+      </div>
 
-      <hr style="margin: 14px 0; border: none; border-top: 1px solid #e2e8f0;" />
-      <div id="adminPlacesList"></div>
+      <!-- 2. إدارة المتاجر (حذف متجر) وتغيير كلمة سر صاحب المتجر -->
+      <div class="section-box">
+        <h4>المتاجر وحسابات الإدارة الثانوية</h4>
+        <div id="generalStoresList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة لوحة الإدارة الثانوية (خاص بالمتجر فقط) ==================== -->
+  <div class="modal-backdrop" id="subAdminModal">
+    <div class="admin-login-box">
+      <div class="modal-top">
+        <h3>إدارة المتجر (إدارة ثانوية)</h3>
+        <button class="modal-close" onclick="closeSubAdminModal()">✕</button>
+      </div>
+      <span class="admin-badge-role" id="subStoreBadge">متجري فقط</span>
+
+      <!-- تعديل بيانات المتجر الأساسية: الاسم، العنوان، الواتساب، الوصف، أوقات الدوام -->
+      <div class="section-box">
+        <h4>تعديل بيانات متجري</h4>
+        <form onsubmit="saveSubStoreDetails(event)">
+          <div class="form-group">
+            <label>اسم المتجر</label>
+            <input type="text" id="subStoreName" required />
+          </div>
+          <div class="form-group">
+            <label>العنوان / الحي</label>
+            <input type="text" id="subStoreArea" required />
+          </div>
+          <div class="form-group">
+            <label>رقم الواتساب</label>
+            <input type="text" id="subStoreWa" placeholder="9639..." />
+          </div>
+          <div class="form-group">
+            <label>أوقات العمل</label>
+            <input type="text" id="subStoreHours" />
+          </div>
+          <div class="form-group">
+            <label>وصف مختصر</label>
+            <input type="text" id="subStoreDesc" required />
+          </div>
+          <button type="submit" class="login-submit-btn">حفظ تعديلات المتجر</button>
+        </form>
+      </div>
+
+      <!-- إضافة / إدارة الأطباق أو الأصناف في المتجر -->
+      <div class="section-box">
+        <h4>إضافة طبق / صنف في المتجر</h4>
+        <div class="form-group" style="display:flex; gap:6px; margin-bottom:8px;">
+          <input type="text" id="subNewDishInput" placeholder="اسم الطبق أو الصنف..." style="margin-bottom:0;" />
+          <button type="button" class="secondary-btn" onclick="addSubDish()">+ إضافة</button>
+        </div>
+        <div id="subDishesList"></div>
+      </div>
+
+      <!-- إضافة / إزالة صور المتجر -->
+      <div class="section-box">
+        <h4>صور المتجر (إضافة أو إزالة صورة)</h4>
+        <div class="form-group">
+          <label>رفع صورة من الجهاز</label>
+          <input type="file" id="subPhotoFile" accept="image/*" onchange="handleSubPhotoFile(event)" />
+        </div>
+        <div class="form-group" style="display:flex; gap:6px; margin-bottom:8px;">
+          <input type="url" id="subPhotoUrlInput" placeholder="أو ضع رابط صورة https://..." style="margin-bottom:0;" />
+          <button type="button" class="secondary-btn" onclick="addSubPhotoUrl()">+ رابط</button>
+        </div>
+        <div id="subPhotosList"></div>
+      </div>
+
+      <div class="locked-note">
+        تنويه: هذا الحساب مخصص لمتجرك فقط ولا يمكنه تعديل بيانات الإدارة العامة أو حذف المتجر (يتم حذف المتجر حصراً عبر الإدارة العامة).
+      </div>
     </div>
   </div>
 
   <script>
+    const STORAGE_KEY = "dalil_aldayr_data_v1";
+
     // التنقل بين الصفحة الأولى والصفحة الثانية
     function enterAsVisitor() {
       document.getElementById("entryPage").style.display = "none";
@@ -1024,7 +1196,7 @@
       { id: "services", name: "خدمات وصيانة", img: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=500&q=80" }
     ];
 
-    let placesData = [
+    const defaultPlacesData = [
       {
         id: 1,
         category: "groceries",
@@ -1034,7 +1206,13 @@
         hours: "09:00 ص - 11:00 م",
         wa: "963997719249",
         map: "https://maps.google.com",
-        img: "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=300&q=80"
+        img: "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=300&q=80",
+        photos: [
+          "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=300&q=80"
+        ],
+        dishes: ["ألبان وأجبان طازجة", "مواد غذائية يومية"],
+        ownerUsername: "mahmoud",
+        ownerPassword: "123"
       },
       {
         id: 2,
@@ -1045,7 +1223,13 @@
         hours: "مفتوح 24 ساعة",
         wa: "",
         map: "https://maps.google.com",
-        img: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=300&q=80"
+        img: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=300&q=80",
+        photos: [
+          "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=300&q=80"
+        ],
+        dishes: [],
+        ownerUsername: "",
+        ownerPassword: ""
       },
       {
         id: 3,
@@ -1056,9 +1240,43 @@
         hours: "11:00 ص - 12:00 ص",
         wa: "963900000000",
         map: "https://maps.google.com",
-        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=300&q=80"
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=300&q=80",
+        photos: [
+          "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=300&q=80"
+        ],
+        dishes: ["كباب ديري", "مشاوي مشكلة"],
+        ownerUsername: "qaysar",
+        ownerPassword: "123"
       }
     ];
+
+    let placesData = loadPlacesData();
+
+    function loadPlacesData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(defaultPlacesData));
+    }
+
+    function savePlacesData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(placesData));
+      } catch (e) {}
+    }
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     // --- تشغيل السلايدر الإعلاني في الصفحتين (3 إعلانات فقط، يتبدل كل 4 ثوانٍ بدون تراكب) ---
     let currentAdIndex = 0;
@@ -1074,9 +1292,9 @@
           slidesHTML += `
             <div class="ad-slide ${idx === 0 ? 'active' : ''}" style="background-image: url('${ad.bg}')">
               <div class="ad-content">
-                <span class="ad-badge">${ad.badge}</span>
-                <h3 class="ad-title">${ad.title}</h3>
-                <p class="ad-subtitle">${ad.subtitle}</p>
+                <span class="ad-badge">${escapeHtml(ad.badge)}</span>
+                <h3 class="ad-title">${escapeHtml(ad.title)}</h3>
+                <p class="ad-subtitle">${escapeHtml(ad.subtitle)}</p>
               </div>
               <a href="${ad.wa}" target="_blank" class="ad-cta">واتساب 💬</a>
             </div>
@@ -1116,7 +1334,7 @@
         return `
           <div class="catalog-card" style="background-image: url('${cat.img}')" onclick="openCatalog('${cat.id}')">
             <div class="catalog-info">
-              <h3 class="catalog-title">${cat.name}</h3>
+              <h3 class="catalog-title">${escapeHtml(cat.name)}</h3>
               <span class="catalog-count">${count} أماكن</span>
             </div>
           </div>
@@ -1139,6 +1357,16 @@
       renderStoresList(filtered);
     }
 
+    function showPlaceDetailsPopup(id) {
+      const place = placesData.find(p => p.id === id);
+      if (!place) return;
+      const dishesText = place.dishes && place.dishes.length ? `
+الأطباق/الأصناف: ${place.dishes.join("، ")}` : "";
+      alert(`الاسم: ${place.name}
+العنوان: ${place.area}
+الوصف: ${place.desc}${dishesText}`);
+    }
+
     function renderStoresList(list) {
       const listContainer = document.getElementById("storesList");
       if (list.length === 0) {
@@ -1146,23 +1374,36 @@
         return;
       }
 
-      listContainer.innerHTML = list.map(place => `
-        <div class="store-card">
-          <div class="store-top">
-            <img src="${place.img}" alt="${place.name}" class="store-thumb" />
-            <div class="store-details">
-              <h4 class="store-name">${place.name}</h4>
-              <p class="store-desc">${place.desc}</p>
-              <div class="store-meta">📍 ${place.area} • 🕒 ${place.hours}</div>
+      listContainer.innerHTML = list.map(place => {
+        const photos = Array.isArray(place.photos) && place.photos.length ? place.photos : (place.img ? [place.img] : []);
+        const mainPhoto = photos[0] || "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=300&q=80";
+        const dishesHtml = Array.isArray(place.dishes) && place.dishes.length
+          ? `<div class="store-dishes-mini">${place.dishes.map(d => `<span class="dish-chip">🍽️ ${escapeHtml(d)}</span>`).join("")}</div>`
+          : "";
+        const galleryHtml = photos.length > 1
+          ? `<div class="store-gallery-mini">${photos.map(ph => `<img src="${escapeHtml(ph)}" alt="${escapeHtml(place.name)}" />`).join("")}</div>`
+          : "";
+
+        return `
+          <div class="store-card">
+            <div class="store-top">
+              <img src="${escapeHtml(mainPhoto)}" alt="${escapeHtml(place.name)}" class="store-thumb" />
+              <div class="store-details">
+                <h4 class="store-name">${escapeHtml(place.name)}</h4>
+                <p class="store-desc">${escapeHtml(place.desc)}</p>
+                <div class="store-meta">📍 ${escapeHtml(place.area)} • 🕒 ${escapeHtml(place.hours || "مفتوح")}</div>
+              </div>
+            </div>
+            ${dishesHtml}
+            ${galleryHtml}
+            <div class="store-actions">
+              ${place.wa ? `<a href="https://wa.me/${escapeHtml(place.wa)}" target="_blank" class="btn-action btn-wa">واتساب</a>` : ''}
+              <a href="${escapeHtml(place.map || 'https://maps.google.com')}" target="_blank" class="btn-action btn-map">الخريطة</a>
+              <button type="button" class="btn-action btn-info" onclick="showPlaceDetailsPopup(${place.id})">التفاصيل</button>
             </div>
           </div>
-          <div class="store-actions">
-            ${place.wa ? `<a href="https://wa.me/${place.wa}" target="_blank" class="btn-action btn-wa">واتساب</a>` : ''}
-            <a href="${place.map}" target="_blank" class="btn-action btn-map">الخريطة</a>
-            <button class="btn-action btn-info" onclick="alert('تفاصيل: ${place.name}\n${place.desc}')">التفاصيل</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function showAllCatalogs() {
@@ -1179,19 +1420,20 @@
       }
       document.getElementById("catalogsContainer").style.display = "none";
       document.getElementById("storesContainer").style.display = "block";
-      document.getElementById("selectedCategoryTitle").innerText = `نتائج البحث: "${query}"`;
+      document.getElementById("selectedCategoryTitle").innerText = `نتائج البحث: "${escapeHtml(query)}"`;
 
       const results = placesData.filter(p =>
-        p.name.toLowerCase().includes(query) ||
-        p.desc.toLowerCase().includes(query) ||
-        p.area.toLowerCase().includes(query)
+        (p.name || "").toLowerCase().includes(query) ||
+        (p.desc || "").toLowerCase().includes(query) ||
+        (p.area || "").toLowerCase().includes(query) ||
+        (Array.isArray(p.dishes) && p.dishes.some(d => d.toLowerCase().includes(query)))
       );
       renderStoresList(results);
     }
 
-    // --- نظام تسجيل الدخول للإدارة (عامة + ثانوية) ---
+    // ==================== نظام الدخول والصلاحيات (إدارة عامة + إدارة ثانوية) ====================
     let selectedAdminRole = "general";
-    let currentLoggedRole = null;
+    let activeSubStoreId = null;
 
     function openAdminLoginModal() {
       document.getElementById("loginMessage").innerText = "";
@@ -1217,41 +1459,60 @@
       const pass = document.getElementById("adminPassword").value.trim();
       const msg = document.getElementById("loginMessage");
 
-      const isGeneralValid = selectedAdminRole === "general" && user === "admin" && pass === "1234";
-      const isSubValid = selectedAdminRole === "sub" && user === "store" && pass === "1234";
-
-      if (isGeneralValid || isSubValid) {
-        currentLoggedRole = selectedAdminRole;
-        msg.style.color = "#16a34a";
-        msg.innerText = "تم تسجيل الدخول بنجاح...";
-        setTimeout(() => {
-          closeAdminLoginModal();
-          openAdminPanelModal();
-        }, 400);
+      if (selectedAdminRole === "general") {
+        // بيانات الإدارة العامة (يمكنك تغييرها هنا)
+        if (user === "admin" && pass === "1234") {
+          msg.style.color = "#16a34a";
+          msg.innerText = "تم تسجيل دخول الإدارة العامة...";
+          setTimeout(() => {
+            closeAdminLoginModal();
+            openGeneralAdminModal();
+          }, 300);
+        } else {
+          msg.style.color = "#dc2626";
+          msg.innerText = "بيانات الإدارة العامة غير صحيحة.";
+        }
       } else {
-        msg.style.color = "#dc2626";
-        msg.innerText = "اسم المستخدم أو كلمة السر غير صحيحة.";
+        // دخول الإدارة الثانوية يحدد متجراً واحداً فقط لصاحبه
+        const matchedStore = placesData.find(
+          p => p.ownerUsername && p.ownerPassword && p.ownerUsername === user && p.ownerPassword === pass
+        );
+        if (matchedStore) {
+          activeSubStoreId = matchedStore.id;
+          msg.style.color = "#16a34a";
+          msg.innerText = `مرحباً بصاحب متجر: ${matchedStore.name}`;
+          setTimeout(() => {
+            closeAdminLoginModal();
+            openSubAdminModal(matchedStore.id);
+          }, 300);
+        } else {
+          msg.style.color = "#dc2626";
+          msg.innerText = "اسم المستخدم أو كلمة السر لصاحب المتجر غير صحيحة.";
+        }
       }
     }
 
-    function openAdminPanelModal() {
-      document.getElementById("activeRoleBadge").innerText =
-        currentLoggedRole === "general" ? "صلاحية: الإدارة العامة" : "صلاحية: إدارة ثانوية (صاحب متجر)";
-      renderAdminPlacesList();
-      document.getElementById("adminPanelModal").classList.add("active");
+    // --- دوال الإدارة العامة ---
+    function openGeneralAdminModal() {
+      renderGeneralStoresList();
+      document.getElementById("generalAdminModal").classList.add("active");
     }
 
-    function closeAdminPanelModal() {
-      document.getElementById("adminPanelModal").classList.remove("active");
+    function closeGeneralAdminModal() {
+      document.getElementById("generalAdminModal").classList.remove("active");
     }
 
-    function addPlaceFromAdmin(e) {
+    function generalAddStore(e) {
       e.preventDefault();
-      const name = document.getElementById("newPlaceName").value.trim();
-      const category = document.getElementById("newPlaceCategory").value;
-      const desc = document.getElementById("newPlaceDesc").value.trim();
-      const area = document.getElementById("newPlaceArea").value.trim();
-      const wa = document.getElementById("newPlaceWa").value.trim();
+      const name = document.getElementById("genStoreName").value.trim();
+      const category = document.getElementById("genStoreCategory").value;
+      const desc = document.getElementById("genStoreDesc").value.trim();
+      const area = document.getElementById("genStoreArea").value.trim();
+      const wa = document.getElementById("genStoreWa").value.trim();
+      const ownerUsername = document.getElementById("genOwnerUser").value.trim();
+      const ownerPassword = document.getElementById("genOwnerPass").value.trim();
+
+      const defaultImg = "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=300&q=80";
 
       placesData.push({
         id: Date.now(),
@@ -1259,30 +1520,199 @@
         name,
         desc,
         area,
-        hours: "مفتوح",
+        hours: "09:00 ص - 10:00 م",
         wa,
         map: "https://maps.google.com",
-        img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=300&q=80"
+        img: defaultImg,
+        photos: [defaultImg],
+        dishes: [],
+        ownerUsername,
+        ownerPassword
       });
 
+      savePlacesData();
       e.target.reset();
       renderCatalogs();
-      renderAdminPlacesList();
-      alert("تمت إضافة المكان بنجاح.");
+      renderGeneralStoresList();
+      alert("تمت إضافة المتجر وحساب الإدارة الثانوية الخاص به.");
     }
 
-    function deletePlace(id) {
+    function generalDeleteStore(id) {
       placesData = placesData.filter(p => p.id !== id);
+      savePlacesData();
       renderCatalogs();
-      renderAdminPlacesList();
+      renderGeneralStoresList();
     }
 
-    function renderAdminPlacesList() {
-      const box = document.getElementById("adminPlacesList");
-      box.innerHTML = placesData.map(p => `
+    function generalResetOwnerPassword(id) {
+      const store = placesData.find(p => p.id === id);
+      if (!store) return;
+      const nextPass = prompt(`أدخل كلمة السر الجديدة لصاحب متجر (${store.name}):`, store.ownerPassword || "");
+      if (nextPass && nextPass.trim()) {
+        store.ownerPassword = nextPass.trim();
+        savePlacesData();
+        renderGeneralStoresList();
+        alert("تم تحديث كلمة سر صاحب المتجر بنجاح.");
+      }
+    }
+
+    function renderGeneralStoresList() {
+      const container = document.getElementById("generalStoresList");
+      if (!placesData.length) {
+        container.innerHTML = `<p style="font-size:12px; color:#64748b;">لا توجد متاجر حالياً.</p>`;
+        return;
+      }
+
+      container.innerHTML = placesData.map(store => `
         <div class="panel-item">
-          <span><strong>${p.name}</strong> (${p.area})</span>
-          <button class="del-btn" onclick="deletePlace(${p.id})">حذف</button>
+          <div>
+            <div><strong>${escapeHtml(store.name)}</strong> (${escapeHtml(store.area)})</div>
+            <div style="font-size:11px; color:#475569;">
+              المستخدم: <strong>${escapeHtml(store.ownerUsername || "غير محدد")}</strong> •
+              كلمة السر: <strong>${escapeHtml(store.ownerPassword || "غير محدد")}</strong>
+            </div>
+          </div>
+          <div style="display:flex; gap:5px; flex-shrink:0;">
+            <button type="button" class="secondary-btn" onclick="generalResetOwnerPassword(${store.id})">تغيير كلمة السر</button>
+            <button type="button" class="del-btn" onclick="generalDeleteStore(${store.id})">حذف المتجر</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // --- دوال الإدارة الثانوية (تعديل ضمن المتجر المحدد فقط، ولا يمكن حذف المتجر أو تعديل الإدارة العامة) ---
+    function openSubAdminModal(storeId) {
+      const store = placesData.find(p => p.id === storeId);
+      if (!store) return;
+      activeSubStoreId = store.id;
+
+      document.getElementById("subStoreBadge").innerText = `متجري: ${store.name}`;
+      document.getElementById("subStoreName").value = store.name || "";
+      document.getElementById("subStoreArea").value = store.area || "";
+      document.getElementById("subStoreWa").value = store.wa || "";
+      document.getElementById("subStoreHours").value = store.hours || "";
+      document.getElementById("subStoreDesc").value = store.desc || "";
+
+      renderSubDishesList(store);
+      renderSubPhotosList(store);
+      document.getElementById("subAdminModal").classList.add("active");
+    }
+
+    function closeSubAdminModal() {
+      document.getElementById("subAdminModal").classList.remove("active");
+    }
+
+    function getCurrentSubStore() {
+      return placesData.find(p => p.id === activeSubStoreId) || null;
+    }
+
+    function saveSubStoreDetails(e) {
+      e.preventDefault();
+      const store = getCurrentSubStore();
+      if (!store) return;
+
+      store.name = document.getElementById("subStoreName").value.trim();
+      store.area = document.getElementById("subStoreArea").value.trim();
+      store.wa = document.getElementById("subStoreWa").value.trim();
+      store.hours = document.getElementById("subStoreHours").value.trim();
+      store.desc = document.getElementById("subStoreDesc").value.trim();
+
+      savePlacesData();
+      document.getElementById("subStoreBadge").innerText = `متجري: ${store.name}`;
+      renderCatalogs();
+      alert("تم حفظ تعديلات متجرك بنجاح.");
+    }
+
+    function addSubDish() {
+      const store = getCurrentSubStore();
+      const input = document.getElementById("subNewDishInput");
+      const dish = input.value.trim();
+      if (!store || !dish) return;
+
+      if (!Array.isArray(store.dishes)) store.dishes = [];
+      store.dishes.push(dish);
+      input.value = "";
+      savePlacesData();
+      renderSubDishesList(store);
+    }
+
+    function removeSubDish(idx) {
+      const store = getCurrentSubStore();
+      if (!store || !Array.isArray(store.dishes)) return;
+      store.dishes.splice(idx, 1);
+      savePlacesData();
+      renderSubDishesList(store);
+    }
+
+    function renderSubDishesList(store) {
+      const box = document.getElementById("subDishesList");
+      const dishes = Array.isArray(store.dishes) ? store.dishes : [];
+      if (!dishes.length) {
+        box.innerHTML = `<div style="font-size:11.5px; color:#64748b;">لا توجد أطباق أو أصناف مضافة بعد.</div>`;
+        return;
+      }
+      box.innerHTML = dishes.map((d, idx) => `
+        <div class="photo-row-item">
+          <span>🍽️ ${escapeHtml(d)}</span>
+          <button type="button" class="del-btn" onclick="removeSubDish(${idx})">حذف</button>
+        </div>
+      `).join("");
+    }
+
+    function appendPhotoToSubStore(photoSrc) {
+      const store = getCurrentSubStore();
+      if (!store || !photoSrc) return;
+      if (!Array.isArray(store.photos)) {
+        store.photos = store.img ? [store.img] : [];
+      }
+      store.photos.push(photoSrc);
+      store.img = store.photos[0];
+      savePlacesData();
+      renderSubPhotosList(store);
+      renderCatalogs();
+    }
+
+    function handleSubPhotoFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        appendPhotoToSubStore(ev.target.result);
+        e.target.value = "";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addSubPhotoUrl() {
+      const input = document.getElementById("subPhotoUrlInput");
+      const url = input.value.trim();
+      if (!url) return;
+      appendPhotoToSubStore(url);
+      input.value = "";
+    }
+
+    function removeSubPhoto(idx) {
+      const store = getCurrentSubStore();
+      if (!store || !Array.isArray(store.photos)) return;
+      store.photos.splice(idx, 1);
+      store.img = store.photos[0] || "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=300&q=80";
+      savePlacesData();
+      renderSubPhotosList(store);
+      renderCatalogs();
+    }
+
+    function renderSubPhotosList(store) {
+      const box = document.getElementById("subPhotosList");
+      const photos = Array.isArray(store.photos) ? store.photos : [];
+      if (!photos.length) {
+        box.innerHTML = `<div style="font-size:11.5px; color:#64748b;">لا توجد صور مضافة حالياً.</div>`;
+        return;
+      }
+      box.innerHTML = photos.map((ph, idx) => `
+        <div class="photo-row-item">
+          <img src="${escapeHtml(ph)}" alt="صورة المتجر" />
+          <span>صورة #${idx + 1}</span>
+          <button type="button" class="del-btn" onclick="removeSubPhoto(${idx})">إزالة</button>
         </div>
       `).join("");
     }
