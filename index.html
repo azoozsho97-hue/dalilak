@@ -946,31 +946,33 @@
     }
   }
 
-  async function detectRoleAndOpen(uid) {
-    const snap = await db.ref('daliluk_al_deir_v1/places').once('value');
-    const raw = snap.val() || [];
-    let foundKey = null;
+ async function detectRoleAndOpen(uid) {
+  const snap = await db.ref('daliluk_al_deir_v1/places').once('value');
+  const raw = snap.val() || {};
+  let foundKey = null;
 
-    Object.keys(raw).forEach(k => {
-      if (raw[k] && raw[k].ownerUid === uid) foundKey = k;
-    });
+  Object.keys(raw).forEach(k => {
+    if (raw[k] && raw[k].ownerUid === uid) foundKey = k;
+  });
 
-    document.getElementById('active-session-banner').classList.remove('hidden');
-    document.getElementById('header-role-btn').textContent = '👑 لوحتي';
+  document.getElementById('active-session-banner').classList.remove('hidden');
 
-    if (foundKey !== null) {
-      currentSession = { role: 'owner', uid, placeIndex: foundKey };
-      document.getElementById('session-role-title').textContent = 'صاحب متجر / منشأة';
-      document.getElementById('session-role-sub').textContent = raw[foundKey].name || 'إدارة المتجر';
-      openOwnerPanel(foundKey, raw[foundKey]);
-    } else {
-      currentSession = { role: 'super', uid, placeIndex: null };
-      document.getElementById('session-role-title').textContent = 'المدير العام للتطبيق';
-      document.getElementById('session-role-sub').textContent = 'صلاحيات كاملة لإدارة الدليل والحسابات';
-      renderSuperAdminList();
-      openModal('superAdminModal');
-    }
+  if (foundKey !== null) {
+    document.getElementById('header-role-btn').textContent = 'لوحتي 👑';
+    currentSession = { role: 'owner', uid, placeIndex: foundKey };
+    document.getElementById('session-role-title').textContent = 'صاحب متجر / منشأة';
+    document.getElementById('session-role-sub').textContent = raw[foundKey].name || '';
+    openOwnerPanel(foundKey, raw[foundKey]);
+    return;
   }
+
+  // تحقق صريح من أن uid سوبر أدمن قبل فتح لوحة الإدارة الأم
+  // إذا لم يكن سوبر أدمن ولا صاحب متجر: لا تفتح superAdminModal
+  currentSession = { role: 'visitor', uid, placeIndex: null };
+  document.getElementById('session-role-title').textContent = 'حساب غير مرتبط بمتجر';
+  document.getElementById('session-role-sub').textContent = '';
+  alert('هذا الحساب غير مرتبط بأي متجر أو صلاحية إدارة عامة.');
+}
 
   function buildWelcomeMessage(storeName, username, password) {
     const appLink = window.location.origin + window.location.pathname;
