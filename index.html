@@ -131,6 +131,51 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
     }
 
+
+    /* سطر الوصف المختصر بين الإطار العلوي وبطاقة الدخول مع زخارف النجوم على اليمين واليسار */
+    .entry-mid-caption-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 4px 8px;
+      color: rgba(248, 250, 252, 0.88);
+    }
+
+    .entry-mid-caption-text {
+      margin: 0;
+      flex: 1;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      line-height: 1.4;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    .entry-star-ornament {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: rgba(212, 175, 55, 0.32);
+      user-select: none;
+      flex-shrink: 0;
+      transition: all 0.22s ease;
+    }
+
+    .entry-star-ornament.admin-trigger {
+      cursor: pointer;
+    }
+
+    .entry-star-ornament.admin-trigger:hover {
+      color: rgba(212, 175, 55, 0.72);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
     .entry-cards-stack {
       display: flex;
       flex-direction: column;
@@ -956,6 +1001,13 @@
     </div>
 
     <div class="entry-cards-stack">
+      <!-- سطر مختصر بين الصورة العلوية وبطاقة الدخول مع زخرفة نجمة يمين ويسار (إحداهما تفتح الإدارة) -->
+      <div class="entry-mid-caption-row">
+        <span class="entry-star-ornament" aria-hidden="true">✦</span>
+        <p class="entry-mid-caption-text">دليل معالم ومتاجر دير الزور • خرائط وتواصل فوري</p>
+        <span class="entry-star-ornament admin-trigger" onclick="openAdminLoginModal()" role="button" tabindex="0" aria-label="زخرفة" title="زخرفة">✦</span>
+      </div>
+
       <!-- الصورة الأولى: صورة قابلة للضغط مكتوب عليها الدخول كزائر -->
       <div class="visitor-image-card" onclick="enterAsVisitor()" role="button" tabindex="0" aria-label="الدخول كزائر">
         <div class="visitor-card-content">
