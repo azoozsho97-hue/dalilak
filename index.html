@@ -121,7 +121,6 @@
   <!-- 1. شاشة الترحيب والدخول المزدوج (زائر / إدارة) -->
   <!-- ===================================================================== -->
   <section id="welcome-screen" class="min-h-screen flex flex-col justify-between p-5 relative overflow-hidden">
-    <!-- خلفية جمالية علوية مستوحاة من جسر الفرات -->
     <div class="relative rounded-3xl overflow-hidden shadow-xl border-2 border-amberheritage-500/40 mt-2">
       <img
         id="welcome-hero-img"
@@ -167,7 +166,7 @@
         <span class="text-xl font-bold text-amberheritage-500 pl-1">←</span>
       </button>
 
-      <!-- لوحة إعلانية ثانية على شاشة الترحيب (صورة ملء المساحة + نص داخلي + واتساب المتجر + شارة ترتيب 1/3) -->
+      <!-- لوحة إعلانية ثانية على شاشة الترحيب -->
       <div id="welcome-second-ad-card" class="relative overflow-hidden bg-white rounded-3xl min-h-[124px] p-3.5 shadow-md border-2 border-amberheritage-500/40 flex items-end justify-between gap-3">
         <img id="welcome-second-ad-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover z-0 transition-opacity duration-500" />
         <div id="welcome-second-ad-scrim" class="hidden absolute inset-0 bg-gradient-to-t from-euphrates-950/90 via-euphrates-900/55 to-black/25 z-0"></div>
@@ -191,14 +190,12 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 2. واجهة التطبيق الرئيسية (للزوار + شريط تنقل للإدارة عند تسجيل الدخول) -->
+  <!-- 2. واجهة التطبيق الرئيسية -->
   <!-- ===================================================================== -->
   <section id="main-app-screen" class="hidden min-h-screen flex flex-col pb-10">
 
-    <!-- الهيدر الفراتي العلوي -->
     <header class="sticky top-0 z-30 header-arch text-white px-4 py-3.5 rounded-b-3xl shadow-md">
       <div class="flex items-center justify-between gap-2">
-        <!-- زر فتح القائمة الجانبية المنسدلة -->
         <button type="button" id="open-drawer-btn" onclick="window.AppActions && window.AppActions.openDrawer()" class="w-11 h-11 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 transition flex items-center justify-center border border-amberheritage-500/40" aria-label="القائمة الرئيسية">
           <span class="text-xl">☰</span>
         </button>
@@ -208,13 +205,11 @@
           <p id="header-subtitle" class="text-[10px] text-amberheritage-100 font-semibold mt-1">نبض وادي الفرات • دير الزور</p>
         </div>
 
-        <!-- زر الرجوع لشاشة الدخول أو فتح لوحة الإدارة إن كان مسجلاً -->
         <button type="button" id="header-role-btn" onclick="window.AppActions && window.AppActions.headerRoleClick()" class="px-3 py-2 rounded-2xl bg-amberheritage-500 hover:bg-amberheritage-600 text-white text-[11px] font-extrabold shadow transition">
           🔐 الإدارة
         </button>
       </div>
 
-      <!-- شريط البحث السريع -->
       <div class="mt-3 relative">
         <input
           type="text"
@@ -227,7 +222,6 @@
       </div>
     </header>
 
-    <!-- شريط حالة المدير النشط (يظهر فقط عند تسجيل دخول مدير عام أو صاحب متجر) -->
     <div id="active-session-banner" class="hidden mx-4 mt-3 bg-euphrates-900 text-white px-4 py-2.5 rounded-2xl border border-amberheritage-500 flex items-center justify-between shadow-sm">
       <div class="flex items-center gap-2">
         <span class="text-base">🛡️</span>
@@ -246,10 +240,8 @@
       </div>
     </div>
 
-    <!-- المحتوى الرئيسي -->
     <main class="px-4 pt-4 flex-1">
 
-      <!-- مساحة إعلانية دائمة أعلى الواجهة -->
       <div id="hero-banner-card" class="relative overflow-hidden bg-white rounded-3xl p-3.5 shadow-md border-2 border-amberheritage-500/40 mb-4 flex items-center justify-between gap-3">
         <img id="top-ad-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover z-0" />
         <div id="top-ad-scrim" class="hidden absolute inset-0 bg-gradient-to-l from-euphrates-950/85 via-euphrates-900/65 to-black/45 z-0"></div>
@@ -428,7 +420,6 @@
         </button>
       </div>
 
-      <!-- تبويب 1: تأسيس متجر جديد + حساب إدارة ثانوية + زر نسخ البيانات -->
       <div id="superCreateSection" class="space-y-2.5">
         <div class="bg-white rounded-2xl p-3.5 border border-sandstone-200 space-y-2.5">
           <p class="text-xs font-extrabold text-euphrates-900">1. بيانات المعلم أو المنشأة الموثقة</p>
@@ -499,7 +490,6 @@
           </button>
         </div>
 
-        <!-- بطاقة الترحيب ونسخ بيانات المتجر (اسم المستخدم + كلمة السر + رسالة ترحيبية) -->
         <div id="createdCredentialsCard" class="hidden bg-palm-100 border-2 border-palm-700/40 rounded-2xl p-3.5 space-y-2.5">
           <p class="text-xs font-extrabold text-palm-700">✅ تم فتح المتجر وتفعيل حساب الإدارة الثانوية:</p>
           <pre id="credentialsMessagePreview" class="bg-white border border-palm-700/20 rounded-xl p-2.5 text-[11px] leading-relaxed whitespace-pre-wrap font-sans text-euphrates-950"></pre>
@@ -514,13 +504,11 @@
         </div>
       </div>
 
-      <!-- تبويب 2: إدارة المتاجر والحسابات المسجلة -->
       <div id="superManageSection" class="hidden bg-white rounded-2xl p-3.5 border border-sandstone-200">
         <h3 class="text-xs font-extrabold text-euphrates-900 mb-2">🏢 المتاجر والحسابات المسجلة</h3>
         <div id="superPlacesList" class="divide-y divide-sandstone-200"></div>
       </div>
 
-      <!-- تبويب 3: إدارة اللوحات الإعلانية والصور الترحيبية -->
       <div id="superAdsSection" class="hidden space-y-2.5">
         <div class="bg-white rounded-2xl p-3.5 border border-sandstone-200 space-y-2.5">
           <p class="text-xs font-extrabold text-euphrates-900">📢 إضافة إعلان للواجهة (لوحة الترحيب / الشريط العلوي)</p>
@@ -689,17 +677,16 @@
     });
   }
 
-  // الاستماع لبيانات المتاجر والمعالم
   db.ref('daliluk_al_deir_v1/places').on('value', (snap) => {
     const raw = snap.val();
     allPlaces = Array.isArray(raw) ? raw : (raw ? Object.values(raw) : []);
+    window.allPlaces = allPlaces;
     updateCategoryCounts();
     renderPlaces();
     renderWelcomeCarousel();
     if (currentSession.role === 'super') renderSuperAdminList();
   });
 
-  // الاستماع للإعلانات المحفوظة
   db.ref('daliluk_al_deir_v1/ads').on('value', (snap) => {
     const raw = snap.val();
     allAds = Array.isArray(raw) ? raw : (raw ? Object.values(raw) : []);
@@ -708,7 +695,6 @@
     if (currentSession.role === 'super') renderSuperAdsList();
   });
 
-  // تدوير لوحة الإعلانات الثانية في شاشة الترحيب كل 4 ثوانٍ وعرض الصورة كاملة
   function renderWelcomeCarousel() {
     const welcomeAds = allAds.filter(a => a && a.slot === 'welcome_second');
     const featuredPlaces = allPlaces.filter(p => p && p.coverImg);
@@ -874,33 +860,37 @@
         ? `<div class="bg-sandstone-50 border border-sandstone-200 rounded-2xl p-2.5 mt-2.5 text-xs">
              <strong class="text-euphrates-900 block mb-1">الأسعار والعروض:</strong>
              <ul class="space-y-0.5 pr-4 list-disc text-gray-700">
-               ${p.items.map(it => `<li>${it.title} — <b class="text-amberheritage-600">${it.price}</b></li>`).join('')}
+               ${p.items.map(it => `<li>${escapeHtmlSafe(it.title)} — <b class="text-amberheritage-600">${escapeHtmlSafe(it.price)}</b></li>`).join('')}
              </ul>
            </div>`
         : '';
 
+      const actualIndex = allPlaces.indexOf(p);
+      const storeKey = actualIndex >= 0 ? actualIndex : idx;
+
       return `
         <article class="bg-white rounded-3xl overflow-hidden shadow-md border border-sandstone-200">
-          ${p.coverImg ? `<img src="${p.coverImg}" alt="${p.name}" class="w-full h-44 object-cover" />` : ''}
+          ${p.coverImg ? `<img src="${p.coverImg}" alt="${escapeHtmlSafe(p.name)}" class="w-full h-44 object-cover" />` : ''}
           <div class="p-4">
-            <span class="inline-block bg-amberheritage-100 text-amberheritage-600 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full mb-1">${catLabel}</span>
-            <h3 class="text-base font-extrabold text-euphrates-900">${p.name}</h3>
-            ${p.desc ? `<p class="text-xs text-gray-600 mt-1 leading-relaxed">${p.desc}</p>` : ''}
+            <span class="inline-block bg-amberheritage-100 text-amberheritage-600 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full mb-1">${escapeHtmlSafe(catLabel)}</span>
+            <h3 class="text-base font-extrabold text-euphrates-900">${escapeHtmlSafe(p.name)}</h3>
+            ${p.desc ? `<p class="text-xs text-gray-600 mt-1 leading-relaxed">${escapeHtmlSafe(p.desc)}</p>` : ''}
             <div class="mt-2 space-y-1 text-[11px] font-bold text-gray-700">
-              ${p.address ? `<div>📍 ${p.address}</div>` : ''}
-              ${p.hours ? `<div>🕒 ${p.hours}</div>` : ''}
+              ${p.address ? `<div>📍 ${escapeHtmlSafe(p.address)}</div>` : ''}
+              ${p.hours ? `<div>🕒 ${escapeHtmlSafe(p.hours)}</div>` : ''}
             </div>
             ${itemsHtml}
             <div class="flex gap-2 mt-3">
               ${p.whatsapp ? `<a href="https://wa.me/${p.whatsapp}" target="_blank" rel="noopener" class="flex-1 bg-[#25D366] text-white text-center text-xs font-extrabold py-2 rounded-2xl">واتساب</a>` : ''}
-              ${p.mapUrl ? `<a href="${p.mapUrl}" target="_blank" rel="noopener" class="flex-1 bg-euphrates-800 text-white text-center text-xs font-extrabold py-2 rounded-2xl">الخريطة</a>` : ''}
-           <button
-            type="button"
-            onclick="window.AppActions.openStoreDetails(${idx})"
-            class="px-3 py-1.5 rounded-xl bg-euphrates-900 text-white text-xs font-bold shrink-0"
-          >
-            تفاصيل المتجر
-          </button>
+              ${p.mapUrl ? `<a href="${escapeHtmlSafe(p.mapUrl)}" target="_blank" rel="noopener" class="flex-1 bg-euphrates-800 text-white text-center text-xs font-extrabold py-2 rounded-2xl">الخريطة</a>` : ''}
+              <button
+                type="button"
+                onclick="window.AppActions.openStoreDetails(${storeKey})"
+                class="px-3 py-1.5 rounded-xl bg-euphrates-900 text-white text-xs font-bold shrink-0"
+              >
+                تفاصيل المتجر
+              </button>
+            </div>
           </div>
         </article>
       `;
@@ -952,33 +942,31 @@
     }
   }
 
- async function detectRoleAndOpen(uid) {
-  const snap = await db.ref('daliluk_al_deir_v1/places').once('value');
-  const raw = snap.val() || {};
-  let foundKey = null;
+  async function detectRoleAndOpen(uid) {
+    const snap = await db.ref('daliluk_al_deir_v1/places').once('value');
+    const raw = snap.val() || {};
+    let foundKey = null;
 
-  Object.keys(raw).forEach(k => {
-    if (raw[k] && raw[k].ownerUid === uid) foundKey = k;
-  });
+    Object.keys(raw).forEach(k => {
+      if (raw[k] && raw[k].ownerUid === uid) foundKey = k;
+    });
 
-  document.getElementById('active-session-banner').classList.remove('hidden');
+    document.getElementById('active-session-banner').classList.remove('hidden');
 
-  if (foundKey !== null) {
-    document.getElementById('header-role-btn').textContent = 'لوحتي 👑';
-    currentSession = { role: 'owner', uid, placeIndex: foundKey };
-    document.getElementById('session-role-title').textContent = 'صاحب متجر / منشأة';
-    document.getElementById('session-role-sub').textContent = raw[foundKey].name || '';
-    openOwnerPanel(foundKey, raw[foundKey]);
-    return;
+    if (foundKey !== null) {
+      document.getElementById('header-role-btn').textContent = 'لوحتي 👑';
+      currentSession = { role: 'owner', uid, placeIndex: foundKey };
+      document.getElementById('session-role-title').textContent = 'صاحب متجر / منشأة';
+      document.getElementById('session-role-sub').textContent = raw[foundKey].name || '';
+      openOwnerPanel(foundKey, raw[foundKey]);
+      return;
+    }
+
+    currentSession = { role: 'visitor', uid, placeIndex: null };
+    document.getElementById('session-role-title').textContent = 'حساب غير مرتبط بمتجر';
+    document.getElementById('session-role-sub').textContent = '';
+    alert('هذا الحساب غير مرتبط بأي متجر أو صلاحية إدارة عامة.');
   }
-
-  // تحقق صريح من أن uid سوبر أدمن قبل فتح لوحة الإدارة الأم
-  // إذا لم يكن سوبر أدمن ولا صاحب متجر: لا تفتح superAdminModal
-  currentSession = { role: 'visitor', uid, placeIndex: null };
-  document.getElementById('session-role-title').textContent = 'حساب غير مرتبط بمتجر';
-  document.getElementById('session-role-sub').textContent = '';
-  alert('هذا الحساب غير مرتبط بأي متجر أو صلاحية إدارة عامة.');
-}
 
   function buildWelcomeMessage(storeName, username, password) {
     const appLink = window.location.origin + window.location.pathname;
@@ -1106,8 +1094,8 @@
       return `
         <div class="py-2.5 flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <strong class="text-xs text-euphrates-900">${p.name}</strong><br>
-            <span class="text-[11px] text-gray-500">المالك: ${p.ownerUser || 'غير مربوط'}</span>
+            <strong class="text-xs text-euphrates-900">${escapeHtmlSafe(p.name)}</strong><br>
+            <span class="text-[11px] text-gray-500">المالك: ${escapeHtmlSafe(p.ownerUser || 'غير مربوط')}</span>
           </div>
           <div class="flex gap-1.5">
             ${p.ownerUser ? `<button type="button" onclick="window.AppActions.copyStoredAccount(${idx})" class="bg-palm-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-xl">نسخ الحساب</button>` : ''}
@@ -1161,7 +1149,7 @@
       return `
         <div class="py-2 flex items-center justify-between gap-2">
           <div>
-            <strong class="text-xs text-euphrates-900">${ad.title}</strong>
+            <strong class="text-xs text-euphrates-900">${escapeHtmlSafe(ad.title)}</strong>
             <span class="block text-[10px] text-gray-500">${ad.slot === 'welcome_second' ? 'شاشة الترحيب' : 'أعلى الدليل'}</span>
           </div>
           <button type="button" onclick="window.AppActions.deleteAd(${idx})" class="bg-red-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-xl">حذف</button>
@@ -1203,127 +1191,129 @@
     const row = document.createElement('div');
     row.className = 'item-row flex gap-1.5';
     row.innerHTML = `
-      <input type="text" placeholder="اسم الصنف / الدواء / الوجبة" value="${title}" class="it-title flex-1 bg-sandstone-50 border border-sandstone-300 rounded-xl px-2.5 py-1.5 text-xs font-bold" />
-      <input type="text" placeholder="السعر" value="${price}" class="it-price w-24 bg-sandstone-50 border border-sandstone-300 rounded-xl px-2.5 py-1.5 text-xs font-bold" />
+      <input type="text" placeholder="اسم الصنف / الدواء / الوجبة" value="${escapeHtmlSafe(title)}" class="it-title flex-1 bg-sandstone-50 border border-sandstone-300 rounded-xl px-2.5 py-1.5 text-xs font-bold" />
+      <input type="text" placeholder="السعر" value="${escapeHtmlSafe(price)}" class="it-price w-24 bg-sandstone-50 border border-sandstone-300 rounded-xl px-2.5 py-1.5 text-xs font-bold" />
       <button type="button" onclick="this.parentElement.remove()" class="bg-red-600 text-white text-xs font-bold px-2.5 rounded-xl">✕</button>
     `;
     document.getElementById('ownerItemsContainer').appendChild(row);
   }
-function getPlacesListSafe() {
-  if (Array.isArray(window.allPlaces)) return window.allPlaces;
-  if (typeof allPlaces !== 'undefined' && Array.isArray(allPlaces)) return allPlaces;
-  return [];
-}
 
-function escapeHtmlSafe(val) {
-  return String(val ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
+  function getPlacesListSafe() {
+    if (Array.isArray(window.allPlaces)) return window.allPlaces;
+    if (typeof allPlaces !== 'undefined' && Array.isArray(allPlaces)) return allPlaces;
+    return [];
+  }
 
-function openStoreDetails(storeKey) {
-  const places = getPlacesListSafe();
-  let place = null;
+  function escapeHtmlSafe(val) {
+    return String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
 
-  if (typeof storeKey === 'number' && places[storeKey]) {
-    place = places[storeKey];
-  } else if (storeKey !== undefined && storeKey !== null && String(storeKey) !== '') {
-    place = places.find(item => item && String(item.id) === String(storeKey)) || null;
-    if (!place && /^\d+$/.test(String(storeKey)) && places[Number(storeKey)]) {
-      place = places[Number(storeKey)];
+  function openStoreDetails(storeKey) {
+    const places = getPlacesListSafe();
+    let place = null;
+
+    if (typeof storeKey === 'number' && places[storeKey]) {
+      place = places[storeKey];
+    } else if (storeKey !== undefined && storeKey !== null && String(storeKey) !== '') {
+      place = places.find(item => item && String(item.id) === String(storeKey)) || null;
+      if (!place && /^\d+$/.test(String(storeKey)) && places[Number(storeKey)]) {
+        place = places[Number(storeKey)];
+      }
     }
-  }
 
-  if (!place) {
-    alert('تعذر العثور على تفاصيل هذا المتجر.');
-    return;
-  }
+    if (!place) {
+      alert('تعذر العثور على تفاصيل هذا المتجر.');
+      return;
+    }
 
-  const categoryLabel =
-    (typeof categoryMeta !== 'undefined' && categoryMeta[place.category] && categoryMeta[place.category].label) ||
-    place.category ||
-    'منشأة / متجر';
+    const categoryLabel =
+      (typeof categoryMeta !== 'undefined' && categoryMeta[place.category] && categoryMeta[place.category].label) ||
+      place.category ||
+      'منشأة / متجر';
 
-  const itemsList = Array.isArray(place.items) ? place.items.filter(it => it && (it.title || it.price)) : [];
+    const itemsList = Array.isArray(place.items) ? place.items.filter(it => it && (it.title || it.price)) : [];
 
-  const itemsHtml = itemsList.length
-    ? `
-      <div class="mt-3 bg-sandstone-50 border border-sandstone-200 rounded-2xl p-3 space-y-2">
-        <div class="text-xs font-extrabold text-euphrates-900">المنتجات والعروض المتوفرة (${itemsList.length})</div>
-        <ul class="space-y-1.5 text-xs text-gray-800">
-          ${itemsList.map(it => `
-            <li class="flex items-center justify-between gap-2 bg-white border border-sandstone-200 rounded-xl px-3 py-2">
-              <span class="font-bold text-gray-900">${escapeHtmlSafe(it.title || 'صنف')}</span>
-              ${it.price ? `<span class="font-extrabold text-amberheritage-600 shrink-0">${escapeHtmlSafe(it.price)}</span>` : ''}
-            </li>
-          `).join('')}
-        </ul>
-      </div>
-    `
-    : `
-      <div class="mt-3 bg-sandstone-50 border border-sandstone-200 rounded-2xl p-3 text-center text-xs text-gray-500">
-        لا توجد منتجات أو عروض مضافة لهذا المتجر حاليًا.
+    const itemsHtml = itemsList.length
+      ? `
+        <div class="mt-3 bg-sandstone-50 border border-sandstone-200 rounded-2xl p-3 space-y-2">
+          <div class="text-xs font-extrabold text-euphrates-900">المنتجات والعروض المتوفرة (${itemsList.length})</div>
+          <ul class="space-y-1.5 text-xs text-gray-800">
+            ${itemsList.map(it => `
+              <li class="flex items-center justify-between gap-2 bg-white border border-sandstone-200 rounded-xl px-3 py-2">
+                <span class="font-bold text-gray-900">${escapeHtmlSafe(it.title || 'صنف')}</span>
+                ${it.price ? `<span class="font-extrabold text-amberheritage-600 shrink-0">${escapeHtmlSafe(it.price)}</span>` : ''}
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `
+      : `
+        <div class="mt-3 bg-sandstone-50 border border-sandstone-200 rounded-2xl p-3 text-center text-xs text-gray-500">
+          لا توجد منتجات أو عروض مضافة لهذا المتجر حاليًا.
+        </div>
+      `;
+
+    const cleanPhone = String(place.whatsapp || '').replace(/[^\d]/g, '');
+    const whatsappBtn = cleanPhone
+      ? `<a href="https://wa.me/${cleanPhone}" target="_blank" rel="noopener" class="flex-1 text-center py-2 px-3 rounded-xl bg-palm-700 text-white text-xs font-bold">واتساب</a>`
+      : '';
+
+    const mapBtn = place.mapUrl
+      ? `<a href="${escapeHtmlSafe(place.mapUrl)}" target="_blank" rel="noopener" class="flex-1 text-center py-2 px-3 rounded-xl bg-euphrates-900 text-white text-xs font-bold">الموقع على الخريطة</a>`
+      : '';
+
+    let modal = document.getElementById('storeDetailsModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'storeDetailsModal';
+      modal.className = 'fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-3 overflow-y-auto';
+      modal.onclick = function (e) {
+        if (e.target === modal) closeStoreDetails();
+      };
+      document.body.appendChild(modal);
+    }
+
+    modal.innerHTML = `
+      <div class="modal-animate w-full max-w-md my-auto bg-sandstone-50 rounded-3xl p-4 shadow-2xl border-2 border-amberheritage-500 space-y-3 text-right" dir="rtl">
+        <div class="flex items-start justify-between gap-2 border-b border-sandstone-200 pb-2.5">
+          <div>
+            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amberheritage-500/15 text-euphrates-900 mb-1">
+              ${escapeHtmlSafe(categoryLabel)}
+            </span>
+            <h3 class="text-base font-extrabold text-euphrates-900">${escapeHtmlSafe(place.name || 'متجر')}</h3>
+          </div>
+          <button type="button" onclick="window.AppActions.closeStoreDetails()" class="px-2.5 py-1 rounded-xl bg-gray-200 text-gray-800 text-xs font-bold">
+            إغلاق ✕
+          </button>
+        </div>
+
+        <div class="space-y-1.5 text-xs text-gray-700 bg-white border border-sandstone-200 rounded-2xl p-3">
+          ${place.address ? `<div><strong class="text-euphrates-900">العنوان:</strong> ${escapeHtmlSafe(place.address)}</div>` : ''}
+          ${place.hours ? `<div><strong class="text-euphrates-900">أوقات العمل:</strong> ${escapeHtmlSafe(place.hours)}</div>` : ''}
+          ${place.desc ? `<div class="pt-1 text-gray-600 leading-relaxed">${escapeHtmlSafe(place.desc)}</div>` : ''}
+        </div>
+
+        ${itemsHtml}
+
+        ${(whatsappBtn || mapBtn) ? `<div class="flex items-center gap-2 pt-1">${whatsappBtn}${mapBtn}</div>` : ''}
       </div>
     `;
 
-  const cleanPhone = String(place.whatsapp || '').replace(/[^\d]/g, '');
-  const whatsappBtn = cleanPhone
-    ? `<a href="https://wa.me/${cleanPhone}" target="_blank" rel="noopener" class="flex-1 text-center py-2 px-3 rounded-xl bg-palm-700 text-white text-xs font-bold">واتساب</a>`
-    : '';
-
-  const mapBtn = place.mapUrl
-    ? `<a href="${escapeHtmlSafe(place.mapUrl)}" target="_blank" rel="noopener" class="flex-1 text-center py-2 px-3 rounded-xl bg-euphrates-900 text-white text-xs font-bold">الموقع على الخريطة</a>`
-    : '';
-
-  let modal = document.getElementById('storeDetailsModal');
-  if (!modal) {
-    modal = document.createElement('div');
-    modal.id = 'storeDetailsModal';
-    modal.className = 'fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-3 overflow-y-auto';
-    modal.onclick = function (e) {
-      if (e.target === modal) closeStoreDetails();
-    };
-    document.body.appendChild(modal);
+    modal.classList.remove('hidden');
+    modal.style.display = 'flex';
   }
 
-  modal.innerHTML = `
-    <div class="modal-animate w-full max-w-md my-auto bg-sandstone-50 rounded-3xl p-4 shadow-2xl border-2 border-amberheritage-500 space-y-3 text-right" dir="rtl">
-      <div class="flex items-start justify-between gap-2 border-b border-sandstone-200 pb-2.5">
-        <div>
-          <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amberheritage-500/15 text-euphrates-900 mb-1">
-            ${escapeHtmlSafe(categoryLabel)}
-          </span>
-          <h3 class="text-base font-extrabold text-euphrates-900">${escapeHtmlSafe(place.name || 'متجر')}</h3>
-        </div>
-        <button type="button" onclick="window.AppActions.closeStoreDetails()" class="px-2.5 py-1 rounded-xl bg-gray-200 text-gray-800 text-xs font-bold">
-          إغلاق ✕
-        </button>
-      </div>
+  function closeStoreDetails() {
+    const modal = document.getElementById('storeDetailsModal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.style.display = 'none';
+  }
 
-      <div class="space-y-1.5 text-xs text-gray-700 bg-white border border-sandstone-200 rounded-2xl p-3">
-        ${place.address ? `<div><strong class="text-euphrates-900">العنوان:</strong> ${escapeHtmlSafe(place.address)}</div>` : ''}
-        ${place.hours ? `<div><strong class="text-euphrates-900">أوقات العمل:</strong> ${escapeHtmlSafe(place.hours)}</div>` : ''}
-        ${place.desc ? `<div class="pt-1 text-gray-600 leading-relaxed">${escapeHtmlSafe(place.desc)}</div>` : ''}
-      </div>
-
-      ${itemsHtml}
-
-      ${(whatsappBtn || mapBtn) ? `<div class="flex items-center gap-2 pt-1">${whatsappBtn}${mapBtn}</div>` : ''}
-    </div>
-  `;
-
-  modal.classList.remove('hidden');
-  modal.style.display = 'flex';
-}
-
-function closeStoreDetails() {
-  const modal = document.getElementById('storeDetailsModal');
-  if (!modal) return;
-  modal.classList.add('hidden');
-  modal.style.display = 'none';
-}
   async function saveOwnerChanges() {
     const idx = document.getElementById('edit_placeIndex').value;
     const existing = allPlaces[idx];
@@ -1386,9 +1376,10 @@ function closeStoreDetails() {
     addItemRow,
     saveOwnerChanges,
     deletePlace,
-    logoutUser
- openStoreDetails,
-closeStoreDetails, };
+    logoutUser,
+    openStoreDetails,
+    closeStoreDetails,
+  };
 </script>
 </body>
 </html>
