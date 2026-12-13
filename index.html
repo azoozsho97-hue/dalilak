@@ -56,10 +56,63 @@
       color: rgba(212, 175, 55, 0.35);
     }
 
+    /* ترويسة الصفحة الأولى مع صورة خلفية متناسبة وظلال عائمة أسفل الإطار */
     .entry-top-brand {
       text-align: center;
-      padding-top: 8px;
+      padding-top: 10px;
       margin-bottom: 12px;
+      max-width: 440px;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .entry-hero-frame {
+      position: relative;
+      width: 100%;
+      min-height: 126px;
+      border-radius: 20px;
+      overflow: hidden;
+      background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80');
+      background-size: cover;
+      background-position: center;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow:
+        0 18px 32px -10px rgba(0, 0, 0, 0.72),
+        0 26px 40px -16px rgba(212, 175, 55, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transform: translateY(-3px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 16px;
+    }
+
+    .entry-hero-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 22, 29, 0.68) 0%, rgba(12, 34, 44, 0.78) 100%);
+      z-index: 1;
+    }
+
+    .entry-hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .entry-floating-shadow {
+      width: 78%;
+      height: 15px;
+      margin: 5px auto 0;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 75%);
+      filter: blur(5px);
+      pointer-events: none;
     }
 
     .entry-title {
@@ -67,13 +120,15 @@
       font-size: 24px;
       font-weight: 900;
       color: #d4af37;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
     }
 
     .entry-welcome {
-      margin: 3px 0 0;
+      margin: 4px 0 0;
       font-size: 13.5px;
       font-weight: 700;
-      color: #e2e8f0;
+      color: #f8fafc;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
     }
 
     .entry-cards-stack {
@@ -881,82 +936,6 @@
       font-weight: 700;
       margin-top: 8px;
     }
-  
-    .entry-top-brand {
-      text-align: center;
-      padding-top: 12px;
-      margin-bottom: 14px;
-      max-width: 440px;
-      width: 100%;
-      margin-left: auto;
-      margin-right: auto;
-      position: relative;
-      z-index: 2;
-    }
-
-    .entry-hero-frame {
-      position: relative;
-      width: 100%;
-      min-height: 118px;
-      border-radius: 22px;
-      overflow: hidden;
-      background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80');
-      background-size: cover;
-      background-position: center;
-      border: 1.5px solid rgba(212, 175, 55, 0.6);
-      box-shadow:
-        0 22px 38px -10px rgba(0, 0, 0, 0.78),
-        0 34px 48px -18px rgba(212, 175, 55, 0.25),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      transform: translateY(-4px);
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 18px 16px;
-    }
-
-    .entry-hero-frame::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(7, 20, 26, 0.78) 0%, rgba(16, 45, 56, 0.66) 55%, rgba(7, 20, 26, 0.84) 100%);
-      z-index: 1;
-    }
-
-    .entry-hero-content {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-    }
-
-    .entry-floating-shadow {
-      width: 80%;
-      height: 18px;
-      margin: 6px auto 0;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0) 75%);
-      filter: blur(6px);
-      pointer-events: none;
-    }
-
-    .entry-title {
-      margin: 0;
-      font-size: 25px;
-      font-weight: 900;
-      color: #d4af37;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
-    }
-
-    .entry-welcome {
-      margin: 4px 0 0;
-      font-size: 14px;
-      font-weight: 700;
-      color: #f8fafc;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
-    }
-
   </style>
 </head>
 <body>
@@ -975,6 +954,18 @@
       </div>
       <div class="entry-floating-shadow" aria-hidden="true"></div>
     </div>
+
+    <div class="entry-cards-stack">
+      <!-- الصورة الأولى: صورة قابلة للضغط مكتوب عليها الدخول كزائر -->
+      <div class="visitor-image-card" onclick="enterAsVisitor()" role="button" tabindex="0" aria-label="الدخول كزائر">
+        <div class="visitor-card-content">
+          <div>
+            <h2 class="visitor-card-label">الدخول كزائر</h2>
+            <p class="visitor-card-sub">تصفح المعالم والمطاعم والمتاجر في دير الزور</p>
+          </div>
+          <span class="visitor-enter-pill">دخول ←</span>
+        </div>
+      </div>
 
       <!-- الصورة الثانية: مساحة إعلانية في الصفحة الأولى (3 إعلانات تتغير كل 4 ثوانٍ) + شريط حجز وواتساب -->
       <div class="ad-block">
@@ -1131,14 +1122,9 @@
         </form>
       </div>
 
-      <!-- 2. إدارة المتاجر (حذف متجر) وتغيير كلمة سر صاحب المتجر -->
+      <!-- 2. تغيير صورة إطار الترحيب (دليلك في الدير - أهلاً بكم في دير الزور) -->
       <div class="section-box">
-        <h4>المتاجر وحسابات الإدارة الثانوية</h4>
-        <div id="generalStoresList"></div>
-      </div>
-      <!-- تغيير صورة إطار الترحيب (دليلك في الدير - أهلاً بكم في دير الزور) -->
-      <div class="section-box">
-        <h4>صورة إطار الترحيب (الصفحة الأولى)</h4>
+        <h4>صورة خلفية الترحيب (الصفحة الأولى)</h4>
         <div class="form-group">
           <label>رفع صورة من الهاتف (تُضغط وتُحفظ للجميع)</label>
           <input type="file" id="heroBannerFile" accept="image/*" onchange="handleHeroBannerFile(event)" />
@@ -1147,7 +1133,13 @@
           <input type="url" id="heroBannerUrlInput" placeholder="أو ضع رابط صورة مباشر https://..." style="margin-bottom:0;" />
           <button type="button" class="secondary-btn" onclick="saveHeroBannerUrl()">حفظ الصورة</button>
         </div>
-        <div style="font-size:11px; color:#64748b;">تظهر الصورة خلف عبارة «دليلك في الدير • أهلاً بكم في دير الزور» داخل إطار عصري بظلال عائمة.</div>
+        <div style="font-size:11px; color:#64748b;">تظهر الصورة في الخلفية تحت عبارة «دليلك في الدير • أهلاً بكم في دير الزور» داخل إطار عصري بظلال عائمة.</div>
+      </div>
+
+      <!-- 3. إدارة المتاجر (حذف متجر) وتغيير كلمة سر صاحب المتجر -->
+      <div class="section-box">
+        <h4>المتاجر وحسابات الإدارة الثانوية</h4>
+        <div id="generalStoresList"></div>
       </div>
     </div>
   </div>
@@ -1228,7 +1220,6 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, onValue, set, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    // ==================== إعدادات Firebase Realtime Database لمشروع daliluk-al-deir ====================
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyCPlMzxZZyfgA5aIEKLGpxSGZP3ulqMvnw",
       authDomain: "daliluk-al-deir.firebaseapp.com",
@@ -1242,22 +1233,22 @@
 
     const ROOT_DB_PATH = "daliluk_al_deir_v1";
     const PLACES_DB_PATH = `${ROOT_DB_PATH}/places`;
+    const HERO_BANNER_DB_PATH = `${ROOT_DB_PATH}/heroBannerImg`;
     const LOCAL_CACHE_KEY = "daliluk_al_deir_v1_cache";
+    const HERO_CACHE_KEY = "daliluk_al_deir_v1_hero_img";
+    const DEFAULT_HERO_BANNER = "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80";
 
     let db = null;
     let rootRef = null;
     let placesRef = null;
+    let heroBannerRef = null;
     let currentOpenedCategory = null;
 
-    function updateSyncStatus(state, label) {
-      const dot = document.getElementById("cloudSyncDot");
-      const text = document.getElementById("cloudSyncText");
-      if (dot) {
-        dot.classList.remove("online", "offline");
-        if (state === "online") dot.classList.add("online");
-        if (state === "offline") dot.classList.add("offline");
-      }
-      if (text) text.innerText = label;
+    function applyHeroBannerImage(imgUrl) {
+      const frame = document.getElementById("entryHeroFrame");
+      if (!frame) return;
+      const finalUrl = (imgUrl && String(imgUrl).trim()) ? String(imgUrl).trim() : DEFAULT_HERO_BANNER;
+      frame.style.backgroundImage = `url('${finalUrl.replace(/'/g, "%27")}')`;
     }
 
     function normalizePlaceRecord(raw, fallbackIdx = 0) {
@@ -1322,7 +1313,6 @@
 
     let placesData = loadCachedPlaces();
 
-    // إخراج السجل بصيغة متوافقة مع بنية daliluk_al_deir_v1/places الموجودة مسبقاً
     function serializePlaceForCloud(place) {
       const photos = Array.isArray(place.photos) && place.photos.length
         ? place.photos
@@ -1362,10 +1352,8 @@
         try {
           await set(placesRef, serialized);
           await update(rootRef, { updatedAt: Date.now() });
-          
         } catch (err) {
           console.error("Firebase write error:", err);
-          
           alert("تعذر حفظ التعديلات على Firebase Realtime Database. تحقق من قواعد الكتابة (Rules).");
         }
       }
@@ -1394,10 +1382,27 @@
 
     function initFirebaseSync() {
       try {
+        const cachedHero = localStorage.getItem(HERO_CACHE_KEY);
+        if (cachedHero) applyHeroBannerImage(cachedHero);
+      } catch (e) {}
+
+      try {
         const app = initializeApp(FIREBASE_CONFIG);
         db = getDatabase(app);
         rootRef = ref(db, ROOT_DB_PATH);
         placesRef = ref(db, PLACES_DB_PATH);
+        heroBannerRef = ref(db, HERO_BANNER_DB_PATH);
+
+        onValue(
+          heroBannerRef,
+          (snap) => {
+            const bannerVal = snap.val();
+            if (bannerVal) {
+              try { localStorage.setItem(HERO_CACHE_KEY, String(bannerVal)); } catch (e) {}
+              applyHeroBannerImage(String(bannerVal));
+            }
+          }
+        );
 
         onValue(
           placesRef,
@@ -1407,22 +1412,18 @@
             try {
               localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(placesData));
             } catch (e) {}
-            
             refreshAllActiveViews();
           },
           (error) => {
             console.error("Firebase read error:", error);
-            
           }
         );
       } catch (err) {
         console.error("Firebase init failed:", err);
-        
       }
     }
 
-    // ضغط الصورة المرفوعة من الهاتف لتكون خفيفة وسريعة المزامنة
-    function compressImageFile(file, maxWidth = 720, quality = 0.72) {
+    function compressImageFile(file, maxWidth = 840, quality = 0.74) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = function(event) {
@@ -1449,7 +1450,44 @@
       });
     }
 
-    // التنقل بين الصفحة الأولى والصفحة الثانية
+    async function saveHeroBannerToCloud(imgValue) {
+      const cleanVal = String(imgValue || "").trim();
+      if (!cleanVal) return;
+      applyHeroBannerImage(cleanVal);
+      try { localStorage.setItem(HERO_CACHE_KEY, cleanVal); } catch (e) {}
+
+      if (heroBannerRef && rootRef) {
+        try {
+          await set(heroBannerRef, cleanVal);
+          await update(rootRef, { updatedAt: Date.now() });
+          alert("تم تحديث صورة الخلفية وحفظها للجميع.");
+        } catch (err) {
+          console.error("Hero banner save error:", err);
+          alert("تعذر حفظ الصورة سحابياً، تحقق من قواعد Firebase.");
+        }
+      }
+    }
+
+    async function handleHeroBannerFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const compressedUrl = await compressImageFile(file, 840, 0.74);
+        await saveHeroBannerToCloud(compressedUrl);
+      } catch (err) {
+        alert("تعذر معالجة الصورة، جرب صورة أخرى أو رابط صورة مباشر.");
+      }
+      e.target.value = "";
+    }
+
+    async function saveHeroBannerUrl() {
+      const input = document.getElementById("heroBannerUrlInput");
+      const url = input.value.trim();
+      if (!url) return;
+      await saveHeroBannerToCloud(url);
+      input.value = "";
+    }
+
     function enterAsVisitor() {
       document.getElementById("entryPage").style.display = "none";
       document.getElementById("mainAppPage").style.display = "block";
@@ -1665,7 +1703,6 @@
       renderStoresList(results);
     }
 
-    // ==================== نظام الدخول والصلاحيات ====================
     let selectedAdminRole = "general";
     let activeSubStoreId = null;
 
@@ -1728,7 +1765,6 @@
       }
     }
 
-    // --- الإدارة العامة ---
     function openGeneralAdminModal() {
       renderGeneralStoresList();
       document.getElementById("generalAdminModal").classList.add("active");
@@ -1814,7 +1850,6 @@
       `).join("");
     }
 
-    // --- الإدارة الثانوية (متجره فقط) ---
     function openSubAdminModal(storeId) {
       const store = placesData.find(p => String(p.id) === String(storeId));
       if (!store) return;
@@ -1956,8 +1991,7 @@
       `).join("");
     }
 
-    // ربط الدوال المستدعاة من سمات HTML مع window لأن السكربت module
-    Object.assign(window, { handleHeroBannerFile, saveHeroBannerUrl,
+    Object.assign(window, {
       enterAsVisitor,
       backToEntryPage,
       toggleDrawer,
@@ -1982,65 +2016,11 @@
       removeSubDish,
       handleSubPhotoFile,
       addSubPhotoUrl,
-      removeSubPhoto
+      removeSubPhoto,
+      handleHeroBannerFile,
+      saveHeroBannerUrl
     });
 
-    
-    const HERO_BANNER_DB_PATH = `${ROOT_DB_PATH}/heroBannerImg`;
-    const HERO_CACHE_KEY = "daliluk_al_deir_v1_hero_img";
-    const DEFAULT_HERO_BANNER = "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80";
-
-    function applyHeroBannerImage(imgUrl) {
-      const frame = document.getElementById("entryHeroFrame");
-      if (!frame) return;
-      const finalUrl = (imgUrl && String(imgUrl).trim()) ? String(imgUrl).trim() : DEFAULT_HERO_BANNER;
-      frame.style.backgroundImage = `url('${finalUrl.replace(/'/g, "%27")}')`;
-    }
-
-    async function saveHeroBannerToCloud(imgValue) {
-      const cleanVal = String(imgValue || "").trim();
-      if (!cleanVal) return;
-      applyHeroBannerImage(cleanVal);
-      try { localStorage.setItem(HERO_CACHE_KEY, cleanVal); } catch (e) {}
-
-      if (db) {
-        try {
-          await set(ref(db, HERO_BANNER_DB_PATH), cleanVal);
-          await update(ref(db, ROOT_DB_PATH), { updatedAt: Date.now() });
-          alert("تم تحديث صورة إطار الترحيب وحفظها للجميع.");
-        } catch (err) {
-          console.error("Hero banner save error:", err);
-          alert("تعذر حفظ الصورة سحابياً، تحقق من قواعد Firebase.");
-        }
-      }
-    }
-
-    async function handleHeroBannerFile(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      try {
-        const compressedUrl = await compressImageFile(file, 840, 0.74);
-        await saveHeroBannerToCloud(compressedUrl);
-      } catch (err) {
-        alert("تعذر معالجة الصورة، جرب صورة أخرى أو رابط صورة مباشر.");
-      }
-      e.target.value = "";
-    }
-
-    async function saveHeroBannerUrl() {
-      const input = document.getElementById("heroBannerUrlInput");
-      const url = input.value.trim();
-      if (!url) return;
-      await saveHeroBannerToCloud(url);
-      input.value = "";
-    }
-
-    try {
-      const cachedHero = localStorage.getItem(HERO_CACHE_KEY);
-      if (cachedHero) applyHeroBannerImage(cachedHero);
-    } catch (e) {}
-
-    if (typeof db !== 'undefined' && db) { onValue(ref(db, HERO_BANNER_DB_PATH), (snap) => { const v = snap.val(); if (v) { try { localStorage.setItem(HERO_CACHE_KEY, String(v)); } catch (e) {} applyHeroBannerImage(String(v)); } }); }
     initAdSliders();
     renderCatalogs();
     initFirebaseSync();
