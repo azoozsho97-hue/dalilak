@@ -1105,7 +1105,7 @@
  <form onsubmit="handleAdminLogin(event)">
  <div class="form-group">
  <label for="adminUsername">اسم المستخدم</label>
- <input type="text" id="adminUsername" placeholder="أدخل اسم المستخدم" required />
+ <input type="text" id="adminUsername" placeholder="أدخل البريد الإلكتروني أو اسم المستخدم" required />
  </div>
  <div class="form-group">
  <label for="adminPassword">كلمة السر</label>
@@ -1280,6 +1280,7 @@
  <script type="module">
  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
  import { getDatabase, ref, onValue, set, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+ import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
  const FIREBASE_CONFIG = {
  apiKey: "AIzaSyCPlMzxZZyfgA5aIEKLGpxSGZP3ulqMvnw",
@@ -1306,6 +1307,7 @@
  const POLICE_SHIELD_IMG = "13194.jpg";
 
  let db = null;
+ let auth = null;
  let rootRef = null;
  let placesRef = null;
  let heroBannerRef = null;
@@ -1495,6 +1497,7 @@
  try {
  const app = initializeApp(FIREBASE_CONFIG);
  db = getDatabase(app);
+ auth = getAuth(app);
  rootRef = ref(db, ROOT_DB_PATH);
  placesRef = ref(db, PLACES_DB_PATH);
  heroBannerRef = ref(db, HERO_BANNER_DB_PATH);
@@ -1950,23 +1953,27 @@
  document.getElementById("loginMessage").innerText = "";
  }
 
- function handleAdminLogin(e) {
+ async function handleAdminLogin(e) {
  e.preventDefault();
  const user = document.getElementById("adminUsername").value.trim();
  const pass = document.getElementById("adminPassword").value.trim();
  const msg = document.getElementById("loginMessage");
 
  if (selectedAdminRole === "general") {
- if (user === "admin" && pass === "1234") {
+ msg.style.color = "#334155";
+ msg.innerText = "جاري التحقق من الحساب...";
+ try {
+ await signInWithEmailAndPassword(auth, user, pass);
  msg.style.color = "#16a34a";
  msg.innerText = "تم تسجيل دخول الإدارة العامة...";
  setTimeout(() => {
  closeAdminLoginModal();
  openGeneralAdminModal();
  }, 250);
- } else {
+ } catch (err) {
+ console.error("Auth error:", err);
  msg.style.color = "#dc2626";
- msg.innerText = "بيانات الإدارة العامة غير صحيحة.";
+ msg.innerText = "بيانات الإدارة العامة غير صحيحة أو الحساب غير مفعّل في Firebase.";
  }
  } else {
  const matchedStore = placesData.find(
