@@ -1185,6 +1185,23 @@
  </div>
 
  <div class="section-box">
+ <h4>صورة بطاقة الدخول كزائر (الصفحة الأولى)</h4>
+ <div class="form-group">
+ <label>رفع صورة من الهاتف (تُضغط وتُحفظ للجميع)</label>
+ <input type="file" id="visitorCardFile" accept="image/*" onchange="handleVisitorCardFile(event)" />
+ </div>
+ <div class="form-group" style="display:flex; gap:6px; margin-bottom:6px;">
+ <input type="url" id="visitorCardUrlInput" placeholder="أو ضع رابط صورة مباشر https://..." style="margin-bottom:0;" />
+ <button type="button" class="secondary-btn" onclick="saveVisitorCardUrl()">حفظ الصورة</button>
+ </div>
+ </div>
+
+ <div class="section-box">
+ <h4>صور الكتالوجات الرئيسية (الأيقونات)</h4>
+ <div id="generalCatalogsList"></div>
+ </div>
+
+ <div class="section-box">
  <h4>المتاجر وحسابات الإدارة الثانوية</h4>
  <div id="generalStoresList"></div>
  </div>
@@ -1278,15 +1295,22 @@
  const ROOT_DB_PATH = "daliluk_al_deir_v1";
  const PLACES_DB_PATH = `${ROOT_DB_PATH}/places`;
  const HERO_BANNER_DB_PATH = `${ROOT_DB_PATH}/heroBannerImg`;
+ const VISITOR_CARD_DB_PATH = `${ROOT_DB_PATH}/visitorCardImg`;
+ const CATALOG_IMGS_DB_PATH = `${ROOT_DB_PATH}/catalogImgs`;
  const LOCAL_CACHE_KEY = "daliluk_al_deir_v1_cache";
  const HERO_CACHE_KEY = "daliluk_al_deir_v1_hero_img_v2";
+ const VISITOR_CACHE_KEY = "daliluk_al_deir_v1_visitor_img_v1";
+ const CATALOG_IMGS_CACHE_KEY = "daliluk_al_deir_v1_catalog_imgs_v1";
  const DEFAULT_HERO_BANNER = "13181.jpg";
+ const DEFAULT_VISITOR_CARD = "13182.jpg";
  const POLICE_SHIELD_IMG = "13194.jpg";
 
  let db = null;
  let rootRef = null;
  let placesRef = null;
  let heroBannerRef = null;
+ let visitorCardRef = null;
+ let catalogImgsRef = null;
  let currentOpenedCategory = null;
 
  function resolveAssetUrl(url) {
@@ -1301,6 +1325,29 @@
  if (!frame) return;
  const finalUrl = (imgUrl && String(imgUrl).trim()) ? String(imgUrl).trim() : DEFAULT_HERO_BANNER;
  frame.style.backgroundImage = `url('${finalUrl.replace(/'/g, "%27")}')`;
+ }
+
+ function applyVisitorCardImage(imgUrl) {
+ const card = document.querySelector(".visitor-image-card");
+ if (!card) return;
+ const finalUrl = (imgUrl && String(imgUrl).trim()) ? String(imgUrl).trim() : DEFAULT_VISITOR_CARD;
+ card.style.backgroundImage = `url('${finalUrl.replace(/'/g, "%27")}')`;
+ }
+
+ let customCatalogImgs = {};
+ const defaultCatalogImgs = {};
+
+ function applyCatalogImagesMap(mapObj) {
+ customCatalogImgs = (mapObj && typeof mapObj === "object") ? mapObj : {};
+ catalogs.forEach(cat => {
+ if (!defaultCatalogImgs[cat.id]) defaultCatalogImgs[cat.id] = cat.img;
+ const override = customCatalogImgs[cat.id];
+ cat.img = (override && String(override).trim()) ? String(override).trim() : defaultCatalogImgs[cat.id];
+ });
+ renderCatalogs();
+ if (document.getElementById("generalAdminModal").classList.contains("active")) {
+ renderGeneralCatalogsList();
+ }
  }
 
  function normalizePlaceRecord(raw, fallbackIdx = 0) {
@@ -1434,9 +1481,15 @@
 
  function initFirebaseSync() {
  applyHeroBannerImage(DEFAULT_HERO_BANNER);
+ applyVisitorCardImage(DEFAULT_VISITOR_CARD);
+ catalogs.forEach(cat => { defaultCatalogImgs[cat.id] = cat.img; });
  try {
  const cachedHero = localStorage.getItem(HERO_CACHE_KEY);
  if (cachedHero) applyHeroBannerImage(cachedHero);
+ const cachedVisitor = localStorage.getItem(VISITOR_CACHE_KEY);
+ if (cachedVisitor) applyVisitorCardImage(cachedVisitor);
+ const cachedCats = localStorage.getItem(CATALOG_IMGS_CACHE_KEY);
+ if (cachedCats) applyCatalogImagesMap(JSON.parse(cachedCats));
  } catch (e) {}
 
  try {
@@ -1445,6 +1498,8 @@
  rootRef = ref(db, ROOT_DB_PATH);
  placesRef = ref(db, PLACES_DB_PATH);
  heroBannerRef = ref(db, HERO_BANNER_DB_PATH);
+ visitorCardRef = ref(db, VISITOR_CARD_DB_PATH);
+ catalogImgsRef = ref(db, CATALOG_IMGS_DB_PATH);
 
  onValue(
  heroBannerRef,
@@ -1453,6 +1508,28 @@
  if (bannerVal) {
  try { localStorage.setItem(HERO_CACHE_KEY, String(bannerVal)); } catch (e) {}
  applyHeroBannerImage(String(bannerVal));
+ }
+ }
+ );
+
+ onValue(
+ visitorCardRef,
+ (snap) => {
+ const visitorVal = snap.val();
+ if (visitorVal) {
+ try { localStorage.setItem(VISITOR_CACHE_KEY, String(visitorVal)); } catch (e) {}
+ applyVisitorCardImage(String(visitorVal));
+ }
+ }
+ );
+
+ onValue(
+ catalogImgsRef,
+ (snap) => {
+ const catsVal = snap.val();
+ if (catsVal && typeof catsVal === "object") {
+ try { localStorage.setItem(CATALOG_IMGS_CACHE_KEY, JSON.stringify(catsVal)); } catch (e) {}
+ applyCatalogImagesMap(catsVal);
  }
  }
  );
@@ -1539,6 +1616,104 @@
  if (!url) return;
  await saveHeroBannerToCloud(url);
  input.value = "";
+ }
+
+ async function saveVisitorCardToCloud(imgValue) {
+ const cleanVal = String(imgValue || "").trim();
+ if (!cleanVal) return;
+ applyVisitorCardImage(cleanVal);
+ try { localStorage.setItem(VISITOR_CACHE_KEY, cleanVal); } catch (e) {}
+
+ if (visitorCardRef && rootRef) {
+ try {
+ await set(visitorCardRef, cleanVal);
+ await update(rootRef, { updatedAt: Date.now() });
+ alert("تم تحديث صورة بطاقة الدخول كزائر وحفظها للجميع.");
+ } catch (err) {
+ console.error("Visitor card save error:", err);
+ alert("تعذر حفظ الصورة سحابياً، تحقق من قواعد Firebase.");
+ }
+ }
+ }
+
+ async function handleVisitorCardFile(e) {
+ const file = e.target.files && e.target.files[0];
+ if (!file) return;
+ try {
+ const compressedUrl = await compressImageFile(file, 840, 0.74);
+ await saveVisitorCardToCloud(compressedUrl);
+ } catch (err) {
+ alert("تعذر معالجة الصورة، جرب صورة أخرى أو رابط صورة مباشر.");
+ }
+ e.target.value = "";
+ }
+
+ async function saveVisitorCardUrl() {
+ const input = document.getElementById("visitorCardUrlInput");
+ const url = input.value.trim();
+ if (!url) return;
+ await saveVisitorCardToCloud(url);
+ input.value = "";
+ }
+
+ async function saveCatalogImageToCloud(catId, imgValue) {
+ const cleanVal = String(imgValue || "").trim();
+ if (!catId || !cleanVal) return;
+ const nextMap = { ...customCatalogImgs, [catId]: cleanVal };
+ applyCatalogImagesMap(nextMap);
+ try { localStorage.setItem(CATALOG_IMGS_CACHE_KEY, JSON.stringify(nextMap)); } catch (e) {}
+
+ if (catalogImgsRef && rootRef) {
+ try {
+ await set(ref(db, `${CATALOG_IMGS_DB_PATH}/${catId}`), cleanVal);
+ await update(rootRef, { updatedAt: Date.now() });
+ alert("تم تحديث صورة الكتالوج وحفظها للجميع.");
+ } catch (err) {
+ console.error("Catalog image save error:", err);
+ alert("تعذر حفظ صورة الكتالوج سحابياً، تحقق من قواعد Firebase.");
+ }
+ }
+ }
+
+ async function handleCatalogImageFile(catId, e) {
+ const file = e.target.files && e.target.files[0];
+ if (!file) return;
+ try {
+ const compressedUrl = await compressImageFile(file, 560, 0.72);
+ await saveCatalogImageToCloud(catId, compressedUrl);
+ } catch (err) {
+ alert("تعذر معالجة الصورة، جرب صورة أخرى أو رابط صورة مباشر.");
+ }
+ e.target.value = "";
+ }
+
+ async function saveCatalogImageUrl(catId) {
+ const input = document.getElementById(`catImgUrl_${catId}`);
+ if (!input) return;
+ const url = input.value.trim();
+ if (!url) return;
+ await saveCatalogImageToCloud(catId, url);
+ input.value = "";
+ }
+
+ function renderGeneralCatalogsList() {
+ const container = document.getElementById("generalCatalogsList");
+ if (!container) return;
+ container.innerHTML = catalogs.map(cat => `
+ <div class="section-box" style="padding:8px; margin-bottom:8px;">
+ <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+ <img src="${escapeHtml(cat.img)}" alt="${escapeHtml(cat.name)}" style="width:42px; height:42px; border-radius:8px; object-fit:cover; flex-shrink:0;" />
+ <strong style="font-size:12px;">${escapeHtml(cat.name)}</strong>
+ </div>
+ <div class="form-group" style="margin-bottom:6px;">
+ <input type="file" accept="image/*" onchange="handleCatalogImageFile('${cat.id}', event)" />
+ </div>
+ <div style="display:flex; gap:6px;">
+ <input type="url" id="catImgUrl_${cat.id}" placeholder="رابط صورة مباشر https://..." style="flex:1; padding:6px 8px; border-radius:8px; border:1px solid #cbd5e1; font-size:11.5px;" />
+ <button type="button" class="secondary-btn" onclick="saveCatalogImageUrl('${cat.id}')">حفظ</button>
+ </div>
+ </div>
+ `).join("");
  }
 
  function enterAsVisitor() {
@@ -1817,6 +1992,7 @@
  }
 
  function openGeneralAdminModal() {
+ renderGeneralCatalogsList();
  renderGeneralStoresList();
  document.getElementById("generalAdminModal").classList.add("active");
  }
@@ -2071,7 +2247,11 @@
  addSubPhotoUrl,
  removeSubPhoto,
  handleHeroBannerFile,
- saveHeroBannerUrl
+ saveHeroBannerUrl,
+ handleVisitorCardFile,
+ saveVisitorCardUrl,
+ handleCatalogImageFile,
+ saveCatalogImageUrl
  });
 
  initAdSliders();
