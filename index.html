@@ -32,7 +32,6 @@
  position: relative;
  }
 
- /* زخرفة شبه مخفية في الزاوية العلوية لفتح تسجيل دخول الإدارة */
  .hidden-admin-ornament {
  position: absolute;
  top: 10px;
@@ -57,7 +56,6 @@
  color: rgba(212, 175, 55, 0.35);
  }
 
- /* ترويسة الصفحة الأولى مع صورة خلفية متناسبة وظلال عائمة أسفل الإطار */
  .entry-top-brand {
  text-align: center;
  padding-top: 2px;
@@ -133,7 +131,6 @@
  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
  }
 
- /* سطر الوصف المختصر بين الإطار العلوي وبطاقة الدخول مع زخارف النجوم على اليمين واليسار */
  .entry-mid-caption-row {
  display: flex;
  align-items: center;
@@ -188,7 +185,6 @@
  transform: translateY(-6px);
  }
 
- /* الصورة الأولى: بطاقة/صورة قابلة للضغط للدخول كزائر (نهر الفرات + الجسر المعلق) */
  .visitor-image-card {
  position: relative;
  width: 100%;
@@ -254,7 +250,6 @@
  flex-shrink: 0;
  }
 
- /* المساحة الإعلانية في الصفحة الأولى والثانية (3 إعلانات تتغير كل 4 ثوانٍ) */
  .ad-block {
  display: flex;
  flex-direction: column;
@@ -369,7 +364,6 @@
  background: #d4af37;
  }
 
- /* شريط حجز المساحة الإعلانية في سطر واحد مع اختصار واتساب في النهاية */
  .ad-booking-strip {
  padding: 6px 10px;
  background: #ffffff;
@@ -992,6 +986,13 @@
  font-weight: 700;
  margin-top: 8px;
  }
+
+ .helper-note {
+ font-size: 11px;
+ color: #64748b;
+ margin-top: 4px;
+ line-height: 1.45;
+ }
  </style>
 </head>
 <body>
@@ -1042,7 +1043,6 @@
  <!-- ==================== الصفحة الثانية: التطبيق الرئيسي ==================== -->
  <div id="mainAppPage">
 
- <!-- القائمة الجانبية المنسدلة -->
  <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer(false)"></div>
  <aside class="side-drawer" id="sideDrawer">
  <div class="drawer-header">
@@ -1065,7 +1065,6 @@
  </ul>
  </aside>
 
- <!-- الهيدر العلوي -->
  <header class="app-header">
  <div class="header-top-row">
  <button class="menu-toggle-btn" onclick="toggleDrawer(true)" aria-label="القائمة">☰</button>
@@ -1077,7 +1076,6 @@
  <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن معلم أثري، مطعم، حديقة، أو حي في الدير..." onkeyup="handleSearch()" />
  </header>
 
- <!-- مساحة إعلانية في الصفحة الثانية -->
  <section class="main-ad-block">
  <div class="ad-slider js-ad-slider"></div>
  <div class="ad-booking-strip">
@@ -1086,10 +1084,8 @@
  </div>
  </section>
 
- <!-- شبكة الكتالوجات الرئيسية -->
  <main id="catalogsContainer" class="catalogs-grid"></main>
 
- <!-- واجهة المتاجر عند فتح أي كتالوج -->
  <section id="storesContainer" class="stores-view">
  <div class="stores-header">
  <span class="current-cat-title" id="selectedCategoryTitle">القسم</span>
@@ -1100,7 +1096,7 @@
 
  </div>
 
- <!-- ==================== نافذة تسجيل الدخول للإدارة (إيميل للإدارة العامة + أصحاب متاجر) ==================== -->
+ <!-- ==================== نافذة تسجيل الدخول للإدارة (Firebase Auth للعامة والثانوية) ==================== -->
  <div class="modal-backdrop" id="adminLoginModal">
  <div class="admin-login-box">
  <div class="modal-top">
@@ -1109,14 +1105,14 @@
  </div>
 
  <div class="role-tabs">
- <button type="button" class="role-tab active" id="tabGeneral" onclick="switchAdminRole('general')">الإدارة العامة (إيميل)</button>
+ <button type="button" class="role-tab active" id="tabGeneral" onclick="switchAdminRole('general')">الإدارة العامة</button>
  <button type="button" class="role-tab" id="tabSub" onclick="switchAdminRole('sub')">إدارة ثانوية (أصحاب متاجر)</button>
  </div>
 
  <form onsubmit="handleAdminLogin(event)">
  <div class="form-group">
- <label for="adminUsername" id="adminLoginLabel">البريد الإلكتروني للإدارة العامة</label>
- <input type="email" id="adminUsername" placeholder="admin@elmutmayiz.com" required />
+ <label for="adminEmail" id="adminLoginLabel">البريد الإلكتروني للإدارة العامة</label>
+ <input type="email" id="adminEmail" placeholder="admin@elmutmayiz.com" required />
  </div>
  <div class="form-group">
  <label for="adminPassword">كلمة السر</label>
@@ -1124,6 +1120,7 @@
  </div>
  <button type="submit" class="login-submit-btn">دخول</button>
  <div class="login-msg" id="loginMessage"></div>
+ <div class="helper-note" id="loginRoleHint">تسجيل الدخول يتم عبر Firebase Authentication (الإيميل وكلمة السر).</div>
  </form>
  </div>
  </div>
@@ -1135,13 +1132,13 @@
  <h3>لوحة الإدارة العامة</h3>
  <button class="modal-close" onclick="closeGeneralAdminModal()">✕</button>
  </div>
- <span class="admin-badge-role" id="generalAdminSessionBadge">صلاحية كاملة • Firebase Auth + Realtime DB</span>
+ <span class="admin-badge-role" id="generalAdminSessionBadge">صلاحية كاملة • super</span>
  <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
- <button type="button" class="secondary-btn" onclick="signOutGeneralAdmin()">تسجيل الخروج</button>
+ <button type="button" class="secondary-btn" onclick="signOutAdminSession()">تسجيل الخروج</button>
  </div>
 
  <div class="section-box">
- <h4>+ إضافة متجر جديد وحساب لصاحبه</h4>
+ <h4>+ إضافة متجر جديد وربطه بحساب صاحبه</h4>
  <form onsubmit="generalAddStore(event)">
  <div class="form-group">
  <label>اسم المتجر</label>
@@ -1174,12 +1171,13 @@
  <input type="text" id="genStoreWhatsapp" placeholder="9639..." />
  </div>
  <div class="form-group">
- <label>اسم مستخدم صاحب المتجر (إدارة ثانوية)</label>
- <input type="text" id="genOwnerUser" placeholder="مثال: MAHMUD" required />
+ <label>البريد الإلكتروني لصاحب المتجر (اختياري للتوثيق)</label>
+ <input type="email" id="genOwnerEmail" placeholder="owner@store.com" />
  </div>
  <div class="form-group">
- <label>كلمة سر صاحب المتجر</label>
- <input type="text" id="genOwnerPass" placeholder="مثال: 2020" required />
+ <label>UID صاحب المتجر في Firebase Auth (مطابق لقواعد الأمان)</label>
+ <input type="text" id="genOwnerUid" placeholder="مثال: 9xK2pL..." />
+ <div class="helper-note">إذا تركته فارغاً، سيُحفظ المتجر باسم الإدارة العامة ويمكنك ربط UID لاحقاً لتفعيل تعديل صاحب المتجر.</div>
  </div>
  <button type="submit" class="login-submit-btn">إضافة المتجر ومزامنته سحابياً</button>
  </form>
@@ -1195,7 +1193,6 @@
  <input type="url" id="heroBannerUrlInput" placeholder="أو ضع رابط صورة مباشر https://..." style="margin-bottom:0;" />
  <button type="button" class="secondary-btn" onclick="saveHeroBannerUrl()">حفظ الصورة</button>
  </div>
- <div style="font-size:11px; color:#64748b;">تظهر الصورة في الخلفية تحت عبارة «دليلك في الدير • أهلاً بكم في دير الزور» داخل إطار عصري بظلال عائمة.</div>
  </div>
 
  <div class="section-box">
@@ -1213,6 +1210,9 @@
  <button class="modal-close" onclick="closeSubAdminModal()">✕</button>
  </div>
  <span class="admin-badge-role" id="subStoreBadge">متجري فقط</span>
+ <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
+ <button type="button" class="secondary-btn" onclick="signOutAdminSession()">تسجيل الخروج</button>
+ </div>
 
  <div class="section-box">
  <h4>تعديل بيانات متجري</h4>
@@ -1268,15 +1268,15 @@
  </div>
 
  <div class="locked-note">
- تنويه: هذا الحساب مخصص لمتجرك فقط ولا يمكنه تعديل بيانات الإدارة العامة أو حذف المتجر (يتم حذف المتجر حصراً عبر الإدارة العامة).
+ تنويه: هذا الحساب مخصص لمتجرك فقط ولا يمكنه تعديل بيانات الإدارة العامة أو حذف المتجر.
  </div>
  </div>
  </div>
 
- <!-- ==================== سكربت Firebase Auth + Realtime Database + منطق التطبيق ==================== -->
+ <!-- ==================== سكربت Firebase Auth + Realtime Database ==================== -->
  <script type="module">
  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
- import { getDatabase, ref, onValue, set, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+ import { getDatabase, ref, onValue, set, update, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
  const FIREBASE_CONFIG = {
@@ -1321,6 +1321,7 @@
  let db = null;
  let auth = null;
  let currentAuthUser = null;
+ let isSuperAdmin = false;
  let rootRef = null;
  let placesRef = null;
  let heroBannerRef = null;
@@ -1359,7 +1360,7 @@
 
  return {
  ...raw,
- id: raw.id || `place_${Date.now()}_${fallbackIdx}`,
+ id: String(raw.id || `place_${Date.now()}_${fallbackIdx}`),
  category: raw.category || "services",
  name: raw.name || "بدون اسم",
  desc: raw.desc || "",
@@ -1370,8 +1371,8 @@
  coverImg,
  photos: photosList.length ? photosList : [coverImg],
  dishes: dishesList,
- ownerUser: raw.ownerUser || raw.ownerUsername || "",
- ownerPass: raw.ownerPass || raw.ownerPassword || ""
+ ownerUid: raw.ownerUid || "",
+ ownerEmail: raw.ownerEmail || ""
  };
  }
 
@@ -1411,33 +1412,51 @@
  whatsapp: place.whatsapp || "",
  mapUrl: place.mapUrl || "https://maps.google.com",
  coverImg,
- ownerUser: place.ownerUser || "",
- ownerPass: place.ownerPass || ""
+ ownerUid: place.ownerUid || "",
+ ownerEmail: place.ownerEmail || ""
  };
 
- if (photos.length > 0) {
- record.photos = photos;
- }
- if (Array.isArray(place.dishes) && place.dishes.length > 0) {
- record.dishes = place.dishes;
- }
+ if (photos.length > 0) record.photos = photos;
+ if (Array.isArray(place.dishes) && place.dishes.length > 0) record.dishes = place.dishes;
  return record;
  }
 
- async function syncPlacesToCloud() {
+ async function checkIfSuperAdmin(uid) {
+ if (!db || !uid) return false;
+ try {
+ const snap = await get(ref(db, `admins/${uid}`));
+ return snap.exists() && snap.val() === "super";
+ } catch (e) {
+ return false;
+ }
+ }
+
+ async function syncPlacesToCloud(targetStoreId = null) {
  const serialized = placesData.map(serializePlaceForCloud);
  try {
  localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(serialized));
  } catch (e) {}
 
- if (placesRef && rootRef) {
+ if (!db || !rootRef || !placesRef) return;
+
  try {
+ if (isSuperAdmin) {
  await set(placesRef, serialized);
  await update(rootRef, { updatedAt: Date.now() });
+ } else if (currentAuthUser && targetStoreId) {
+ const idx = placesData.findIndex(p => String(p.id) === String(targetStoreId));
+ if (idx === -1) throw new Error("Store not found");
+ const storeRecord = serializePlaceForCloud(placesData[idx]);
+ if (!storeRecord.ownerUid || storeRecord.ownerUid !== currentAuthUser.uid) {
+ throw new Error("ownerUid does not match authenticated user");
+ }
+ await set(ref(db, `${PLACES_DB_PATH}/${idx}`), storeRecord);
+ } else {
+ throw new Error("Missing permissions");
+ }
  } catch (err) {
  console.error("Firebase write error:", err);
- alert("تعذر حفظ التعديلات على Firebase Realtime Database. تحقق من قواعد الكتابة (Rules).");
- }
+ alert("تعذر حفظ التعديلات على Firebase Realtime Database. تحقق من صلاحيات الحساب وقواعد الأمان (ownerUid / super).");
  }
  }
 
@@ -1477,41 +1496,35 @@
  placesRef = ref(db, PLACES_DB_PATH);
  heroBannerRef = ref(db, HERO_BANNER_DB_PATH);
 
- onAuthStateChanged(auth, (user) => {
+ onAuthStateChanged(auth, async (user) => {
  currentAuthUser = user || null;
+ isSuperAdmin = user ? await checkIfSuperAdmin(user.uid) : false;
  const badge = document.getElementById("generalAdminSessionBadge");
  if (badge) {
  badge.innerText = user
- ? `صلاحية كاملة • ${user.email}`
- : "صلاحية كاملة • Firebase Auth + Realtime DB";
+ ? `صلاحية كاملة (${isSuperAdmin ? "super" : "مقيد"}) • ${user.email}`
+ : "صلاحية كاملة • super";
  }
  });
 
- onValue(
- heroBannerRef,
- (snap) => {
+ onValue(heroBannerRef, (snap) => {
  const bannerVal = snap.val();
  if (bannerVal) {
  try { localStorage.setItem(HERO_CACHE_KEY, String(bannerVal)); } catch (e) {}
  applyHeroBannerImage(String(bannerVal));
  }
- }
- );
+ });
 
- onValue(
- placesRef,
- (snapshot) => {
+ onValue(placesRef, (snapshot) => {
  const val = snapshot.val();
  placesData = normalizePlacesArray(val);
  try {
  localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(placesData));
  } catch (e) {}
  refreshAllActiveViews();
- },
- (error) => {
+ }, (error) => {
  console.error("Firebase read error:", error);
- }
- );
+ });
  } catch (err) {
  console.error("Firebase init failed:", err);
  }
@@ -1557,7 +1570,7 @@
  alert("تم تحديث صورة الخلفية وحفظها للجميع.");
  } catch (err) {
  console.error("Hero banner save error:", err);
- alert("تعذر حفظ الصورة سحابياً، تحقق من قواعد Firebase.");
+ alert("تعذر حفظ الصورة سحابياً، تأكد من دخولك بحساب الإدارة العامة (super).");
  }
  }
  }
@@ -1800,7 +1813,7 @@
 
  function openAdminLoginModal() {
  document.getElementById("loginMessage").innerText = "";
- document.getElementById("adminUsername").value = "";
+ document.getElementById("adminEmail").value = "";
  document.getElementById("adminPassword").value = "";
  switchAdminRole(selectedAdminRole);
  document.getElementById("adminLoginModal").classList.add("active");
@@ -1816,55 +1829,59 @@
  document.getElementById("tabSub").classList.toggle("active", role === "sub");
  document.getElementById("loginMessage").innerText = "";
 
- const input = document.getElementById("adminUsername");
  const label = document.getElementById("adminLoginLabel");
+ const hint = document.getElementById("loginRoleHint");
  if (role === "general") {
  label.innerText = "البريد الإلكتروني للإدارة العامة";
- input.type = "email";
- input.placeholder = "admin@elmutmayiz.com";
+ hint.innerText = "يتطلب حساباً مسجلاً في admins/{uid} بقيمة super.";
  } else {
- label.innerText = "اسم المستخدم لصاحب المتجر";
- input.type = "text";
- input.placeholder = "أدخل اسم المستخدم";
+ label.innerText = "البريد الإلكتروني لصاحب المتجر";
+ hint.innerText = "يتطلب ربط ownerUid في بيانات المتجر بنفس UID حساب صاحب المتجر.";
  }
  }
 
  async function handleAdminLogin(e) {
  e.preventDefault();
- const user = document.getElementById("adminUsername").value.trim();
+ const email = document.getElementById("adminEmail").value.trim();
  const pass = document.getElementById("adminPassword").value.trim();
  const msg = document.getElementById("loginMessage");
 
- if (selectedAdminRole === "general") {
  if (!auth) {
  msg.style.color = "#dc2626";
  msg.innerText = "خدمة Firebase Auth غير مهيأة.";
  return;
  }
+
  msg.style.color = "#0d222b";
- msg.innerText = "جاري التحقق من البريد الإلكتروني...";
+ msg.innerText = "جاري التحقق من الحساب...";
+
  try {
- await signInWithEmailAndPassword(auth, user, pass);
+ const cred = await signInWithEmailAndPassword(auth, email, pass);
+ const user = cred.user;
+
+ if (selectedAdminRole === "general") {
+ const superOk = await checkIfSuperAdmin(user.uid);
+ isSuperAdmin = superOk;
+ if (!superOk) {
+ msg.style.color = "#dc2626";
+ msg.innerText = "هذا الحساب لا يملك صلاحية super في admins.";
+ return;
+ }
  msg.style.color = "#16a34a";
  msg.innerText = "تم تسجيل دخول الإدارة العامة بنجاح...";
  setTimeout(() => {
  closeAdminLoginModal();
  openGeneralAdminModal();
  }, 250);
- } catch (err) {
- console.error("Firebase Auth sign-in error:", err);
- msg.style.color = "#dc2626";
- msg.innerText = "فشل تسجيل الدخول بالإيميل. تحقق من البريد وكلمة السر في Firebase Auth.";
- }
  } else {
  const matchedStore = placesData.find(
- p =>
- p.ownerUser &&
- p.ownerPass &&
- String(p.ownerUser).trim().toLowerCase() === user.toLowerCase() &&
- String(p.ownerPass).trim() === pass
+ p => p.ownerUid && String(p.ownerUid).trim() === user.uid
  );
- if (matchedStore) {
+ if (!matchedStore) {
+ msg.style.color = "#dc2626";
+ msg.innerText = "لم يتم ربط هذا الحساب بأي متجر (ownerUid غير مطابق).";
+ return;
+ }
  activeSubStoreId = matchedStore.id;
  msg.style.color = "#16a34a";
  msg.innerText = `مرحباً بصاحب متجر: ${matchedStore.name}`;
@@ -1872,20 +1889,22 @@
  closeAdminLoginModal();
  openSubAdminModal(matchedStore.id);
  }, 250);
- } else {
- msg.style.color = "#dc2626";
- msg.innerText = "اسم المستخدم أو كلمة السر لصاحب المتجر غير صحيحة.";
  }
+ } catch (err) {
+ console.error("Firebase Auth sign-in error:", err);
+ msg.style.color = "#dc2626";
+ msg.innerText = "فشل تسجيل الدخول. تحقق من البريد الإلكتروني وكلمة السر.";
  }
  }
 
- async function signOutGeneralAdmin() {
+ async function signOutAdminSession() {
  if (auth) {
- try {
- await signOut(auth);
- } catch (e) {}
+ try { await signOut(auth); } catch (e) {}
  }
+ isSuperAdmin = false;
+ activeSubStoreId = null;
  closeGeneralAdminModal();
+ closeSubAdminModal();
  }
 
  function openGeneralAdminModal() {
@@ -1904,15 +1923,17 @@
  const desc = document.getElementById("genStoreDesc").value.trim();
  const address = document.getElementById("genStoreAddress").value.trim();
  const whatsapp = document.getElementById("genStoreWhatsapp").value.trim();
- const ownerUser = document.getElementById("genOwnerUser").value.trim();
- const ownerPass = document.getElementById("genOwnerPass").value.trim();
+ const ownerEmail = document.getElementById("genOwnerEmail").value.trim();
+ const ownerUid = document.getElementById("genOwnerUid").value.trim();
 
  const defaultImg = category === "police"
  ? POLICE_SHIELD_IMG
  : "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=400&q=80";
 
+ const storeId = ownerUid ? ownerUid : `place_${Date.now()}`;
+
  placesData.push({
- id: `place_${Date.now()}`,
+ id: storeId,
  category,
  name,
  desc,
@@ -1923,8 +1944,8 @@
  coverImg: defaultImg,
  photos: [defaultImg],
  dishes: [],
- ownerUser,
- ownerPass
+ ownerUid,
+ ownerEmail
  });
 
  await syncPlacesToCloud();
@@ -1939,15 +1960,17 @@
  refreshAllActiveViews();
  }
 
- async function generalResetOwnerPassword(id) {
+ async function generalLinkOwnerUid(id) {
  const store = placesData.find(p => String(p.id) === String(id));
  if (!store) return;
- const nextPass = prompt(`أدخل كلمة السر الجديدة لصاحب متجر (${store.name}):`, store.ownerPass || "");
- if (nextPass && nextPass.trim()) {
- store.ownerPass = nextPass.trim();
+ const nextUid = prompt(`أدخل UID حساب صاحب المتجر (${store.name}) من Firebase Auth:`, store.ownerUid || "");
+ if (nextUid !== null) {
+ const cleanUid = nextUid.trim();
+ store.ownerUid = cleanUid;
+ if (cleanUid) store.id = cleanUid;
  await syncPlacesToCloud();
  renderGeneralStoresList();
- alert("تم تحديث كلمة سر صاحب المتجر ومزامنتها سحابياً.");
+ alert("تم تحديث ربط صاحب المتجر (ownerUid).");
  }
  }
 
@@ -1963,12 +1986,12 @@
  <div>
  <div><strong>${escapeHtml(store.name)}</strong> (${escapeHtml(store.address)})</div>
  <div style="font-size:11px; color:#475569;">
- المستخدم: <strong>${escapeHtml(store.ownerUser || "غير محدد")}</strong> •
- كلمة السر: <strong>${escapeHtml(store.ownerPass || "غير محدد")}</strong>
+ الإيميل: <strong>${escapeHtml(store.ownerEmail || "غير محدد")}</strong> •
+ UID: <strong>${escapeHtml(store.ownerUid || "غير مربوط")}</strong>
  </div>
  </div>
  <div style="display:flex; gap:5px; flex-shrink:0;">
- <button type="button" class="secondary-btn" onclick="generalResetOwnerPassword('${escapeHtml(store.id)}')">تغيير كلمة السر</button>
+ <button type="button" class="secondary-btn" onclick="generalLinkOwnerUid('${escapeHtml(store.id)}')">ربط UID</button>
  <button type="button" class="del-btn" onclick="generalDeleteStore('${escapeHtml(store.id)}')">حذف المتجر</button>
  </div>
  </div>
@@ -2013,7 +2036,7 @@
  store.mapUrl = document.getElementById("subStoreMapUrl").value.trim() || "https://maps.google.com";
  store.desc = document.getElementById("subStoreDesc").value.trim();
 
- await syncPlacesToCloud();
+ await syncPlacesToCloud(store.id);
  document.getElementById("subStoreBadge").innerText = `متجري: ${store.name}`;
  refreshAllActiveViews();
  alert("تم حفظ ونشر تعديلات متجرك لجميع الأجهزة.");
@@ -2028,7 +2051,7 @@
  if (!Array.isArray(store.dishes)) store.dishes = [];
  store.dishes.push(dish);
  input.value = "";
- await syncPlacesToCloud();
+ await syncPlacesToCloud(store.id);
  renderSubDishesList(store);
  refreshAllActiveViews();
  }
@@ -2037,7 +2060,7 @@
  const store = getCurrentSubStore();
  if (!store || !Array.isArray(store.dishes)) return;
  store.dishes.splice(idx, 1);
- await syncPlacesToCloud();
+ await syncPlacesToCloud(store.id);
  renderSubDishesList(store);
  refreshAllActiveViews();
  }
@@ -2065,7 +2088,7 @@
  }
  store.photos.push(photoSrc);
  store.coverImg = store.photos[0];
- await syncPlacesToCloud();
+ await syncPlacesToCloud(store.id);
  renderSubPhotosList(store);
  refreshAllActiveViews();
  }
@@ -2095,7 +2118,7 @@
  if (!store || !Array.isArray(store.photos)) return;
  store.photos.splice(idx, 1);
  store.coverImg = store.photos[0] || "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=400&q=80";
- await syncPlacesToCloud();
+ await syncPlacesToCloud(store.id);
  renderSubPhotosList(store);
  refreshAllActiveViews();
  }
@@ -2129,12 +2152,12 @@
  closeAdminLoginModal,
  switchAdminRole,
  handleAdminLogin,
- signOutGeneralAdmin,
+ signOutAdminSession,
  openGeneralAdminModal,
  closeGeneralAdminModal,
  generalAddStore,
  generalDeleteStore,
- generalResetOwnerPassword,
+ generalLinkOwnerUid,
  openSubAdminModal,
  closeSubAdminModal,
  saveSubStoreDetails,
