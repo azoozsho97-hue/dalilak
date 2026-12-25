@@ -26,8 +26,9 @@
  color: #ffffff;
  display: flex;
  flex-direction: column;
- justify-content: space-between;
- padding: 18px 14px 24px;
+ justify-content: flex-start;
+ gap: 6px;
+ padding: 10px 14px 14px;
  position: relative;
  }
 
@@ -59,8 +60,8 @@
  /* ترويسة الصفحة الأولى مع صورة خلفية متناسبة وظلال عائمة أسفل الإطار */
  .entry-top-brand {
  text-align: center;
- padding-top: 10px;
- margin-bottom: 12px;
+ padding-top: 2px;
+ margin-bottom: 0;
  max-width: 440px;
  width: 100%;
  margin-left: auto;
@@ -72,7 +73,7 @@
  .entry-hero-frame {
  position: relative;
  width: 100%;
- min-height: 126px;
+ min-height: 112px;
  border-radius: 20px;
  overflow: hidden;
  background-image: url("13181.jpg");
@@ -107,8 +108,8 @@
 
  .entry-floating-shadow {
  width: 78%;
- height: 15px;
- margin: 5px auto 0;
+ height: 8px;
+ margin: 2px auto 0;
  border-radius: 50%;
  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 75%);
  filter: blur(5px);
@@ -137,7 +138,7 @@
  align-items: center;
  justify-content: space-between;
  gap: 4px;
- padding: 6px 2px 8px;
+ padding: 0 2px 2px;
  color: rgba(248, 250, 252, 0.92);
  }
 
@@ -181,17 +182,17 @@
  .entry-cards-stack {
  display: flex;
  flex-direction: column;
- gap: 14px;
+ gap: 10px;
  max-width: 440px;
  width: 100%;
- margin: auto;
+ margin: 0 auto;
  }
 
  /* الصورة الأولى: بطاقة/صورة قابلة للضغط للدخول كزائر (نهر الفرات + الجسر المعلق) */
  .visitor-image-card {
  position: relative;
  width: 100%;
- height: 158px;
+ height: 146px;
  border-radius: 18px;
  overflow: hidden;
  cursor: pointer;
@@ -266,7 +267,7 @@
  .ad-slider {
  position: relative;
  width: 100%;
- height: 158px;
+ height: 146px;
  border-radius: 18px;
  overflow: hidden;
  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
@@ -413,7 +414,8 @@
  text-align: center;
  font-size: 11px;
  color: rgba(226, 232, 240, 0.55);
- padding-top: 10px;
+ padding-top: 6px;
+ margin-top: auto;
  }
 
  /* ==================== الصفحة الثانية: التطبيق الرئيسي (الدليل) ==================== */
