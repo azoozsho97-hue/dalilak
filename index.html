@@ -1166,6 +1166,14 @@
  <input type="url" id="genStoreMapUrl" placeholder="https://maps.app.goo.gl/..." />
  </div>
  <div class="form-group">
+ <label>صورة المتجر / المكان (رفع من الهاتف - اختياري)</label>
+ <input type="file" id="genStoreImgFile" accept="image/*" />
+ </div>
+ <div class="form-group">
+ <label>أو رابط صورة مباشر للمتجر (https://... - اختياري)</label>
+ <input type="url" id="genStoreImgUrl" placeholder="https://..." />
+ </div>
+ <div class="form-group">
  <label>اسم مستخدم صاحب المتجر (إدارة ثانوية)</label>
  <input type="text" id="genOwnerUser" placeholder="مثال: MAHMUD" required />
  </div>
@@ -2025,10 +2033,23 @@
  const mapUrl = rawMapUrl || "https://maps.google.com";
  const ownerUser = document.getElementById("genOwnerUser").value.trim();
  const ownerPass = document.getElementById("genOwnerPass").value.trim();
+ const imgFileInput = document.getElementById("genStoreImgFile");
+ const imgUrlInput = document.getElementById("genStoreImgUrl");
+ const rawImgUrl = imgUrlInput ? imgUrlInput.value.trim() : "";
 
- const defaultImg = category === "police"
+ let finalImg = category === "police"
  ? POLICE_SHIELD_IMG
  : "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=400&q=80";
+
+ if (imgFileInput && imgFileInput.files && imgFileInput.files[0]) {
+ try {
+ finalImg = await compressImageFile(imgFileInput.files[0], 720, 0.72);
+ } catch (err) {
+ alert("تعذر معالجة الصورة المختارة، سيتم استخدام الصورة الافتراضية مؤقتاً.");
+ }
+ } else if (rawImgUrl) {
+ finalImg = rawImgUrl;
+ }
 
  placesData.push({
  id: `place_${Date.now()}`,
@@ -2039,8 +2060,8 @@
  hours: "09:00 ص - 10:00 م",
  whatsapp,
  mapUrl,
- coverImg: defaultImg,
- photos: [defaultImg],
+ coverImg: finalImg,
+ photos: [finalImg],
  dishes: [],
  ownerUser,
  ownerPass
@@ -2081,6 +2102,40 @@
  alert("تم تحديث رابط الخريطة ومزامنته سحابياً لجميع الأجهزة.");
  }
 
+ async function generalUploadStorePhoto(id, e) {
+ const file = e.target.files && e.target.files[0];
+ if (!file) return;
+ const store = placesData.find(p => String(p.id) === String(id));
+ if (!store) return;
+ try {
+ const compressedUrl = await compressImageFile(file, 720, 0.72);
+ if (!Array.isArray(store.photos)) store.photos = [];
+ store.photos = [compressedUrl, ...store.photos.filter(p => p !== compressedUrl)];
+ store.coverImg = compressedUrl;
+ await syncPlacesToCloud();
+ refreshAllActiveViews();
+ alert("تم رفع وتحديث صورة المتجر ومزامنتها سحابياً لجميع الأجهزة.");
+ } catch (err) {
+ alert("تعذر معالجة الصورة، جرب صورة أصغر أو رابط صورة مباشر.");
+ }
+ e.target.value = "";
+ }
+
+ async function generalEditStoreImgUrl(id) {
+ const store = placesData.find(p => String(p.id) === String(id));
+ if (!store) return;
+ const nextUrl = prompt(`أدخل رابط الصورة المباشر الجديد لمتجر (${store.name}):`, store.coverImg || "");
+ if (nextUrl === null) return;
+ const clean = nextUrl.trim();
+ if (!clean) return;
+ if (!Array.isArray(store.photos)) store.photos = [];
+ store.photos = [clean, ...store.photos.filter(p => p !== clean)];
+ store.coverImg = clean;
+ await syncPlacesToCloud();
+ refreshAllActiveViews();
+ alert("تم تحديث صورة المتجر ومزامنتها سحابياً لجميع الأجهزة.");
+ }
+
  function renderGeneralStoresList() {
  const container = document.getElementById("generalStoresList");
  if (!placesData.length) {
@@ -2098,6 +2153,11 @@
  </div>
  </div>
  <div style="display:flex; gap:5px; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end;">
+ <label class="secondary-btn" style="cursor:pointer; display:inline-flex; align-items:center; margin:0;">
+ رفع صورة
+ <input type="file" accept="image/*" style="display:none;" onchange="generalUploadStorePhoto('${escapeHtml(store.id)}', event)" />
+ </label>
+ <button type="button" class="secondary-btn" onclick="generalEditStoreImgUrl('${escapeHtml(store.id)}')">رابط صورة</button>
  <button type="button" class="secondary-btn" onclick="generalEditMapUrl('${escapeHtml(store.id)}')">تعديل الخريطة</button>
  <button type="button" class="secondary-btn" onclick="generalResetOwnerPassword('${escapeHtml(store.id)}')">تغيير كلمة السر</button>
  <button type="button" class="del-btn" onclick="generalDeleteStore('${escapeHtml(store.id)}')">حذف المتجر</button>
@@ -2265,6 +2325,8 @@
  generalDeleteStore,
  generalResetOwnerPassword,
  generalEditMapUrl,
+ generalUploadStorePhoto,
+ generalEditStoreImgUrl,
  openSubAdminModal,
  closeSubAdminModal,
  saveSubStoreDetails,
