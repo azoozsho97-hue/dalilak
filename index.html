@@ -986,6 +986,8 @@
  margin-top: 8px;
  }
  </style>
+ <link rel="manifest" href="manifest.json" />
+ <meta name="theme-color" content="#0b1d24" />
 </head>
 <body>
 
@@ -2346,6 +2348,13 @@
  initAdSliders();
  renderCatalogs();
  initFirebaseSync();
+ </script>
+ <script>
+ if ('serviceWorker' in navigator) {
+ window.addEventListener('load', () => {
+ navigator.serviceWorker.register('./sw.js').catch(console.error);
+ });
+ }
  </script>
 </body>
 </html>
